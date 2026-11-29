@@ -1,12 +1,15 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:green/core/theme/extensions/theme_ext.dart';
 import 'package:green/core/widgets/custom_scaffold.dart';
+
 import 'widgets/ads/banner_468x60_ad.dart';
 import 'widgets/features/app_install_features_section.dart';
 import 'widgets/guide/app_install_guide_section.dart';
 import 'widgets/hero/app_install_hero_section.dart';
 import 'widgets/stores/app_install_stores_section.dart';
+import 'widgets/web_install_cta_section.dart';
 
 class AppInstallView extends StatelessWidget {
   const AppInstallView({super.key});
@@ -25,8 +28,9 @@ class AppInstallView extends StatelessWidget {
         ),
         body: Column(
           spacing: 16.h,
-          children: const [
-            AppInstallHeroSection(),
+          children: [
+            if (kIsWeb) const WebInstallCtaSection(),
+            const AppInstallHeroSection(),
             AppInstallStoresSection(),
             AppInstallGuideSection(),
             AppInstallFeaturesSection(),
