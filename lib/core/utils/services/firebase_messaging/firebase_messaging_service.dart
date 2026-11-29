@@ -33,7 +33,9 @@ class FirebaseMessagingService {
       await registerToken(token);
       _messaging.onTokenRefresh.listen(registerToken);
     }
-    await _messaging.subscribeToTopic('all');
+    if (!kIsWeb) {
+      await _messaging.subscribeToTopic('all');
+    }
   }
 
   static Future<void> _backgroundHandler(RemoteMessage message) async {
