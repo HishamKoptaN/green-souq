@@ -56,7 +56,16 @@ class _NotificationsViewState extends State<NotificationsView> {
                   padding: .all(12.r),
                   itemCount: notifications.length,
                   itemBuilder: (context, index) {
-                    return NotificationRow(item: notifications[index]);
+                    return NotificationRow(
+                      item: notifications[index],
+                      onTap: () {
+                        _bloc.add(
+                          NotificationsEvent.markAsRead(
+                            id: notifications[index].id,
+                          ),
+                        );
+                      },
+                    );
                   },
                   separatorBuilder: (context, index) {
                     return Divider(
