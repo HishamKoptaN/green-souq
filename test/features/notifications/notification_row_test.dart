@@ -17,7 +17,9 @@ void main() {
       MaterialApp(
         home: ScreenUtilInit(
           designSize: const Size(375, 812),
-          builder: (_, _) => const NotificationRow(item: item),
+          builder: (_, _) => const Material(
+            child: NotificationRow(item: item),
+          ),
         ),
       ),
     );

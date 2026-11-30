@@ -1,7 +1,6 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/features/notifications/data/datasources/notifications_api.dart';
-import 'package:green/features/notifications/data/models/notification_model.dart';
 import 'package:green/features/notifications/data/repo_impl/notifications_repo_impl.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -16,7 +15,9 @@ void main() {
 
   test('maps notification models into entities', () async {
     when(() => api.get()).thenAnswer(
-      (_) async => const [NotificationModel(id: 1, title: 'عنوان', body: 'نص')],
+      (_) async => [
+        {'id': 1, 'title': 'عنوان', 'body': 'نص'},
+      ],
     );
 
     final result = await NotificationsRepoImpl(api).getNotifications();
@@ -34,11 +35,49 @@ void main() {
     );
   });
 
-  test('returns a failure when the API throws', () async {
+  test('accepts a wrapped {data: [...]} response', () async {
+    when(() => api.get()).thenAnswer(
+      (_) async => {
+        'data': [
+          {'id': 2, 'title': 'عنوان2', 'body': 'نص2'},
+        ],
+      },
+    );
+
+    final result = await NotificationsRepoImpl(api).getNotifications();
+
+    result.maybeWhen(
+      success: (data) {
+        expect(data, hasLength(1));
+        expect(data?.first.id, '2');
+      },
+      orElse: () {
+        fail('expected success');
+      },
+    );
+  });
+
+  test('surfaces the real error message when the API throws', () async {
     when(() => api.get()).thenThrow(Exception('boom'));
 
     final result = await NotificationsRepoImpl(api).getNotifications();
 
-    expect(result.toString(), contains('failure'));
+    result.maybeWhen(
+      failure: (errorInfo) {
+        expect(errorInfo.message, contains('boom'));
+      },
+      orElse: () {
+        fail('expected failure');
+      },
+    );
+  });
+
+  test('markAsRead calls the API and returns success', () async {
+    when(() => api.markAsRead(any())).thenAnswer((_) async {});
+
+    final result = await NotificationsRepoImpl(api).markAsRead(id: '7');
+
+    verify(() => api.markAsRead('7')).called(1);
+    expect(result.toString(), contains('success'));
   });
 }
