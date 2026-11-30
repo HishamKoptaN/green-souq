@@ -39,6 +39,16 @@ class NotificationsRepoImpl implements NotificationsRepo {
   }
 
   @override
+  Future<ExecuteGuard<void>> markAllAsRead() async {
+    try {
+      await api.markAllAsRead();
+      return const ExecuteGuard.success(data: null);
+    } catch (error) {
+      return .failure(errorInfo: ErrorInfo(message: error.toString()));
+    }
+  }
+
+  @override
   Future<ExecuteGuard<void>> markAsRead({required String id}) async {
     try {
       await api.markAsRead(id);

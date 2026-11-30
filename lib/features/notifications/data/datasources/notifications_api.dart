@@ -16,4 +16,6 @@ abstract class NotificationsApi {
   Future<dynamic> get();
   @POST('${ApiConstants.notifications}/{id}/read')
   Future<void> markAsRead(@Path('id') String id);
+  @POST('${ApiConstants.notifications}/read-all')
+  Future<void> markAllAsRead();
 }
