@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -17,8 +18,19 @@ import '../../../legal/present/views/delete_account_view.dart';
 import '../../../legal/present/views/privacy_policy_view.dart';
 import '../../../../core/language/view/select_language.dart';
 import '../../../notifications/present/view/notifications_view.dart';
+import 'mfa_view.dart';
 
 /// شاشة الإعدادات: تفضيلات التطبيق، الإشعارات، الأمان والخصوصية.
+Future<List<MultiFactorInfo>> _enrolledFactors() async {
+  try {
+    return await FirebaseAuth.instance.currentUser?.multiFactor
+            .getEnrolledFactors() ??
+        const <MultiFactorInfo>[];
+  } catch (_) {
+    return const <MultiFactorInfo>[];
+  }
+}
+
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
   static const String routeName = 'settings';
@@ -64,14 +76,18 @@ class SettingsView extends StatelessWidget {
               context.push('/${ChangePassView.routeName}');
             },
           ),
-          ServiceTile(
-            icon: LucideIcons.shieldHalf,
-            title: 'التحقق بخطوتين (2FA)',
-            badgeText: 'قريباً',
-            onTap: () {
-              openComingSoonModal(
-                title: 'التحقق بخطوتين',
-                desc: 'نعمل على تفعيل التحقق برمز OTP لحماية حسابك.',
+          FutureBuilder(
+            future: _enrolledFactors(),
+            builder: (context, snapshot) {
+              final active = (snapshot.data ?? const <MultiFactorInfo>[])
+                  .isNotEmpty;
+              return ServiceTile(
+                icon: LucideIcons.shieldHalf,
+                title: 'التحقق بخطوتين (2FA)',
+                badgeText: active ? 'مفعل' : 'غير مفعل',
+                onTap: () {
+                  context.push('/${MfaView.routeName}');
+                },
               );
             },
           ),

@@ -17,6 +17,7 @@ import '../../../features/legal/present/views/privacy_policy_view.dart';
 import '../../../features/jobs/present/views/jobs_view.dart';
 import '../../../features/products/present/view/products_coming_soon_view.dart';
 import '../../../features/settings/present/views/settings_view.dart';
+import '../../../features/settings/present/views/mfa_view.dart';
 import '../../../features/complaints/present/screens/complaints_screen.dart';
 import '../../../features/suggestions/present/screens/suggestions_screen.dart';
 
@@ -251,6 +252,12 @@ abstract class RouteConfig {
         routeName: NotificationsView.routeName,
         builder: (context, state) {
           return const NotificationsView();
+        },
+      ),
+      goRoute(
+        routeName: MfaView.routeName,
+        builder: (context, state) {
+          return const MfaView();
         },
       ),
       goRoute(
