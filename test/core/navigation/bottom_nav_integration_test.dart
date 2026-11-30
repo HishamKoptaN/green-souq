@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:error_handler/error_handler.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +8,6 @@ import 'package:green/core/blocs/theme_bloc.dart';
 import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import 'package:green/features/profile/domain/entities/profile_entity.dart';
-import 'package:green/features/profile/domain/entities/profile_state_entity.dart';
 import 'package:green/features/profile/domain/use_cases/profile_use_cases.dart';
 import 'package:green/features/profile/present/bloc/profile_bloc.dart';
 import 'package:green/scaffold_with_nav_bar.dart';
