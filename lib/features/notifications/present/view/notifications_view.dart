@@ -32,7 +32,30 @@ class _NotificationsViewState extends State<NotificationsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const TrText('الإشعارات')),
+      appBar: AppBar(
+        title: const TrText('الإشعارات'),
+        actions: [
+          BlocBuilder<NotificationsBloc, NotificationsState>(
+            bloc: _bloc,
+            builder: (context, state) {
+              final hasItems = state.maybeWhen(
+                loaded: (notifications) => (notifications ?? []).isNotEmpty,
+                orElse: () => false,
+              );
+              if (!hasItems) {
+                return const SizedBox.shrink();
+              }
+              return IconButton(
+                onPressed: () {
+                  _bloc.add(const NotificationsEvent.markAllAsRead());
+                },
+                icon: Icon(Icons.done_all, size: 22.r),
+                tooltip: 'تحديد الكل كمقروء',
+              );
+            },
+          ),
+        ],
+      ),
       body: BlocBuilder<NotificationsBloc, NotificationsState>(
         bloc: _bloc,
         builder: (context, state) {

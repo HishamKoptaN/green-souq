@@ -32,6 +32,29 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
             emit(.failure(errorInfo: ErrorInfo(message: e.toString())));
           }
         },
+        markAllAsRead: () async {
+          final current = state.maybeWhen(
+            loaded: (notifications) => notifications,
+            orElse: () => null,
+          );
+          if (current == null) {
+            return;
+          }
+          emit(
+            .loaded(
+              notifications: current
+                  .map((item) => item.copyWith(read: true))
+                  .toList(),
+            ),
+          );
+          final res = await useCases.markAllAsRead();
+          await res.when(
+            success: (_) async {},
+            failure: (errorInfo) async {
+              emit(.loaded(notifications: current));
+            },
+          );
+        },
         markAsRead: (id) async {
           final current = state.maybeWhen(
             loaded: (notifications) => notifications,

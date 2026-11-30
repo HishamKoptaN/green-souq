@@ -7,4 +7,5 @@ abstract class NotificationsEvent with _$NotificationsEvent {
   }) = _GetNotifications;
   const factory NotificationsEvent.markAsRead({required String id}) =
       _MarkAsRead;
+  const factory NotificationsEvent.markAllAsRead() = _MarkAllAsRead;
 }
