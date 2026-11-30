@@ -20,7 +20,7 @@ class HomeView extends StatefulWidget {
 class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
-    getIt<PostsBloc>().add(.watch(type: 'me', userId: null));
+    getIt<PostsBloc>().add(const .watch(type: null, userId: null));
     super.initState();
   }
 
@@ -45,10 +45,7 @@ class _HomeViewState extends State<HomeView> {
                 loaded: (st) {
                   return Column(
                     spacing: 8.h,
-                    children: [
-                      CreatePostTriggerCard(),
-                      PostsListView(),
-                    ],
+                    children: [CreatePostTriggerCard(), PostsListView()],
                   );
                 },
                 orElse: () {
