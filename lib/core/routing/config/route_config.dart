@@ -15,6 +15,8 @@ import '../../../features/legal/present/views/delete_account_view.dart';
 import '../../../features/legal/present/views/terms_and_conditions_view.dart';
 import '../../../features/legal/present/views/privacy_policy_view.dart';
 import '../../../features/jobs/present/views/jobs_view.dart';
+import '../../../features/products/present/view/products_coming_soon_view.dart';
+import '../../../features/settings/present/views/settings_view.dart';
 import '../../../features/complaints/present/screens/complaints_screen.dart';
 import '../../../features/suggestions/present/screens/suggestions_screen.dart';
 
@@ -130,12 +132,6 @@ abstract class RouteConfig {
         },
       ),
       goRoute(
-        routeName: JobsView.routeName,
-        builder: (context, state) {
-          return const JobsView();
-        },
-      ),
-      goRoute(
         routeName: '${SignUpView.routeName}/:userType',
         builder: (context, state) {
           final role = UserType.values.firstWhere(
@@ -187,9 +183,39 @@ abstract class RouteConfig {
           StatefulShellBranch(
             routes: [
               goRoute(
+                routeName: JobsView.routeName,
+                builder: (context, state) {
+                  return const JobsView();
+                },
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              goRoute(
+                routeName: ProductsComingSoonView.routeName,
+                builder: (context, state) {
+                  return const ProductsComingSoonView();
+                },
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              goRoute(
                 routeName: ProfileView.routeName,
                 builder: (context, state) {
                   return ProfileView();
+                },
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              goRoute(
+                routeName: SettingsView.routeName,
+                builder: (context, state) {
+                  return const SettingsView();
                 },
               ),
             ],

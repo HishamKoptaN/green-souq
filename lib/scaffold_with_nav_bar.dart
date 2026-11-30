@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/di/dependency_injection.dart';
+import 'core/navigation/bottom_nav_config.dart';
 import 'core/theme/extensions/theme_ext.dart';
 import 'core/widgets/custom_scaffold.dart';
 import 'core/widgets/theme_toggle_button.dart';
@@ -9,11 +12,11 @@ import 'features/notifications/present/view/notifications_view.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
+import 'features/profile/present/bloc/profile_bloc.dart';
 import 'features/profile/present/views/profile/profile_view.dart';
 import 'profile_icon_btn.dart';
 import 'features/drawer/drawer_card.dart';
-
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'update_checker.dart';
 
@@ -77,47 +80,44 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
         ],
       ),
       body: widget.navigationShell,
-      bottomNavigationBar: BottomNavigationBar(
-        type: .fixed,
-        backgroundColor: context.colorScheme.onPrimary,
-        currentIndex: widget.navigationShell.currentIndex,
-        onTap: (i) {
-          widget.navigationShell.goBranch(
-            i,
-            initialLocation: i == widget.navigationShell.currentIndex,
+      bottomNavigationBar: BlocBuilder<ProfileBloc, ProfileState>(
+        bloc: getIt<ProfileBloc>(),
+        builder: (context, state) {
+          final tabs = bottomNavTabs(
+            state.profile?.profile.userType ?? UserType.farmer,
+          );
+          final branches = tabs.map((tab) => tab.branch).toList();
+          final selected = branches.indexOf(widget.navigationShell.currentIndex);
+          return BottomNavigationBar(
+            type: .fixed,
+            backgroundColor: context.colorScheme.onPrimary,
+            currentIndex: selected < 0 ? 0 : selected,
+            onTap: (i) {
+              widget.navigationShell.goBranch(
+                branches[i],
+                initialLocation: branches[i] == widget.navigationShell.currentIndex,
+              );
+            },
+            selectedLabelStyle: context.textTheme.labelLarge?.copyWith(
+              fontWeight: .bold,
+            ),
+            unselectedLabelStyle: context.textTheme.labelSmall?.copyWith(
+              fontWeight: .bold,
+            ),
+            elevation: 0,
+            selectedItemColor: context.colorScheme.primary,
+            unselectedItemColor: context.colorScheme.onSurfaceVariant,
+            items: tabs
+                .map(
+                  (tab) => BottomNavigationBarItem(
+                    icon: Icon(tab.icon, size: 22.r),
+                    activeIcon: Icon(tab.icon, size: 22.r),
+                    label: tab.label,
+                  ),
+                )
+                .toList(),
           );
         },
-        selectedLabelStyle: context.textTheme.labelLarge?.copyWith(
-          fontWeight: .bold,
-        ),
-        unselectedLabelStyle: context.textTheme.labelSmall?.copyWith(
-          fontWeight: .bold,
-        ),
-        elevation: 0,
-        selectedItemColor: context.colorScheme.primary,
-        unselectedItemColor: context.colorScheme.onSurfaceVariant,
-        items: [
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.home, size: 22.r),
-            activeIcon: Icon(LucideIcons.home, size: 22.r),
-            label: 'الرئيسية',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.store, size: 22.r),
-            activeIcon: Icon(LucideIcons.store, size: 22.r),
-            label: 'المحلات و المزارع',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.users, size: 22.r),
-            activeIcon: Icon(LucideIcons.users, size: 22.r),
-            label: 'مهندسين التوزيع',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.user, size: 22.r),
-            activeIcon: Icon(LucideIcons.user, size: 22.r),
-            label: 'حسابي',
-          ),
-        ],
       ),
     );
   }

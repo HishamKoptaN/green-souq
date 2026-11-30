@@ -81,7 +81,9 @@ class DrawerMenuList extends StatelessWidget {
           ServiceTile(
             icon: Icons.settings,
             title: 'إعدادات الحساب والأمان',
-            onTap: () {},
+            onTap: () {
+              context.go('/settings');
+            },
           ),
         ],
       );
