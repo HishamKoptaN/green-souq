@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+
 import '../env.dart';
 import '../firebase/dev/firebase_options.dart';
 
@@ -23,12 +24,12 @@ class DevEnv extends Env {
 
   @override
   String get authBaseUrl {
-    return '$baseUrl/api/auth/';
+    return '$baseUrl/api/v1/auth/';
   }
 
   @override
   String get userBaseUrl {
-    return '$baseUrl/api/user/';
+    return '$baseUrl/api/v1/user/';
   }
 
   @override
