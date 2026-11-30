@@ -5,6 +5,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/theme/extensions/theme_ext.dart';
+import '../../../../core/utils/services/device_service.dart';
+import '../../../../core/widgets/coming_soon_modal.dart';
 import '../../../../core/widgets/custom_scaffold.dart';
 import '../../../auth/auth/present/bloc/auth_bloc.dart';
 import '../../../auth/change_pass/present/views/change_pass_view.dart';
@@ -63,6 +65,17 @@ class SettingsView extends StatelessWidget {
             },
           ),
           ServiceTile(
+            icon: LucideIcons.shieldHalf,
+            title: 'التحقق بخطوتين (2FA)',
+            badgeText: 'قريباً',
+            onTap: () {
+              openComingSoonModal(
+                title: 'التحقق بخطوتين',
+                desc: 'نعمل على تفعيل التحقق برمز OTP لحماية حسابك.',
+              );
+            },
+          ),
+          ServiceTile(
             icon: LucideIcons.shieldCheck,
             title: 'سياسة الخصوصية',
             onTap: () {
@@ -74,6 +87,45 @@ class SettingsView extends StatelessWidget {
             title: 'حذف الحساب',
             onTap: () {
               context.push('/${DeleteAccountView.routeName}');
+            },
+          ),
+          _sectionTitle(context, 'الجلسات النشطة'),
+          FutureBuilder(
+            future: DeviceService.getDeviceInfo(),
+            builder: (context, snapshot) {
+              final device = snapshot.data;
+              return ListTile(
+                leading: Icon(
+                  LucideIcons.smartphone,
+                  color: context.colorScheme.primary,
+                ),
+                title: Text(device?.model ?? 'هذا الجهاز'),
+                subtitle: Text(device?.os ?? DeviceService.getPlatformInfo()),
+                trailing: Container(
+                  padding: .symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.primaryContainer,
+                    borderRadius: .circular(8.r),
+                  ),
+                  child: Text(
+                    'الجلسة الحالية',
+                    style: context.textTheme.bodySmall?.copyWith(
+                      color: context.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+          ServiceTile(
+            icon: LucideIcons.monitorOff,
+            title: 'إنهاء الجلسات الأخرى',
+            badgeText: 'قريباً',
+            onTap: () {
+              openComingSoonModal(
+                title: 'إدارة الجلسات',
+                desc: 'ستتمكن من إنهاء جميع الجلسات الأخرى من هنا.',
+              );
             },
           ),
           Padding(
