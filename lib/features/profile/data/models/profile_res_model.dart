@@ -16,6 +16,7 @@ abstract class ProfileModel with _$ProfileModel {
     String? longitude,
     String? phone,
     @JsonKey(name: 'created_at') @Default('') String createdAt,
+    @Default(false) bool verified,
   }) = _ProfileModel;
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) =>

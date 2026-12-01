@@ -29,6 +29,7 @@ extension ProfileModelX on ProfileModel {
       latitude: latitude,
       longitude: longitude,
       createdAt: createdAt,
+      verified: verified,
     );
   }
 }

@@ -18,6 +18,7 @@ _ProfileModel _$ProfileModelFromJson(Map<String, dynamic> json) =>
       longitude: json['longitude'] as String?,
       phone: json['phone'] as String?,
       createdAt: json['created_at'] as String? ?? '',
+      verified: json['verified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
@@ -32,4 +33,5 @@ Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
       'longitude': instance.longitude,
       'phone': instance.phone,
       'created_at': instance.createdAt,
+      'verified': instance.verified,
     };
