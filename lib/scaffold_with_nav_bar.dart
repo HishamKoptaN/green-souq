@@ -18,8 +18,6 @@ import 'features/profile/present/views/profile/profile_view.dart';
 import 'profile_icon_btn.dart';
 import 'features/drawer/drawer_card.dart';
 
-import 'update_checker.dart';
-
 class ScaffoldWithNavBar extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
   const ScaffoldWithNavBar({super.key, required this.navigationShell});
@@ -32,9 +30,6 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
-      UpdateChecker.checkForUpdate(context);
-    });
   }
 
   @override
