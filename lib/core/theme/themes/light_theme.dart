@@ -2,14 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../extensions/theme_ext.dart';
 import '../theme_components/input_decoration_theme.dart';
 
-ThemeData lightTheme({required BuildContext context}) {
+ThemeData lightTheme() {
   final colorScheme = ColorScheme.fromSeed(
     seedColor: const Color(0xFF22C55E),
     brightness: .light,
   );
+  final textTheme = ThemeData(
+    useMaterial3: true,
+    colorScheme: colorScheme,
+  ).textTheme;
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
@@ -33,33 +36,32 @@ ThemeData lightTheme({required BuildContext context}) {
     ),
     // extensions:  [SkeletonizerConfigData()],
     cardTheme: CardThemeData(
-      color: context.colorScheme.onPrimary,
+      color: colorScheme.onPrimary,
       shape: RoundedRectangleBorder(
         borderRadius: .circular(12.r),
-        side: BorderSide(
-          color: context.colorScheme.primary.withValues(alpha: 0.3),
-        ),
+        side: BorderSide(color: colorScheme.primary.withValues(alpha: 0.3)),
       ),
-      shadowColor: context.colorScheme.shadow.withValues(alpha: 0.02),
+      shadowColor: colorScheme.shadow.withValues(alpha: 0.02),
     ),
     // iconTheme: IconThemeData(size: 12.r),
     //appBarTheme: appBarTheme(colorScheme: colorScheme),
-    inputDecorationTheme: inputDecorationTheme(colorScheme: colorScheme),
+    inputDecorationTheme: inputDecorationTheme(
+      colorScheme: colorScheme,
+      textTheme: textTheme,
+    ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         padding: .symmetric(vertical: 2.h, horizontal: 6.w),
         shape: RoundedRectangleBorder(borderRadius: .circular(8.r)),
-        side: BorderSide(
-          color: context.colorScheme.primary.withValues(alpha: 0.3),
-        ),
+        side: BorderSide(color: colorScheme.primary.withValues(alpha: 0.3)),
         iconAlignment: .end,
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
         textStyle: .all(
-          context.textTheme.labelLarge?.copyWith(
-            color: context.colorScheme.onPrimary,
+          textTheme.labelLarge?.copyWith(
+            color: colorScheme.onPrimary,
             fontWeight: .bold,
           ),
         ),

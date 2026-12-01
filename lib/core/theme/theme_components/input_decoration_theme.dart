@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-InputDecorationTheme inputDecorationTheme({required ColorScheme colorScheme}) {
-  final textTheme = ThemeData(colorScheme: colorScheme).textTheme;
+/// حقول الإدخال تُبنى من مخطط الألوان الصريح حتى لا تقع في مخطط الثيم
+/// الاحتياطي الفاتح عند إنشائها قبل MaterialApp.
+InputDecorationTheme inputDecorationTheme({
+  required ColorScheme colorScheme,
+  required TextTheme textTheme,
+}) {
+  final border = OutlineInputBorder(borderRadius: .circular(8.r));
   return InputDecorationTheme(
     filled: true,
     fillColor: colorScheme.surfaceContainerLowest,
@@ -21,6 +26,12 @@ InputDecorationTheme inputDecorationTheme({required ColorScheme colorScheme}) {
       color: colorScheme.onSurface,
     ),
     contentPadding: .symmetric(vertical: 14.h, horizontal: 16.w),
-    border: OutlineInputBorder(borderRadius: .circular(8.r), borderSide: .none),
+    border: border.copyWith(borderSide: .none),
+    enabledBorder: border.copyWith(
+      borderSide: BorderSide(color: colorScheme.outlineVariant),
+    ),
+    focusedBorder: border.copyWith(
+      borderSide: BorderSide(color: colorScheme.primary),
+    ),
   );
 }
