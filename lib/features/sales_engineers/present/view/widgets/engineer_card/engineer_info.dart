@@ -97,36 +97,37 @@ class EngineerInfo extends StatelessWidget {
                   overflow: .ellipsis,
                 ),
               ),
-              Container(
-                padding: .symmetric(horizontal: 8.w, vertical: 2.h),
-                decoration: BoxDecoration(
-                  color: context.colorScheme.primaryContainer.withValues(
-                    alpha: 0.15,
-                  ),
-                  borderRadius: .circular(8.r),
-                  border: .all(
-                    color: context.colorScheme.primary.withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Row(
-                  spacing: 4.w,
-                  children: [
-                    Icon(
-                      Icons.near_me,
-                      size: 12.r,
-                      color: context.colorScheme.primary,
+              if (salesEngineer.distance.isNotEmpty)
+                Container(
+                  padding: .symmetric(horizontal: 8.w, vertical: 2.h),
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.primaryContainer.withValues(
+                      alpha: 0.15,
                     ),
-                    Text(
-                      'يبعد ${salesEngineer.distance} كم',
-                      style: context.textTheme.bodySmall?.copyWith(
+                    borderRadius: .circular(8.r),
+                    border: .all(
+                      color: context.colorScheme.primary.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  child: Row(
+                    spacing: 4.w,
+                    children: [
+                      Icon(
+                        Icons.near_me,
+                        size: 12.r,
                         color: context.colorScheme.primary,
-                        fontWeight: .bold,
-                        fontSize: 11.sp,
                       ),
-                    ),
-                  ],
+                      Text(
+                        'يبعد ${salesEngineer.distance} كم',
+                        style: context.textTheme.bodySmall?.copyWith(
+                          color: context.colorScheme.primary,
+                          fontWeight: .bold,
+                          fontSize: 11.sp,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
           Gap(6.h),
