@@ -5,8 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../dimensions.dart';
 import '../theme_components/app_bar_theme.dart';
 import '../theme_components/bottom_sheet_theme.dart';
+import '../theme_components/checkbox_theme.dart';
 import '../theme_components/dialog_theme_data.dart';
 import '../theme_components/input_decoration_theme.dart';
+import '../theme_components/snackbar_theme.dart';
+import '../theme_components/switch_theme_data.dart';
 
 /// ثيم ليلي مكتمل العناصر؛ يُبنى من colorScheme الخاص به لا من سياق خارجي،
 /// حتى لا تتسرب ألوان الثيم الفاتح الاحتياطي إلى حقول الإدخال والبطاقات.
@@ -58,6 +61,12 @@ ThemeData darkTheme() {
     ),
     bottomSheetTheme: bottomSheetTheme(colorScheme: colorScheme),
     dialogTheme: dialogThemeData(colorScheme: colorScheme, textTheme: textTheme),
+    snackBarTheme: snackBarTheme(
+      colorScheme: colorScheme,
+      textTheme: textTheme,
+    ),
+    switchTheme: switchThemeData(colorScheme: colorScheme),
+    checkboxTheme: checkboxTheme(colorScheme: colorScheme),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
         textStyle: .all(
