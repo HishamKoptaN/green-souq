@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/di/dependency_injection.dart';
@@ -44,10 +45,26 @@ class ComplaintsScreen extends StatelessWidget {
               },
               failure: (_) {
                 return Center(
-                  child: Text(
-                    'تعذّر تحميل الشكاوى. حاول مرة أخرى.',
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: Theme.of(context).colorScheme.error),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'تعذّر تحميل الشكاوى. حاول مرة أخرى.',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          context.read<ComplaintsBloc>().add(
+                                const ComplaintsEvent.started(),
+                              );
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('إعادة المحاولة'),
+                      ),
+                    ],
                   ),
                 );
               },

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../../core/widgets/feedback/custom_empty_widget.dart';
 import '../../../domain/entities/complaint_entity.dart';
 
 class ComplaintsListWidget extends StatelessWidget {
@@ -11,11 +13,14 @@ class ComplaintsListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (complaints.isEmpty) {
-      return Center(
-        child: Text(
-          'لا توجد شكاوى حتى الآن',
-          style: Theme.of(context).textTheme.bodyMedium,
+      return CustomEmptyWidget(
+        icon: Icon(
+          Icons.forum_outlined,
+          size: 48.r,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
+        title: 'لا توجد شكاوى حتى الآن',
+        subtitle: 'اضغط + لإرسال أول شكوى للإدارة.',
       );
     }
     return ListView.builder(
@@ -39,6 +44,26 @@ class ComplaintsListWidget extends StatelessWidget {
                 Text(
                   complaint.description,
                   style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                SizedBox(height: 8.h),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.access_time,
+                      size: 12.r,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    SizedBox(width: 4.w),
+                    Text(
+                      DateFormat(
+                        'dd/MM/yyyy HH:mm',
+                        'ar',
+                      ).format(complaint.createdAt.toLocal()),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

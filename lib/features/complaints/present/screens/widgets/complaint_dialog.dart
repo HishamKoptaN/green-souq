@@ -36,8 +36,20 @@ class _ComplaintDialogState extends State<ComplaintDialog> {
     final title = _titleController.text.trim();
     final description = _descController.text.trim();
     setState(() {
-      _titleError = title.isEmpty ? 'العنوان مطلوب' : null;
-      _descriptionError = description.isEmpty ? 'الوصف مطلوب' : null;
+      if (title.isEmpty) {
+        _titleError = 'العنوان مطلوب';
+      } else if (title.length < 3) {
+        _titleError = 'العنوان قصير جداً (3 أحرف على الأقل)';
+      } else {
+        _titleError = null;
+      }
+      if (description.isEmpty) {
+        _descriptionError = 'الوصف مطلوب';
+      } else if (description.length < 10) {
+        _descriptionError = 'الوصف قصير جداً (10 أحرف على الأقل)';
+      } else {
+        _descriptionError = null;
+      }
     });
     if (_titleError != null || _descriptionError != null) {
       return;
