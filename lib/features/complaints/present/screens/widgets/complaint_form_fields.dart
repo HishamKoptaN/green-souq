@@ -23,6 +23,7 @@ class ComplaintFormFields extends StatelessWidget {
       children: [
         TextField(
           controller: titleController,
+          maxLength: 100,
           decoration: const InputDecoration(labelText: 'العنوان'),
         ),
         if (titleError != null)
@@ -38,6 +39,7 @@ class ComplaintFormFields extends StatelessWidget {
         TextField(
           controller: descriptionController,
           maxLines: 3,
+          maxLength: 500,
           decoration: const InputDecoration(labelText: 'الوصف'),
         ),
         if (descriptionError != null)
