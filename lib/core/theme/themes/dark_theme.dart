@@ -18,7 +18,7 @@ ThemeData darkTheme({required BuildContext context}) {
     primaryColor: colorScheme.primary,
     // extensions: const [SkeletonizerConfigData()],
     appBarTheme: appBarTheme(colorScheme: colorScheme),
-    inputDecorationTheme: inputDecorationTheme(context: context),
+    inputDecorationTheme: inputDecorationTheme(colorScheme: colorScheme),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
         textStyle: .all(

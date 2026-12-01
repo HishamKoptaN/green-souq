@@ -44,7 +44,7 @@ ThemeData lightTheme({required BuildContext context}) {
     ),
     // iconTheme: IconThemeData(size: 12.r),
     //appBarTheme: appBarTheme(colorScheme: colorScheme),
-    inputDecorationTheme: inputDecorationTheme(context: context),
+    inputDecorationTheme: inputDecorationTheme(colorScheme: colorScheme),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         padding: .symmetric(vertical: 2.h, horizontal: 6.w),
