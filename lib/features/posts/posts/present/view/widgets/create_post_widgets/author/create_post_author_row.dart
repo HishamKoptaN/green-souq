@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:green/core/widgets/custom_avater_placholder.dart';
 import 'package:green/core/widgets/custom_image.dart';
 import 'package:green/features/profile/present/bloc/profile_bloc.dart';
 
@@ -32,6 +33,7 @@ class CreatePostAuthorRow extends StatelessWidget {
                     child: CustomImage(
                       path: getIt<ProfileBloc>().state.profile?.avatar ?? '',
                       fit: .cover,
+                      placeholder: const CustomAvatarPlaceholder(),
                     ),
                   ),
                 ),

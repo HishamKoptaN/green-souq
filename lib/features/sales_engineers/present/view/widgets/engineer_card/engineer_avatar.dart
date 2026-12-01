@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:green/core/theme/extensions/theme_ext.dart';
+import 'package:green/core/widgets/custom_avater_placholder.dart';
 import 'package:green/core/widgets/custom_image.dart';
 import 'package:green/features/sales_engineers/domain/entities/sales_engineer_entity.dart';
 
@@ -38,20 +39,10 @@ class EngineerAvatar extends StatelessWidget {
                       width: 56.r,
                       height: 56.r,
                       fit: .cover,
+                      placeholder: const CustomAvatarPlaceholder(),
                     ),
                   )
-                : Text(
-                    salesEngineer.name.isNotEmpty
-                        ? salesEngineer.name.substring(
-                            0,
-                            min(2, salesEngineer.name.length),
-                          )
-                        : 'م',
-                    style: context.textTheme.titleMedium?.copyWith(
-                      color: context.colorScheme.onPrimary,
-                      fontWeight: .bold,
-                    ),
-                  ),
+                : const CustomAvatarPlaceholder(),
           ),
           Positioned(
             bottom: -2.r,
@@ -82,6 +73,4 @@ class EngineerAvatar extends StatelessWidget {
       );
     }
   }
-
-  int min(int a, int b) => a < b ? a : b;
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/theme/extensions/theme_ext.dart';
+import '../../../../../../core/widgets/custom_avater_placholder.dart';
 import '../../../../../../core/widgets/custom_image.dart';
 
 class ProfileAvatarImage extends StatelessWidget {
@@ -49,6 +50,7 @@ class ProfileAvatarImage extends StatelessWidget {
             height: size.r,
             width: size.r,
             fit: .cover,
+            placeholder: const CustomAvatarPlaceholder(),
           ),
         ),
       ),

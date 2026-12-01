@@ -5,6 +5,8 @@ import 'package:form_inputs/form_inputs.dart';
 import 'package:green/core/di/dependency_injection.dart';
 
 import '../../../../../../../core/theme/extensions/theme_ext.dart';
+import '../../../../../../../core/widgets/custom_avater_placholder.dart';
+import '../../../../../../../core/widgets/custom_image.dart';
 import '../../../../../../../core/widgets/feedback/custom_empty_widget.dart';
 import '../../../../../../../core/widgets/loading/custom_circular_progress.dart';
 import '../../../../../../profile/present/bloc/profile_bloc.dart';
@@ -76,8 +78,13 @@ void showCommentsSheet({
                                     final cmnt = st.cmntsRes.cmnts[index];
                                     return ListTile(
                                       leading: CircleAvatar(
-                                        backgroundImage: NetworkImage(
-                                          cmnt.author?.avatar ?? '',
+                                        backgroundColor:
+                                            context.colorScheme.surface,
+                                        child: CustomImage(
+                                          path: cmnt.author?.avatar,
+                                          placeholder:
+                                              const CustomAvatarPlaceholder(),
+                                          fit: BoxFit.cover,
                                         ),
                                       ),
                                       title: Text(
@@ -100,8 +107,15 @@ void showCommentsSheet({
                                     return GestureDetector(
                                       onTap: () async {},
                                       child: CircleAvatar(
-                                        backgroundImage: NetworkImage(
-                                          st.profileState.profile.avatar ?? '',
+                                        backgroundColor:
+                                            context.colorScheme.surface,
+                                        child: CustomImage(
+                                          path:
+                                              st.profileState.profile.avatar ??
+                                              '',
+                                          placeholder:
+                                              const CustomAvatarPlaceholder(),
+                                          fit: BoxFit.cover,
                                         ),
                                       ),
                                     );

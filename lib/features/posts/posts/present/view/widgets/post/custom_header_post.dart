@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 
 import '../../../../../../../core/theme/extensions/theme_ext.dart';
 import '../../../../../../../core/utils/extensions/date_time_extensions.dart';
+import '../../../../../../../core/widgets/custom_avater_placholder.dart';
 import '../../../../../../../core/widgets/custom_image.dart';
 import '../../../../domain/entities/posts_res_entity.dart';
 
@@ -21,7 +22,10 @@ class CustomPostHeader extends StatelessWidget {
           backgroundColor: context.colorScheme.primaryContainer.withValues(
             alpha: .2,
           ),
-          child: CustomImage(path: post.author?.avatar),
+          child: CustomImage(
+            path: post.author?.avatar,
+            placeholder: const CustomAvatarPlaceholder(),
+          ),
         ),
         Gap(10.w),
         Expanded(

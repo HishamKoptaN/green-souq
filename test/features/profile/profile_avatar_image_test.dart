@@ -19,5 +19,8 @@ void main() {
     );
 
     expect(find.byType(ProfileAvatarImage), findsOneWidget);
+    // عند غياب صورة المستخدم، تظهر أيقونة مستخدم وليست أيقونة صورة.
+    expect(find.byIcon(Icons.person_rounded), findsWidgets);
+    expect(find.byIcon(Icons.image), findsNothing);
   });
 }

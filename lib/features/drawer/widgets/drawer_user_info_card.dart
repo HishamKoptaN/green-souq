@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/theme/extensions/theme_ext.dart';
+import '../../../core/widgets/custom_avater_placholder.dart';
 import '../../../core/widgets/custom_image.dart';
 import '../../profile/domain/entities/profile_entity.dart';
 
@@ -33,6 +34,7 @@ class DrawerUserInfoCard extends StatelessWidget {
                     width: 60.r,
                     height: 60.r,
                     path: profile.avatar,
+                    placeholder: const CustomAvatarPlaceholder(),
                   ),
                 ),
                 Positioned(
