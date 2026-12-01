@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../features/app_install/present/views/app_install_view.dart';
+
 import '../../../core/widgets/coming_soon_modal.dart';
 import '../service_tile.dart';
 import 'support/support_tiles.dart';
@@ -76,12 +78,21 @@ class DrawerMenuList extends StatelessWidget {
               );
             },
           ),
+          ServiceTile(
+            icon: Icons.smartphone,
+            title: 'حمّل التطبيق',
+            onTap: () {
+              context.go('/${AppInstallView.routeName}');
+            },
+          ),
           const SupportTiles(),
           const ThemeModeTile(),
           ServiceTile(
             icon: Icons.settings,
             title: 'إعدادات الحساب والأمان',
-            onTap: () {},
+            onTap: () {
+              context.go('/settings');
+            },
           ),
         ],
       );

@@ -19,6 +19,17 @@ void main() {
     expect(entity.read, isFalse);
   });
 
+  test('maps read_at to the read flag', () {
+    const model = NotificationModel(
+      id: 8,
+      title: 'مقروء',
+      body: 'نص',
+      readAt: '2026-11-30T10:00:00Z',
+    );
+
+    expect(model.toEntity().read, isTrue);
+  });
+
   test('uses empty strings for missing notification fields', () {
     final entity = const NotificationModel().toEntity();
 

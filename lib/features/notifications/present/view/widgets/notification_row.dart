@@ -8,13 +8,16 @@ import '../../../domain/entities/notification_entity.dart';
 
 class NotificationRow extends StatelessWidget {
   final NotificationEntity item;
-  const NotificationRow({super.key, required this.item});
+  final VoidCallback? onTap;
+  const NotificationRow({super.key, required this.item, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: .all(12.r),
-      child: Row(
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: .all(12.r),
+        child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12.w,
         children: [
@@ -52,7 +55,8 @@ class NotificationRow extends StatelessWidget {
               ],
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }

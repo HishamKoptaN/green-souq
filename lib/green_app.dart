@@ -47,8 +47,8 @@ class _GreenAppState extends State<GreenApp> {
                 return MaterialApp.router(
                   title: '',
                   debugShowCheckedModeBanner: false,
-                  theme: lightTheme(context: context),
-                  darkTheme: darkTheme(context: context),
+                  theme: lightTheme(),
+                  darkTheme: darkTheme(),
                   themeMode: themeState.maybeWhen(
                     loaded: (mode) {
                       return mode;

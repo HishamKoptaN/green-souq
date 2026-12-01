@@ -49,7 +49,9 @@ abstract class AppRouter {
       redirect: (context, state) {
         return getIt<AuthBloc>().state.whenOrNull(
           authenticated: () {
-            if (AppRouterRedirect.isPublic(state)) {
+            // صفحة التثبيت متاحة للجميع، بما في ذلك الزائر، لأنها تحتوي رابط المتجر.
+            if (AppRouterRedirect.isPublic(state) &&
+                state.matchedLocation != '/${AppInstallView.routeName}') {
               return kReleaseMode
                   ? '/${HomeView.routeName}'
                   : kIsWeb

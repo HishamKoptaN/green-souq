@@ -9,6 +9,7 @@ extension NotificationModelMapper on NotificationModel {
       title: title ?? '',
       body: body ?? '',
       createdAt: formatDate(dateTime: createdAt ?? ''),
+      read: readAt != null,
     );
   }
 }

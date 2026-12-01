@@ -8,6 +8,7 @@ import '../repo/notifications_repo.dart';
 abstract interface class NotificationsUseCasesContract {
   Future<ExecuteGuard<List<NotificationEntity>>> getNotifications();
   Future<ExecuteGuard<void>> markAsRead({required String id});
+  Future<ExecuteGuard<void>> markAllAsRead();
 }
 
 @lazySingleton
@@ -23,5 +24,10 @@ class NotificationsUseCases implements NotificationsUseCasesContract {
   @override
   Future<ExecuteGuard<void>> markAsRead({required String id}) async {
     return await notificationsRepo.markAsRead(id: id);
+  }
+
+  @override
+  Future<ExecuteGuard<void>> markAllAsRead() async {
+    return await notificationsRepo.markAllAsRead();
   }
 }

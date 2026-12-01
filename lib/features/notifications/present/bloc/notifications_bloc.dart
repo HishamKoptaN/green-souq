@@ -32,33 +32,53 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
             emit(.failure(errorInfo: ErrorInfo(message: e.toString())));
           }
         },
+        markAllAsRead: () async {
+          final current = state.maybeWhen(
+            loaded: (notifications) => notifications,
+            orElse: () => null,
+          );
+          if (current == null) {
+            return;
+          }
+          emit(
+            .loaded(
+              notifications: current
+                  .map((item) => item.copyWith(read: true))
+                  .toList(),
+            ),
+          );
+          final res = await useCases.markAllAsRead();
+          await res.when(
+            success: (_) async {},
+            failure: (errorInfo) async {
+              emit(.loaded(notifications: current));
+            },
+          );
+        },
         markAsRead: (id) async {
-          // final idx = _notifications.indexWhere((n) => n.id == id);
-          // if (idx != -1) {
-          //   final updated = _notifications[idx].copyWith(read: true);
-          //   _notifications[idx] = updated;
-          //   emit(
-          //     NotificationsState.loaded(
-          //       notifications: _notifications,
-          //       hasMore: _hasMore,
-          //     ),
-          //   );
-          // }
-          // final res = await useCases.markAsRead(id: id);
-          // await res.when(
-          //   success: (_) async {},
-          //   failure: (ErrorInfo) async {
-          //     // revert if failed
-          //     if (idx != -1) {
-          //       _notifications[idx] =
-          //           _notifications[idx].copyWith(read: false);
-          //       emit(NotificationsState.loaded(
-          //         notifications: _notifications,
-          //         hasMore: _hasMore,
-          //       ),);
-          //     }
-          //   },
-          // );
+          final current = state.maybeWhen(
+            loaded: (notifications) => notifications,
+            orElse: () => null,
+          );
+          if (current == null) {
+            return;
+          }
+          final index = current.indexWhere((item) => item.id == id);
+          if (index == -1) {
+            return;
+          }
+          final updated = List<NotificationEntity>.from(current);
+          updated[index] = updated[index].copyWith(read: true);
+          emit(.loaded(notifications: updated));
+          final res = await useCases.markAsRead(id: id);
+          await res.when(
+            success: (_) async {},
+            failure: (errorInfo) async {
+              final reverted = List<NotificationEntity>.from(updated);
+              reverted[index] = reverted[index].copyWith(read: false);
+              emit(.loaded(notifications: reverted));
+            },
+          );
         },
       );
     });

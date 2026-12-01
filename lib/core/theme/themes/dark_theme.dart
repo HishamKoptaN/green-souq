@@ -1,28 +1,76 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../dimensions.dart';
-import '../extensions/theme_ext.dart';
 import '../theme_components/app_bar_theme.dart';
+import '../theme_components/bottom_sheet_theme.dart';
+import '../theme_components/checkbox_theme.dart';
+import '../theme_components/dialog_theme_data.dart';
 import '../theme_components/input_decoration_theme.dart';
+import '../theme_components/snackbar_theme.dart';
+import '../theme_components/switch_theme_data.dart';
 
-ThemeData darkTheme({required BuildContext context}) {
+/// ثيم ليلي مكتمل العناصر؛ يُبنى من colorScheme الخاص به لا من سياق خارجي،
+/// حتى لا تتسرب ألوان الثيم الفاتح الاحتياطي إلى حقول الإدخال والبطاقات.
+ThemeData darkTheme() {
   final colorScheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF22C55E),
+    seedColor: const Color(0xFF16834B),
     brightness: .dark,
   );
+  final textTheme = ThemeData(
+    useMaterial3: true,
+    colorScheme: colorScheme,
+  ).textTheme;
+
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
     brightness: .dark,
+    scaffoldBackgroundColor: colorScheme.surface,
     primaryColor: colorScheme.primary,
-    // extensions: const [SkeletonizerConfigData()],
     appBarTheme: appBarTheme(colorScheme: colorScheme),
-    inputDecorationTheme: inputDecorationTheme(context: context),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        .android: ZoomPageTransitionsBuilder(),
+        .iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
+    cardTheme: CardThemeData(
+      color: colorScheme.surfaceContainerLow,
+      elevation: 0,
+      margin: .all(8.r),
+      shape: RoundedRectangleBorder(
+        borderRadius: .circular(12.r),
+        side: BorderSide(color: colorScheme.outlineVariant),
+      ),
+      shadowColor: colorScheme.shadow.withValues(alpha: .25),
+    ),
+    inputDecorationTheme: inputDecorationTheme(
+      colorScheme: colorScheme,
+      textTheme: textTheme,
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        padding: .symmetric(vertical: 2.h, horizontal: 6.w),
+        shape: RoundedRectangleBorder(borderRadius: .circular(8.r)),
+        side: BorderSide(color: colorScheme.outline),
+        foregroundColor: colorScheme.primary,
+        iconAlignment: .end,
+      ),
+    ),
+    bottomSheetTheme: bottomSheetTheme(colorScheme: colorScheme),
+    dialogTheme: dialogThemeData(colorScheme: colorScheme, textTheme: textTheme),
+    snackBarTheme: snackBarTheme(
+      colorScheme: colorScheme,
+      textTheme: textTheme,
+    ),
+    switchTheme: switchThemeData(colorScheme: colorScheme),
+    checkboxTheme: checkboxTheme(colorScheme: colorScheme),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
         textStyle: .all(
-          context.textTheme.labelLarge?.copyWith(
+          textTheme.labelLarge?.copyWith(
             color: colorScheme.onPrimary,
             fontWeight: .bold,
           ),

@@ -13,6 +13,18 @@ class EngineerActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     {
+      if (salesEngineer.phone.isEmpty) {
+        return Padding(
+          padding: .symmetric(vertical: 8.h),
+          child: Text(
+            'رقم التواصل غير متوفر',
+            style: context.textTheme.bodySmall?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        );
+      }
+
       return Row(
         spacing: 8.w,
         children: [
