@@ -38,11 +38,12 @@ class _NotificationsViewState extends State<NotificationsView> {
           BlocBuilder<NotificationsBloc, NotificationsState>(
             bloc: _bloc,
             builder: (context, state) {
-              final hasItems = state.maybeWhen(
-                loaded: (notifications) => (notifications ?? []).isNotEmpty,
+              final hasUnread = state.maybeWhen(
+                loaded: (notifications) =>
+                    (notifications ?? []).any((item) => !item.read),
                 orElse: () => false,
               );
-              if (!hasItems) {
+              if (!hasUnread) {
                 return const SizedBox.shrink();
               }
               return IconButton(
