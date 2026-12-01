@@ -6,7 +6,7 @@ import '../theme_components/input_decoration_theme.dart';
 
 ThemeData lightTheme() {
   final colorScheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF22C55E),
+    seedColor: const Color(0xFF16834B),
     brightness: .light,
   );
   final textTheme = ThemeData(

@@ -12,7 +12,7 @@ import '../theme_components/input_decoration_theme.dart';
 /// حتى لا تتسرب ألوان الثيم الفاتح الاحتياطي إلى حقول الإدخال والبطاقات.
 ThemeData darkTheme() {
   final colorScheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF22C55E),
+    seedColor: const Color(0xFF16834B),
     brightness: .dark,
   );
   final textTheme = ThemeData(

@@ -205,9 +205,12 @@ class NotificationIconButton extends StatelessWidget {
                   width: 9,
                   height: 9,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD32F2F),
+                    color: context.colorScheme.error,
                     shape: .circle,
-                    border: .all(color: const Color(0xFFE2F1E7), width: 1.5),
+                    border: .all(
+                      color: context.colorScheme.error.withValues(alpha: .35),
+                      width: 1.5,
+                    ),
                   ),
                 ),
               ),
