@@ -43,4 +43,13 @@ void main() {
 
     verify(() => repo.markAsRead(id: '1')).called(1);
   });
+  test('delegates marking all notifications as read', () async {
+    when(
+      () => repo.markAllAsRead(),
+    ).thenAnswer((_) async => const ExecuteGuard.success(data: null));
+
+    await NotificationsUseCases(repo).markAllAsRead();
+
+    verify(() => repo.markAllAsRead()).called(1);
+  });
 }

@@ -80,4 +80,12 @@ void main() {
     verify(() => api.markAsRead('7')).called(1);
     expect(result.toString(), contains('success'));
   });
+  test('markAllAsRead calls the API and returns success', () async {
+    when(() => api.markAllAsRead()).thenAnswer((_) async {});
+
+    final result = await NotificationsRepoImpl(api).markAllAsRead();
+
+    verify(() => api.markAllAsRead()).called(1);
+    expect(result.toString(), contains('success'));
+  });
 }

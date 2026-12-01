@@ -96,4 +96,31 @@ void main() {
       verify(() => useCases.markAsRead(id: '1')).called(1);
     },
   );
+  blocTest<NotificationsBloc, NotificationsState>(
+    'marks all notifications as read optimistically',
+    build: () {
+      when(() => useCases.getNotifications()).thenAnswer(
+        (_) async => const ExecuteGuard.success(data: [item]),
+      );
+      when(() => useCases.markAllAsRead()).thenAnswer(
+        (_) async => const ExecuteGuard.success(data: null),
+      );
+      return NotificationsBloc(useCases)
+        ..add(const NotificationsEvent.getNotifications());
+    },
+    act: (bloc) {
+      bloc.add(const NotificationsEvent.markAllAsRead());
+    },
+    verify: (bloc) {
+      bloc.state.maybeWhen(
+        loaded: (notifications) {
+          expect(notifications?.first.read, isTrue);
+        },
+        orElse: () {
+          fail('expected loaded state');
+        },
+      );
+      verify(() => useCases.markAllAsRead()).called(1);
+    },
+  );
 }
