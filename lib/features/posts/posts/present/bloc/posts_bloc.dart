@@ -40,7 +40,6 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
       _userId = ev.userId;
       try {
         emit(.loading());
-        emit(.loaded());
         await useCases.get(page: 1, type: _type, userId: _userId);
       } catch (e) {
         emit(.failure(errorInfo: ErrorInfo(message: e.toString())));

@@ -17,6 +17,7 @@ import 'features/profile/present/bloc/profile_bloc.dart';
 import 'features/profile/present/views/profile/profile_view.dart';
 import 'profile_icon_btn.dart';
 import 'features/drawer/drawer_card.dart';
+import 'features/posts/posts/present/bloc/posts_bloc.dart';
 
 class ScaffoldWithNavBar extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -100,6 +101,13 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
             backgroundColor: context.colorScheme.onPrimary,
             currentIndex: selected < 0 ? 0 : selected,
             onTap: (i) {
+              // عند العودة للرئيسية نُعيد تحميل المنشورات؛ صفحة الملف الشخصي
+              // تستخدم نفس الـ PostsBloc بفلتر "me" فتُفرغ حالة الرئيسية.
+              if (branches[i] == NavBranches.home) {
+                getIt<PostsBloc>().add(
+                      const .watch(type: null, userId: null),
+                    );
+              }
               widget.navigationShell.goBranch(
                 branches[i],
                 initialLocation: branches[i] == widget.navigationShell.currentIndex,
