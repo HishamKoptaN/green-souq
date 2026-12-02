@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:green/core/blocs/theme_bloc.dart';
+import 'package:green/features/auth/auth/present/bloc/auth_bloc.dart';
 import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import 'package:green/features/profile/domain/entities/profile_entity.dart';
@@ -19,6 +20,8 @@ import 'package:path_provider/path_provider.dart';
 class _MockProfileUseCases extends Mock implements ProfileUseCases {}
 
 class _MockPostsBloc extends Mock implements PostsBloc {}
+
+class _MockAuthBloc extends Mock implements AuthBloc {}
 
 StatefulShellBranch _branch(String path) => StatefulShellBranch(
   routes: [
@@ -49,7 +52,13 @@ void main() {
     bloc.add(const ProfileEvent.getProfile());
     await bloc.stream.firstWhere((s) => s.profile != null);
     getIt.reset();
+    final authBloc = _MockAuthBloc();
+    when(() => authBloc.state).thenReturn(const AuthState.authenticated());
+    when(() => authBloc.stream).thenAnswer(
+      (_) => Stream.value(const AuthState.authenticated()),
+    );
     getIt.registerSingleton<ThemeBloc>(ThemeBloc());
+    getIt.registerSingleton<AuthBloc>(authBloc);
     getIt.registerSingleton<ProfileBloc>(bloc);
     getIt.registerSingleton<PostsBloc>(_MockPostsBloc());
   });
@@ -101,4 +110,33 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(router.state.uri.path, '/home');
   });
+
+  testWidgets('guest sees all app sections in the bottom bar', (tester) async {
+    await getIt.unregister<AuthBloc>();
+    final guestAuth = _MockAuthBloc();
+    when(() => guestAuth.state).thenReturn(const AuthState.unauthenticated());
+    when(() => guestAuth.stream).thenAnswer(
+      (_) => Stream.value(const AuthState.unauthenticated()),
+    );
+    getIt.registerSingleton<AuthBloc>(guestAuth);
+
+    final router = buildRouter();
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, _) => MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    expect(find.text('المحلات'), findsOneWidget);
+    expect(find.text('المهندسين'), findsOneWidget);
+    expect(find.text('الوظائف'), findsOneWidget);
+    expect(find.text('المنتجات'), findsOneWidget);
+
+    await tester.tap(find.text('المهندسين'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(router.state.uri.path, '/engineers');
+  });
+
 }
