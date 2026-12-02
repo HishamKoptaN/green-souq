@@ -9,6 +9,7 @@ import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import 'package:green/features/profile/domain/entities/profile_entity.dart';
 import 'package:green/features/profile/domain/use_cases/profile_use_cases.dart';
+import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
 import 'package:green/features/profile/present/bloc/profile_bloc.dart';
 import 'package:green/scaffold_with_nav_bar.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -16,6 +17,8 @@ import 'package:mocktail/mocktail.dart';
 import 'package:path_provider/path_provider.dart';
 
 class _MockProfileUseCases extends Mock implements ProfileUseCases {}
+
+class _MockPostsBloc extends Mock implements PostsBloc {}
 
 StatefulShellBranch _branch(String path) => StatefulShellBranch(
   routes: [
@@ -48,6 +51,7 @@ void main() {
     getIt.reset();
     getIt.registerSingleton<ThemeBloc>(ThemeBloc());
     getIt.registerSingleton<ProfileBloc>(bloc);
+    getIt.registerSingleton<PostsBloc>(_MockPostsBloc());
   });
 
   GoRouter buildRouter() {
