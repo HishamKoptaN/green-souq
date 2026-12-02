@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/theme/extensions/theme_ext.dart';
@@ -9,6 +10,7 @@ import '../../../../core/widgets/feedback/custom_error_widg.dart';
 import '../../../../core/widgets/forms/translated_text.dart';
 import '../../../../core/widgets/loading/custom_circular_progress.dart';
 import '../bloc/notifications_bloc.dart';
+import '../../domain/entities/notification_entity.dart';
 import 'widgets/widgets.dart';
 
 class NotificationsView extends StatefulWidget {
@@ -38,11 +40,12 @@ class _NotificationsViewState extends State<NotificationsView> {
           BlocBuilder<NotificationsBloc, NotificationsState>(
             bloc: _bloc,
             builder: (context, state) {
-              final hasItems = state.maybeWhen(
-                loaded: (notifications) => (notifications ?? []).isNotEmpty,
+              final hasUnread = state.maybeWhen(
+                loaded: (notifications) =>
+                    (notifications ?? []).any((item) => !item.read),
                 orElse: () => false,
               );
-              if (!hasItems) {
+              if (!hasUnread) {
                 return const SizedBox.shrink();
               }
               return IconButton(
@@ -60,7 +63,24 @@ class _NotificationsViewState extends State<NotificationsView> {
         bloc: _bloc,
         builder: (context, state) {
           return state.maybeWhen(
-            loading: () => const Center(child: CustomCircularProgress()),
+            loading: () => Skeletonizer(
+              enabled: true,
+              child: ListView.separated(
+                padding: .all(12.r),
+                itemCount: 5,
+                itemBuilder: (context, index) {
+                  return const NotificationRow(
+                    item: NotificationEntity(
+                      id: 'skeleton',
+                      title: 'تحميل الإشعار',
+                      body: 'نص الإشعار',
+                      createdAt: 'اليوم',
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => const Divider(),
+              ),
+            ),
             loaded: (notifications) {
               if (notifications == null || notifications.isEmpty) {
                 return CustomEmptyWidget(

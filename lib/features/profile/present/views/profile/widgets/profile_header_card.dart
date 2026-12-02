@@ -38,11 +38,12 @@ class ProfileHeaderCard extends StatelessWidget {
                 ),
               ),
               Gap(4.w),
-              Icon(
-                Icons.verified,
-                size: 18.r,
-                color: context.colorScheme.primary,
-              ),
+              if (profile.verified ?? false)
+                Icon(
+                  Icons.verified,
+                  size: 18.r,
+                  color: context.colorScheme.primary,
+                ),
             ],
           ),
           // Gap(6.h),

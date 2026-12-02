@@ -27,6 +27,18 @@ class ScaffoldWithNavBar extends StatefulWidget {
 }
 
 class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
+  String get _title {
+    return switch (widget.navigationShell.currentIndex) {
+      NavBranches.shops => 'المحلات والزراعة',
+      NavBranches.engineers => 'مهندسين التوزيع',
+      NavBranches.jobs => 'الوظائف',
+      NavBranches.products => 'المنتجات',
+      NavBranches.profile => 'حسابي',
+      NavBranches.settings => 'الإعدادات',
+      _ => 'الرئيسية',
+    };
+  }
+
   @override
   void initState() {
     super.initState();
@@ -37,7 +49,7 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
     return CustomScaffold(
       drawer: DrawerCard(),
       appBar: AppBar(
-        title: const Text('الرئيسية'),
+        title: Text(_title),
         actionsPadding: .symmetric(horizontal: 8.w),
         leading: Builder(
           builder: (BuildContext context) {

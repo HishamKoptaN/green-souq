@@ -21,5 +21,6 @@ abstract class ProfileEntity with _$ProfileEntity {
     String? createdAt,
     int? postsCount,
     int? followersCount,
+    bool? verified,
   }) = _ProfileEntity;
 }

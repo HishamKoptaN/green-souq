@@ -15,12 +15,15 @@ Widget wrap(Widget child) {
 }
 
 void main() {
-  testWidgets('renders the engineer avatar initials', (tester) async {
+  testWidgets('renders a user icon when avatar is missing', (tester) async {
     const engineer = SalesEngineerEntity(id: '1', name: 'مهندس الواحة');
 
     await tester.pumpWidget(wrap(const EngineerAvatar(salesEngineer: engineer)));
 
-    expect(find.text('مه'), findsWidgets);
+    // لا أيقونة صورة، بل أيقونة مستخدم عند غياب الصورة.
+    expect(find.byIcon(Icons.person_rounded), findsWidgets);
+    expect(find.byIcon(Icons.image), findsNothing);
+    expect(find.text('مه'), findsNothing);
   });
 
   testWidgets('renders the network banner stats', (tester) async {
