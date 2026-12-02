@@ -71,3 +71,42 @@ List<BottomNavTab> bottomNavTabs(UserType type) => [
     branch: NavBranches.settings,
   ),
 ];
+
+/// الزائر يتصفح كل أقسام التطبيق؛ التسميات مختصرة لتناسب الشريط السفلي.
+List<BottomNavTab> guestBottomNavTabs() => const [
+  BottomNavTab(
+    label: 'الرئيسية',
+    icon: LucideIcons.home,
+    branch: NavBranches.home,
+  ),
+  BottomNavTab(
+    label: 'المحلات',
+    icon: LucideIcons.store,
+    branch: NavBranches.shops,
+  ),
+  BottomNavTab(
+    label: 'المهندسين',
+    icon: LucideIcons.users,
+    branch: NavBranches.engineers,
+  ),
+  BottomNavTab(
+    label: 'الوظائف',
+    icon: LucideIcons.briefcase,
+    branch: NavBranches.jobs,
+  ),
+  BottomNavTab(
+    label: 'المنتجات',
+    icon: LucideIcons.leaf,
+    branch: NavBranches.products,
+  ),
+  BottomNavTab(
+    label: 'حسابي',
+    icon: LucideIcons.user,
+    branch: NavBranches.profile,
+  ),
+  BottomNavTab(
+    label: 'الإعدادات',
+    icon: LucideIcons.settings,
+    branch: NavBranches.settings,
+  ),
+];
