@@ -6,7 +6,9 @@ import '../../../core/theme/extensions/theme_ext.dart';
 import '../../../core/routing/require_sign_in.dart';
 import '../../../core/widgets/forms/translated_text.dart';
 import '../../auth/auth/present/bloc/auth_bloc.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../auth/sign_in/present/views/sign_in_view.dart';
 
 class DrawerFooter extends StatelessWidget {
@@ -80,7 +82,7 @@ class DrawerFooter extends StatelessWidget {
                   color: context.colorScheme.error,
                   size: 18.r,
                 ),
-                label: Text(
+                label: TrText(
                   'تسجيل الخروج',
                   style: context.textTheme.labelLarge?.copyWith(
                     color: context.colorScheme.error,
