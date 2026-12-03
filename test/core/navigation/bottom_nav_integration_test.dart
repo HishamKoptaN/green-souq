@@ -182,4 +182,35 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  testWidgets('guest gets a sign-in hint on personal sections', (tester) async {
+    await getIt.unregister<AuthBloc>();
+    final guestAuth = _MockAuthBloc();
+    when(() => guestAuth.state).thenReturn(const AuthState.unauthenticated());
+    when(() => guestAuth.stream).thenAnswer(
+      (_) => Stream.value(const AuthState.unauthenticated()),
+    );
+    getIt.registerSingleton<AuthBloc>(guestAuth);
+
+    final router = buildRouter();
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, _) => MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(BottomNavigationBar),
+        matching: find.text('حسابي'),
+      ),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    expect(find.text('تسجيل الدخول مطلوب'), findsOneWidget);
+    expect(router.state.uri.path, '/profile');
+  });
+
 }

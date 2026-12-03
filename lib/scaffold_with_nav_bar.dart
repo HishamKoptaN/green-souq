@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'core/di/dependency_injection.dart';
 import 'core/navigation/bottom_nav_config.dart';
+import 'core/routing/require_sign_in.dart';
 import 'core/localization/auto_localizer.dart';
 import 'core/theme/extensions/theme_ext.dart';
 import 'core/widgets/custom_scaffold.dart';
@@ -30,6 +31,9 @@ class ScaffoldWithNavBar extends StatefulWidget {
 }
 
 class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
+  /// لتنبيه الزائر مرة واحدة فقط عند دخول الأقسام الشخصية.
+  bool _guestNoticeShown = false;
+
   String get _title {
     return switch (widget.navigationShell.currentIndex) {
       NavBranches.shops => 'المحلات والزراعة',
@@ -131,6 +135,14 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
                     backgroundColor: context.colorScheme.onPrimary,
                     currentIndex: selected < 0 ? 0 : selected,
                     onTap: (i) {
+                      // الأقسام الشخصية تحتاج حساباً؛ الزائر يتصفحها بعد تنبيه لطيف.
+                      if (isGuest &&
+                          !_guestNoticeShown &&
+                          (branches[i] == NavBranches.profile ||
+                              branches[i] == NavBranches.settings)) {
+                        _guestNoticeShown = true;
+                        requireSignIn(context);
+                      }
                       // عند العودة للرئيسية نُعيد تحميل المنشورات؛ صفحة الملف الشخصي
                       // تستخدم نفس الـ PostsBloc بفلتر "me" فتُفرغ حالة الرئيسية.
                       if (branches[i] == NavBranches.home) {
