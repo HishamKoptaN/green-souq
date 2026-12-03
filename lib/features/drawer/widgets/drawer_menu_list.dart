@@ -82,7 +82,8 @@ class DrawerMenuList extends StatelessWidget {
             icon: Icons.smartphone,
             title: 'حمّل التطبيق',
             onTap: () {
-              context.go('/${AppInstallView.routeName}');
+              Navigator.of(context).pop();
+              context.push('/${AppInstallView.routeName}');
             },
           ),
           const SupportTiles(),
