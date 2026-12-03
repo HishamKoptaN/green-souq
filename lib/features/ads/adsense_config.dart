@@ -22,3 +22,13 @@ const bool kAdSenseWebEnabled = bool.fromEnvironment(
   'ADSENSE_WEB_ENABLED',
   defaultValue: true,
 );
+
+/// هل تم قبول الموقع في AdSense؟ إن لم يُقبل بعد، نعتمد منصة ثانية في الاختبار.
+const bool kAdSenseApproved = bool.fromEnvironment('ADSENSE_APPROVED');
+
+// ---------------------------------------------------------------------------
+// منصة إعلانية ثانية بجانب AdSense (Adsterra) — للاختبار أثناء انتظار القبول.
+// ---------------------------------------------------------------------------
+
+/// مفتاح وحدة Adsterra (`adKey`). إن كان فارغاً لا تُعرض منصة ثانية.
+const String kAdsterraAdKey = String.fromEnvironment('ADSTERRA_AD_KEY');
