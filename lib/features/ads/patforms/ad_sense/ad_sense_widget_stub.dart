@@ -3,15 +3,17 @@ import 'package:flutter/material.dart';
 class AdSenseWidget extends StatelessWidget {
   final String adClient;
   final String adSlot;
-  final double width;
-  final double height;
+  final double minHeight;
+  final bool adTest;
+  final bool responsive;
 
   const AdSenseWidget({
     super.key,
     required this.adClient,
     required this.adSlot,
-    this.width = 320,
-    this.height = 100,
+    this.minHeight = 90,
+    this.adTest = false,
+    this.responsive = true,
   });
 
   @override
