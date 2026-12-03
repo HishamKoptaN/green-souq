@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
 import 'package:green/features/profile/present/bloc/profile_bloc.dart';
+import 'package:green/features/posts/hide/domain/entities/hide_req.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/custom_header_post.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/show_post_report_dialog.dart';
 
@@ -43,7 +44,16 @@ class CustomMoreHorizPopup extends StatelessWidget {
           });
         } else if (value == 'report') {
           showPostReportDialog(context: context, id: widget.post.id);
-        } else if (value == 'hide') {}
+        } else if (value == 'hide') {
+          getIt<PostsBloc>().add(
+            PostsEvent.hide(
+              hideReq: HideReq(
+                id: widget.post.id,
+                type: widget.post.type ?? 'social',
+              ),
+            ),
+          );
+        }
       },
       itemBuilder: (BuildContext context) {
         final currentUserId = getIt<ProfileBloc>().state.profile?.profile.id;
