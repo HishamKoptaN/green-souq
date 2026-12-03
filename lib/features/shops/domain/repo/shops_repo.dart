@@ -6,4 +6,5 @@ abstract class ShopsRepo {
   Stream<ShopsResEntity?> watch();
   Future<ExecuteGuard<void>> getShops({int? page, String? query});
   Future<ExecuteGuard<void>> show({required int id});
+  Future<ExecuteGuard<void>> suggestShop({required Map<String, dynamic> body});
 }
