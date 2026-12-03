@@ -17,6 +17,10 @@ abstract class ProfileModel with _$ProfileModel {
     String? phone,
     @JsonKey(name: 'created_at') @Default('') String createdAt,
     @Default(false) bool verified,
+    String? facebook,
+    String? whatsapp,
+    String? instagram,
+    String? tiktok,
   }) = _ProfileModel;
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) =>
