@@ -90,7 +90,8 @@ class SelectAccountTypeView extends StatelessWidget {
       body: ValueListenableBuilder<UserType>(
         valueListenable: selectedRole,
         builder: (context, currentRole, child) {
-          return Column(
+          return SingleChildScrollView(
+            child: Column(
             crossAxisAlignment: .start,
             spacing: 8.h,
             children: [
@@ -146,7 +147,8 @@ class SelectAccountTypeView extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
+              ],
+            ),
           );
         },
       ),

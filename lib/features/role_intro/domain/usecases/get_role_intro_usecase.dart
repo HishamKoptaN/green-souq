@@ -54,6 +54,39 @@ class GetRoleIntroUseCase implements GetRoleIntroUseCaseContract {
       ],
       loginHint: 'لديك حساب مزارع بالفعل؟ تسجيل الدخول',
     ),
+    UserType.technicalSupportEngineer: RoleIntroSlide(
+      badge: 'السوق الأخضر • مهندس دعم فني',
+      title: 'ادعم المزارعين حل المشكلات الميدانية',
+      description: 'منصتك للربط بالمزارعين والمشاريع الزراعية التي تحتاج إلى صيانة الأجهزة والأنظمة وحل الأعطال في الميدان.',
+      benefits: [
+        RoleIntroBenefit(icon: .handyman, title: 'طلبات الصيانة', body: 'استقبل بلاغات الأعطال من المزارعين ورتّب زيارات المعاينة والإصلاح.'),
+        RoleIntroBenefit(icon: .shield, title: 'عقود الدعم الفني', body: 'قدّم باقات صيانة دورية للأجهزة والآلات الزراعية بعقود موثقة.'),
+        RoleIntroBenefit(icon: .chart, title: 'سجل التدخلات', body: 'وثّق كل زيارة وإصلاح وتابع مؤشرات الأداء والرضا.'),
+      ],
+      loginHint: 'لديك حساب بالفعل؟ تسجيل الدخول',
+    ),
+    UserType.landscapeEngineer: RoleIntroSlide(
+      badge: 'السوق الأخضر • مهندس لاندسكيب',
+      title: 'صمّم مساحات خضراء أجمل',
+      description: 'اعرض خبرتك في تصميم الحدائق والمساحات الخضراء وتنفيذ مشاريع الترويج والتشجير للمزارع والمنشآت.',
+      benefits: [
+        RoleIntroBenefit(icon: .nature, title: 'مشاريع التصميم', body: 'استقبل طلبات تصميم الحدائق والمسارات الخضراء من العملاء.'),
+        RoleIntroBenefit(icon: .inventory, title: 'اختيار النباتات', body: 'اربط مشاريعك بالموردين المعتمدين للشتلات والأسمدة ومستلزمات الزراعة.'),
+        RoleIntroBenefit(icon: .delivery, title: 'متابعة التنفيذ', body: 'خطّط مراحل التنفيذ وتابع عمليات التوريد والتركيب حتى التسليم.'),
+      ],
+      loginHint: 'لديك حساب بالفعل؟ تسجيل الدخول',
+    ),
+    UserType.agriculturalMechanizationEngineer: RoleIntroSlide(
+      badge: 'السوق الأخضر • مهندس ميكنة زراعية',
+      title: 'أدر أسطول الآلات الزراعية بكفاءة',
+      description: 'منصتك لربط مهندسي الميكنة بالمزارعين والمشاريع التي تحتاج إلى جرارات وحصادات وأنظمة ري وصيانة متخصصة.',
+      benefits: [
+        RoleIntroBenefit(icon: .handyman, title: 'خدمات الميكنة', body: 'قدّم خدمات الحصاد والحرث والري والصيانة للمزارع في منطقتك.'),
+        RoleIntroBenefit(icon: .briefcase, title: 'عقود التشغيل', body: 'اتفق على أسعار الخدمة وعقود التشغيل مع المزارعين والمشاريع الكبرى.'),
+        RoleIntroBenefit(icon: .map, title: 'جدولة المعدات', body: 'نظّم عمل الجرارات والمعدات وتابع مواعيد الزيارات الميدانية.'),
+      ],
+      loginHint: 'لديك حساب بالفعل؟ تسجيل الدخول',
+    ),
     UserType.jobSeeker: RoleIntroSlide(
       badge: 'السوق الأخضر • وظائف زراعية',
       title: 'ابدأ مسارك المهني الزراعي',
