@@ -66,6 +66,34 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
+  Future<ExecuteGuard<void>> deleteGuestAccount() async {
+    try {
+      final user = _fa.currentUser;
+      if (user == null || !user.isAnonymous) {
+        return const ExecuteGuard.failure(
+          errorInfo: ErrorInfo(message: 'لا يوجد حساب زائر لحذفه'),
+        );
+      }
+      try {
+        await _api.logout();
+      } catch (_) {}
+      await user.delete();
+      try {
+        await _fa.signOut();
+      } catch (_) {
+        // الحساب محذوف بالفعل؛ تجاهل خطأ الخروج من Firebase.
+      }
+      await SharedPrefHelper.clearAllSecuredData();
+      await SharedPrefHelper.clearAllData();
+      return const ExecuteGuard.success(data: null);
+    } catch (e, st) {
+      return ExecuteGuard.failure(
+        errorInfo: ErrorHandler.handle(error: e, stackTrace: st),
+      );
+    }
+  }
+
+  @override
   Future<ExecuteGuard<void>> signOut() async {
     try {
       await _api.logout();
