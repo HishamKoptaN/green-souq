@@ -132,6 +132,36 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
             },
           );
         },
+        deletePost: (ev) async {
+          final st = state.mapOrNull(loaded: (s) => s);
+          if (st == null) return;
+          try {
+            final res = await useCases.deletePost(id: ev.id);
+            res.when(
+              success: (_) {
+                _emitCustomLoaded(
+                  emit: emit,
+                  loaded: st.copyWith(
+                    postsRes: st.postsRes.copyWith(
+                      posts: st.postsRes.posts
+                          .where((post) => post.id != ev.id)
+                          .toList(),
+                    ),
+                  ),
+                );
+              },
+              failure: (errorInfo) {
+                emit(PostsState.failure(errorInfo: errorInfo));
+              },
+            );
+          } catch (e) {
+            emit(
+              PostsState.failure(
+                errorInfo: ErrorHandler.handle(error: e.toString()),
+              ),
+            );
+          }
+        },
         //! sharePost
         sharePost: (sharePost) async {
           try {
