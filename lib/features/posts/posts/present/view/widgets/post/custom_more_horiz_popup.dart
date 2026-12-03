@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
+import 'package:green/features/profile/present/bloc/profile_bloc.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/custom_header_post.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/show_post_report_dialog.dart';
 
@@ -45,7 +46,10 @@ class CustomMoreHorizPopup extends StatelessWidget {
         } else if (value == 'hide') {}
       },
       itemBuilder: (BuildContext context) {
-        final isMyPost = widget.post.author?.isFollowing == null;
+        final currentUserId = getIt<ProfileBloc>().state.profile?.profile.id;
+        final isMyPost =
+            widget.post.author == null ||
+            widget.post.author?.id == currentUserId;
         if (isMyPost) {
           return [
             const PopupMenuItem<String>(
