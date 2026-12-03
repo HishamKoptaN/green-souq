@@ -23,6 +23,7 @@ extension ProfileModelX on ProfileModel {
       ),
       avatar: avatar,
       name: effectiveName,
+      username: username,
       bio: bio,
       phone: phone ?? '',
       address: address,

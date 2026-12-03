@@ -31,6 +31,8 @@ class ProfileFormSection extends StatelessWidget {
         children: [
           _buildNameField(context),
           Gap(20.h),
+          _buildUsernameField(context),
+          Gap(20.h),
           _buildBioField(context),
           Gap(20.h),
           _buildAddressField(context),
@@ -82,6 +84,52 @@ class ProfileFormSection extends StatelessWidget {
           'يظهر هذا الاسم على المنصة'
           'لباقي المستخدمين , المحلات'
           '، المزارع ، مهندسين المبيعات',
+          style: context.textTheme.bodySmall?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildUsernameField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: .start,
+      children: [
+        CustomTextFormHeader(
+          labelText: 'اسم المستخدم',
+          isRequired: false,
+          tag: '@',
+        ),
+        Gap(8.h),
+        TextFormField(
+          initialValue: profileState.username ?? '',
+          onChanged: (v) {
+            getIt<ProfileBloc>().add(
+              .dataChanged(
+                editedProfile:
+                    (profileState.editedProfile ?? const EditedProfileEntity())
+                        .copyWith(username: v.trim().isEmpty ? null : v.trim()),
+              ),
+            );
+          },
+          maxLength: 30,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: context.colorScheme.surfaceContainerLow,
+            prefixIcon: Icon(Icons.alternate_email,
+                color: context.colorScheme.primary),
+            hintText: 'username',
+            counterText: '',
+            border: OutlineInputBorder(
+              borderRadius: .circular(12.r),
+              borderSide: .none,
+            ),
+          ),
+        ),
+        Gap(4.h),
+        Text(
+          'يظهر للجميع، يمكن استخدام حروف لاتينية وأرقام و_ فقط.',
           style: context.textTheme.bodySmall?.copyWith(
             color: context.colorScheme.onSurfaceVariant,
           ),

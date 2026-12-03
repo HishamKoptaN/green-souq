@@ -8,6 +8,7 @@ abstract class ShopModel with _$ShopModel {
   const factory ShopModel({
     @JsonKey(name: 'id') int? id,
     @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'username') String? username,
     @JsonKey(name: 'user_type') String? userType,
     @JsonKey(name: 'phone') String? phone,
     @JsonKey(name: 'rating') @Default(0) int rating,

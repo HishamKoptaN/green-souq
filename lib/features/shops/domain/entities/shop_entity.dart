@@ -9,6 +9,7 @@ abstract class ShopEntity with _$ShopEntity {
   const factory ShopEntity({
     @Default('') String id,
     @Default('') String name,
+    @Default('') String username,
     @Default('') String bio,
     @Default('') String phone,
     @Default(0) int rating,
