@@ -45,7 +45,15 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
         orderProduct: (productId, quantity) async {
           final result = await useCases.orderProduct(productId: productId, quantity: quantity);
           await result.when(
-            success: (_) async {},
+            success: (_) async {
+              final current = state;
+              current.maybeWhen(
+                loaded: (products, userId) {
+                  emit(ProductsState.loaded(products: products, userId: userId));
+                },
+                orElse: () {},
+              );
+            },
             failure: (error) async {
               emit(ProductsState.failure(message: error.message));
             },
@@ -53,6 +61,16 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
         },
       );
     });
+  }
+
+
+  /// إرسال طلب عدد ثم إرجاع نجاح الحفظ في API.
+  Future<bool> orderProduct({required int productId, required int quantity}) async {
+    final result = await useCases.orderProduct(productId: productId, quantity: quantity);
+    return result.when(
+      success: (_) => true,
+      failure: (_) => false,
+    );
   }
 
   final ProductsUseCases useCases;

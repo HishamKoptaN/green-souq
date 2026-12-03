@@ -38,15 +38,19 @@ class _OrderQuantityDialogState extends State<OrderQuantityDialog> {
           child: const Text('إلغاء'),
         ),
         FilledButton(
-          onPressed: () {
+          onPressed: () async {
             final quantity = int.tryParse(_quantity.text.trim()) ?? 0;
             if (quantity < 1) return;
-            getIt<ProductsBloc>().add(
-              ProductsEvent.orderProduct(productId: widget.product.id, quantity: quantity),
+            final ordered = await getIt<ProductsBloc>().orderProduct(
+              productId: widget.product.id,
+              quantity: quantity,
             );
+            if (!context.mounted) return;
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('تم إرسال طلب العدد')),
+              SnackBar(
+                content: Text(ordered ? 'تم إرسال طلب العدد' : 'تعذر إرسال الطلب'),
+              ),
             );
           },
           child: const Text('طلب'),
