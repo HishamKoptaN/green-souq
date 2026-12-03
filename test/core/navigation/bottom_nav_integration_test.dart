@@ -139,4 +139,47 @@ void main() {
     expect(router.state.uri.path, '/engineers');
   });
 
+
+  testWidgets('guest bottom bar fits a small 360px phone', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await getIt.unregister<AuthBloc>();
+    final guestAuth = _MockAuthBloc();
+    when(() => guestAuth.state).thenReturn(const AuthState.unauthenticated());
+    when(() => guestAuth.stream).thenAnswer(
+      (_) => Stream.value(const AuthState.unauthenticated()),
+    );
+    getIt.registerSingleton<AuthBloc>(guestAuth);
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(360, 690),
+        builder: (_, _) => MaterialApp.router(routerConfig: buildRouter()),
+      ),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    for (final label in [
+      'الرئيسية',
+      'المحلات',
+      'المهندسين',
+      'الوظائف',
+      'المنتجات',
+      'حسابي',
+      'الإعدادات',
+    ]) {
+      expect(
+        find.descendant(
+          of: find.byType(BottomNavigationBar),
+          matching: find.text(label),
+        ),
+        findsOneWidget,
+        reason: 'tab: $label',
+      );
+    }
+    expect(tester.takeException(), isNull);
+  });
+
 }
