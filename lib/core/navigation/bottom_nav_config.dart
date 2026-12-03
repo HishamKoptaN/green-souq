@@ -34,7 +34,10 @@ BottomNavTab dynamicTabFor(UserType type) {
       icon: LucideIcons.store,
       branch: NavBranches.shops,
     ),
-    UserType.salesEngineer => const BottomNavTab(
+    UserType.salesEngineer ||
+    UserType.technicalSupportEngineer ||
+    UserType.landscapeEngineer ||
+    UserType.agriculturalMechanizationEngineer => const BottomNavTab(
       label: 'مهندسين التوزيع',
       icon: LucideIcons.users,
       branch: NavBranches.engineers,
