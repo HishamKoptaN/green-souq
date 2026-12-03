@@ -12,6 +12,7 @@ import '../../../../../../../core/widgets/loading/custom_circular_progress.dart'
 import '../../../../../../profile/present/bloc/profile_bloc.dart';
 import '../../../../../cmnts/present/bloc/cmnts_bloc.dart';
 import '../../../../domain/entities/posts_res_entity.dart';
+import 'mention_text.dart';
 
 void showCommentsSheet({
   required BuildContext context,
@@ -91,7 +92,9 @@ void showCommentsSheet({
                                         cmnt.author?.name ?? '',
                                         style: context.textTheme.titleMedium,
                                       ),
-                                      subtitle: Text(cmnt.comment ?? ''),
+                                      subtitle: MentionText(
+                                        text: cmnt.comment ?? '',
+                                      ),
                                     );
                                   },
                                 ),
@@ -132,6 +135,7 @@ void showCommentsSheet({
                             const SizedBox(width: 10),
                             Expanded(
                               child: TextFormField(
+                                key: ValueKey(st.createCmnt.comment.value),
                                 initialValue: st.createCmnt.comment.value,
                                 onChanged: (v) {
                                   getIt<CmntsBloc>().add(
@@ -152,6 +156,29 @@ void showCommentsSheet({
                                   ),
                                 ),
                               ),
+                            ),
+                            IconButton(
+                              tooltip: 'منشن',
+                              icon: Icon(
+                                Icons.alternate_email,
+                                color: context.colorScheme.primary,
+                                size: 24.r,
+                              ),
+                              onPressed: () {
+                                final current = st.createCmnt.comment.value;
+                                final sep = current.isEmpty || current.endsWith(' ')
+                                    ? ''
+                                    : ' ';
+                                getIt<CmntsBloc>().add(
+                                  .dataChanged(
+                                    st.createCmnt.copyWith(
+                                      comment: GenericFormInput.dirty(
+                                        value: '$current$sep@',
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
                             IconButton(
                               icon: Icon(
