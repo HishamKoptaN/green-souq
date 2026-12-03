@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'core/di/dependency_injection.dart';
 import 'core/navigation/bottom_nav_config.dart';
+import 'core/localization/auto_localizer.dart';
 import 'core/theme/extensions/theme_ext.dart';
 import 'core/widgets/custom_scaffold.dart';
 import 'core/widgets/theme_toggle_button.dart';
@@ -113,44 +114,59 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
               final selected = branches.indexOf(
                 widget.navigationShell.currentIndex,
               );
-              return BottomNavigationBar(
-                type: .fixed,
-                backgroundColor: context.colorScheme.onPrimary,
-                currentIndex: selected < 0 ? 0 : selected,
-                onTap: (i) {
-                  // عند العودة للرئيسية نُعيد تحميل المنشورات؛ صفحة الملف الشخصي
-                  // تستخدم نفس الـ PostsBloc بفلتر "me" فتُفرغ حالة الرئيسية.
-                  if (branches[i] == NavBranches.home) {
-                    getIt<PostsBloc>().add(
-                      const .watch(type: null, userId: null),
-                    );
-                  }
-                  widget.navigationShell.goBranch(
-                    branches[i],
-                    initialLocation:
-                        branches[i] == widget.navigationShell.currentIndex,
+              return FutureBuilder<List<String>>(
+                future: Future.wait(
+                  tabs.map(
+                    (tab) => AutoLocalizer.translate(
+                      tab.label,
+                      Localizations.localeOf(context).languageCode,
+                    ),
+                  ),
+                ),
+                initialData: tabs.map((tab) => tab.label).toList(),
+                builder: (context, labelsSnapshot) {
+                  final labels = labelsSnapshot.data ?? const <String>[];
+                  return BottomNavigationBar(
+                    type: .fixed,
+                    backgroundColor: context.colorScheme.onPrimary,
+                    currentIndex: selected < 0 ? 0 : selected,
+                    onTap: (i) {
+                      // عند العودة للرئيسية نُعيد تحميل المنشورات؛ صفحة الملف الشخصي
+                      // تستخدم نفس الـ PostsBloc بفلتر "me" فتُفرغ حالة الرئيسية.
+                      if (branches[i] == NavBranches.home) {
+                        getIt<PostsBloc>().add(
+                          const .watch(type: null, userId: null),
+                        );
+                      }
+                      widget.navigationShell.goBranch(
+                        branches[i],
+                        initialLocation:
+                            branches[i] == widget.navigationShell.currentIndex,
+                      );
+                    },
+                    selectedLabelStyle: context.textTheme.labelLarge?.copyWith(
+                      fontWeight: .bold,
+                    ),
+                    unselectedLabelStyle: context.textTheme.labelSmall
+                        ?.copyWith(fontWeight: .bold),
+                    elevation: 0,
+                    selectedFontSize: isGuest ? 10 : 14,
+                    unselectedFontSize: isGuest ? 9 : 12,
+                    selectedItemColor: context.colorScheme.primary,
+                    unselectedItemColor: context.colorScheme.onSurfaceVariant,
+                    items: tabs
+                        .asMap()
+                        .entries
+                        .map(
+                          (entry) => BottomNavigationBarItem(
+                            icon: Icon(entry.value.icon, size: 22.r),
+                            activeIcon: Icon(entry.value.icon, size: 22.r),
+                            label: labels[entry.key],
+                          ),
+                        )
+                        .toList(),
                   );
                 },
-                selectedLabelStyle: context.textTheme.labelLarge?.copyWith(
-                  fontWeight: .bold,
-                ),
-                unselectedLabelStyle: context.textTheme.labelSmall?.copyWith(
-                  fontWeight: .bold,
-                ),
-                elevation: 0,
-                selectedFontSize: isGuest ? 10 : 14,
-                unselectedFontSize: isGuest ? 9 : 12,
-                selectedItemColor: context.colorScheme.primary,
-                unselectedItemColor: context.colorScheme.onSurfaceVariant,
-                items: tabs
-                    .map(
-                      (tab) => BottomNavigationBarItem(
-                        icon: Icon(tab.icon, size: 22.r),
-                        activeIcon: Icon(tab.icon, size: 22.r),
-                        label: tab.label,
-                      ),
-                    )
-                    .toList(),
               );
             },
           );
