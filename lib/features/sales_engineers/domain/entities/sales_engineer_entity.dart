@@ -8,6 +8,7 @@ abstract class SalesEngineerEntity with _$SalesEngineerEntity {
     @Default('') String id,
     @Default('') String avatar,
     @Default('') String name,
+    @Default('') String username,
     @Default('') String phone,
     @Default('') String email,
     @Default(0.0) double rating,

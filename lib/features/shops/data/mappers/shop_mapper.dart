@@ -23,6 +23,7 @@ extension ShopModelMapper on ShopModel {
     return ShopEntity(
       id: id?.toString() ?? '',
       name: name ?? '',
+      username: username ?? '',
       userType: userType ?? '',
       phone: phone ?? '',
       rating: rating,

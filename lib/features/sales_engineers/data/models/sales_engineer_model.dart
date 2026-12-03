@@ -8,6 +8,7 @@ abstract class SalesEngineerModel with _$SalesEngineerModel {
   const factory SalesEngineerModel({
     @JsonKey(name: 'id') int? id,
     @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'username') String? username,
     @JsonKey(name: 'user_type') String? userType,
     @JsonKey(name: 'phone') String? phone,
     @JsonKey(name: 'email') String? email,
