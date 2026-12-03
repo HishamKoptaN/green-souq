@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/di/dependency_injection.dart';
@@ -31,8 +32,9 @@ class ScaffoldWithNavBar extends StatefulWidget {
 }
 
 class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
-  /// لتنبيه الزائر مرة واحدة فقط عند دخول الأقسام الشخصية.
+  /// لتنبيه الزائر مرة واحدة فقط عند دخول الأقسام الشخصية (محفوظ محلياً).
   bool _guestNoticeShown = false;
+  static const String _guestNoticeKey = 'guest_signin_notice_shown';
 
   String get _title {
     return switch (widget.navigationShell.currentIndex) {
@@ -49,6 +51,19 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
   @override
   void initState() {
     super.initState();
+    _loadGuestNotice();
+  }
+
+  Future<void> _loadGuestNotice() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) {
+        return;
+      }
+      _guestNoticeShown = prefs.getBool(_guestNoticeKey) ?? false;
+    } catch (_) {
+      // تجاهل غياب التخزين المحلي؛ الافتراضي لا تنبيه إضافي.
+    }
   }
 
   @override
@@ -141,6 +156,13 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
                           (branches[i] == NavBranches.profile ||
                               branches[i] == NavBranches.settings)) {
                         _guestNoticeShown = true;
+                        try {
+                          SharedPreferences.getInstance().then(
+                            (prefs) => prefs.setBool(_guestNoticeKey, true),
+                          );
+                        } catch (_) {
+                          // تجاهل فشل الحفظ؛ التنبيه يُطبّق لهذه الجلسة.
+                        }
                         requireSignIn(context);
                       }
                       // عند العودة للرئيسية نُعيد تحميل المنشورات؛ صفحة الملف الشخصي
