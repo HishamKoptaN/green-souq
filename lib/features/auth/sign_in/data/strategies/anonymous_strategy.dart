@@ -18,13 +18,16 @@ class AnonymousStrategy implements AuthStrategy {
     required SignInReqEntity signInReq,
   }) async {
     try {
+      // جلسة الزائر محفوظة محلياً في Firebase؛ إعادة استخدامها تمنع
+      // إنشاء حساب Anonymous جديد (UID جديد) في كل مرة يُضغط فيها الزر.
+      final current = _auth.currentUser;
+      if (current != null && current.isAnonymous) {
+        return const ExecuteGuard.success(data: null);
+      }
       final userCredential = await _auth.signInAnonymously();
       if (userCredential.user == null) {
         return const ExecuteGuard.failure(
-          errorInfo: ErrorInfo(
-            title: 'فشل',
-            message: 'فشل في الدخول كزائر',
-          ),
+          errorInfo: ErrorInfo(title: 'فشل', message: 'فشل في الدخول كزائر'),
         );
       }
       return const ExecuteGuard.success(data: null);
