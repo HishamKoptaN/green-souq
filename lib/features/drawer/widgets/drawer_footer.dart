@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -5,6 +6,7 @@ import '../../../core/di/dependency_injection.dart';
 import '../../../core/theme/extensions/theme_ext.dart';
 import '../../../core/routing/require_sign_in.dart';
 import '../../../core/widgets/forms/translated_text.dart';
+import '../../auth/auth/domain/usecases/auth_use_casees.dart';
 import '../../auth/auth/present/bloc/auth_bloc.dart';
 
 import 'package:go_router/go_router.dart';
@@ -17,14 +19,35 @@ class DrawerFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isSignedIn) {
+      final isGuest = FirebaseAuth.instance.currentUser?.isAnonymous ?? false;
       return Padding(
         padding: .all(16.r),
-        child: FilledButton.icon(
-          onPressed: () {
-            context.go('/${SignInView.routeName}');
-          },
-          icon: const Icon(Icons.login),
-          label: const TrText('تسجيل الدخول'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8.h,
+          children: [
+            FilledButton.icon(
+              onPressed: () {
+                context.go('/${SignInView.routeName}');
+              },
+              icon: const Icon(Icons.login),
+              label: const TrText('تسجيل الدخول'),
+            ),
+            // حذف حساب الزائر المحفوظ للجهاز والبدء تصفحاً جديداً.
+            if (isGuest)
+              OutlinedButton.icon(
+                onPressed: () async {
+                  await getIt<AuthUseCases>().deleteGuestAccount();
+                  if (!context.mounted) {
+                    return;
+                  }
+                  Navigator.of(context).pop();
+                  context.go('/${SignInView.routeName}');
+                },
+                icon: const Icon(Icons.refresh),
+                label: const TrText('بدء تصفح جديد'),
+              ),
+          ],
         ),
       );
     }

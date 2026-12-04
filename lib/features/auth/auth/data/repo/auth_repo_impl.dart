@@ -1,6 +1,7 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../../../core/utils/database/shared_pref_helper.dart';
 import '../../../../../core/utils/services/auth_storage_service.dart';
 import '../../../../../core/utils/services/token_service.dart';
@@ -65,11 +66,44 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
+  Future<ExecuteGuard<void>> deleteGuestAccount() async {
+    try {
+      final user = _fa.currentUser;
+      if (user == null || !user.isAnonymous) {
+        return const ExecuteGuard.failure(
+          errorInfo: ErrorInfo(message: 'لا يوجد حساب زائر لحذفه'),
+        );
+      }
+      try {
+        await _api.logout();
+      } catch (_) {}
+      await user.delete();
+      try {
+        await _fa.signOut();
+      } catch (_) {
+        // الحساب محذوف بالفعل؛ تجاهل خطأ الخروج من Firebase.
+      }
+      await SharedPrefHelper.clearAllSecuredData();
+      await SharedPrefHelper.clearAllData();
+      return const ExecuteGuard.success(data: null);
+    } catch (e, st) {
+      return ExecuteGuard.failure(
+        errorInfo: ErrorHandler.handle(error: e, stackTrace: st),
+      );
+    }
+  }
+
+  @override
   Future<ExecuteGuard<void>> signOut() async {
     try {
       await _api.logout();
     } catch (_) {
       // Backend logout is best-effort; local sign-out must always continue.
+    }
+    // الزائر يحتفظ بحسابه Anonymous على الجهاز؛ نحذف توكن الخادم فقط.
+    if (_fa.currentUser?.isAnonymous ?? false) {
+      await _authStorageService.clearJwtToken();
+      return const ExecuteGuard.success(data: null);
     }
     try {
       await _fa.signOut();

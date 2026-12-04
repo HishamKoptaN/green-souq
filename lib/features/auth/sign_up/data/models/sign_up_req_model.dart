@@ -9,6 +9,7 @@ abstract class SignUpReqModel with _$SignUpReqModel {
     required String phone,
     @JsonKey(name: 'id_token') required String idToken,
     @JsonKey(name: 'user_type') required String userType,
+    @JsonKey(name: 'is_guest') @Default(false) bool isGuest,
     String? address,
     double? latitude,
     double? longitude,
