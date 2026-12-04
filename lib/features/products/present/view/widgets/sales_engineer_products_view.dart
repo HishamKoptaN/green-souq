@@ -103,7 +103,7 @@ class _OrderHistory extends StatelessWidget {
         if (orders.isEmpty) return const SizedBox.shrink();
         return Padding(
           padding: .only(top: 4),
-          child: Text('طلبات العدد: ${orders.map((o) => o.quantity).join(', ')}'),
+          child: Text('طلبات العدد: ${orders.map((o) => '${o.quantity} (${o.status})').join(', ')}'),
         );
       },
     );
