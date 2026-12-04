@@ -23,7 +23,7 @@ abstract class ProductsApi {
   Future<ProductOrdersResModel> getOrders(@Query('product_id') int productId);
 
   @POST('product-orders/{id}/status')
-  Future<void> updateOrderStatus(@Path('id') int id, @Body() Map<String, String> body);
+  Future<void> updateOrderStatus(@Path('id') int id, @Body() Map<String, String?> body);
 
   @POST('products/{id}/orders')
   Future<void> orderProduct(@Path('id') int id, @Body() Map<String, int> body);

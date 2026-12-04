@@ -48,9 +48,9 @@ class ProductsRepoImpl implements ProductsRepo {
   }
 
   @override
-  Future<ExecuteGuard<void>> updateOrderStatus(int orderId, String status) async {
+  Future<ExecuteGuard<void>> updateOrderStatus(int orderId, String status, {String? reason}) async {
     try {
-      await api.updateOrderStatus(orderId, {'status': status});
+      await api.updateOrderStatus(orderId, {'status': status, 'reason': reason});
       return const .success(data: null);
     } catch (e) {
       return .failure(errorInfo: ErrorInfo(message: e.toString()));

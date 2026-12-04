@@ -152,7 +152,16 @@ class _OrderRow extends StatelessWidget {
         Expanded(child: Text('${order.quantity} (${order.status})')),
         PopupMenuButton<String>(
           onSelected: (status) async {
-            final result = await getIt<ProductsUseCases>().updateOrderStatus(order.id, status);
+            String? reason;
+            if (status == 'rejected') {
+              reason = await showDialog<String?>(
+                context: context,
+                builder: (context) => const OrderRejectReasonDialog(),
+              );
+              if (reason == null) return;
+            }
+            if (!context.mounted) return;
+            final result = await getIt<ProductsUseCases>().updateOrderStatus(order.id, status, reason: reason);
             if (!context.mounted) return;
             result.when(
               success: (_) {
@@ -171,6 +180,45 @@ class _OrderRow extends StatelessWidget {
             PopupMenuItem(value: 'rejected', child: Text('رفض')),
           ],
           child: const Icon(Icons.more_vert),
+        ),
+      ],
+    );
+  }
+}
+
+class OrderRejectReasonDialog extends StatefulWidget {
+  const OrderRejectReasonDialog({super.key});
+
+  @override
+  State<OrderRejectReasonDialog> createState() => _OrderRejectReasonDialogState();
+}
+
+class _OrderRejectReasonDialogState extends State<OrderRejectReasonDialog> {
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('سبب الرفض'),
+      content: TextField(
+        controller: _reason,
+        maxLines: 3,
+        decoration: const InputDecoration(labelText: 'السبب'),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
+        FilledButton(
+          onPressed: () {
+            if (_reason.text.trim().isEmpty) return;
+            Navigator.pop(context, _reason.text.trim());
+          },
+          child: const Text('رفض'),
         ),
       ],
     );

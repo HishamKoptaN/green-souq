@@ -95,7 +95,7 @@ class _ProductsApi implements ProductsApi {
   }
 
   @override
-  Future<void> updateOrderStatus(int id, Map<String, String> body) async {
+  Future<void> updateOrderStatus(int id, Map<String, String?> body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
