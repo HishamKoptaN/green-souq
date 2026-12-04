@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../models/product_orders_res_model.dart';
 import '../models/products_res_model.dart';
 
 part 'products_api.g.dart';
@@ -17,6 +18,9 @@ abstract class ProductsApi {
 
   @POST('products')
   Future<void> addProduct(@Body() Map<String, dynamic> body);
+
+  @GET('product-orders')
+  Future<ProductOrdersResModel> getOrders(@Query('product_id') int productId);
 
   @POST('products/{id}/orders')
   Future<void> orderProduct(@Path('id') int id, @Body() Map<String, int> body);

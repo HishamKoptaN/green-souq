@@ -2,6 +2,7 @@ import 'package:error_handler/error_handler.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../domain/entities/product_entity.dart';
+import '../../domain/entities/product_order_entity.dart';
 import '../../domain/repo/products_repo.dart';
 import '../datasources/products_api.dart';
 import '../models/product_model.dart';
@@ -29,6 +30,18 @@ class ProductsRepoImpl implements ProductsRepo {
     try {
       await api.addProduct({'name': name, 'description': description});
       return const .success(data: null);
+    } catch (e) {
+      return .failure(errorInfo: ErrorInfo(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<ExecuteGuard<List<ProductOrderEntity>>> getOrders(int productId) async {
+    try {
+      final res = await api.getOrders(productId);
+      return .success(
+        data: res.data.map((e) => ProductOrderEntity(id: e.id, productId: e.productId, userId: e.userId, quantity: e.quantity, status: e.status)).toList(),
+      );
     } catch (e) {
       return .failure(errorInfo: ErrorInfo(message: e.toString()));
     }

@@ -68,6 +68,33 @@ class _ProductsApi implements ProductsApi {
   }
 
   @override
+  Future<ProductOrdersResModel> getOrders(int productId) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'product_id': productId};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ProductOrdersResModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'product-orders',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ProductOrdersResModel _value;
+    try {
+      _value = ProductOrdersResModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<void> orderProduct(int id, Map<String, int> body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
