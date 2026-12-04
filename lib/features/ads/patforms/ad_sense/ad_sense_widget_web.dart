@@ -4,18 +4,26 @@ import 'dart:ui_web' as ui;
 import 'package:flutter/material.dart';
 import 'package:web/web.dart' as web;
 
+/// شريط إعلاني من Google AdSense للويب، متجاوب وصديق للمستخدم.
+///
+/// يستخدم وحدة إعلان حقيقية (`data-ad-slot`) مع `data-ad-format="auto"` و
+/// `data-full-width-responsive="true"`. لا يحجب المحتوى ولا يفتح نوافذ منبثقة،
+/// ويعيد الطلب داخل حاوية مستقلة. في وضع الاختبار (`adTest`) يطلب AdSense إعلانات
+/// اختبار بدل إعلانات حقيقية.
 class AdSenseWidget extends StatefulWidget {
   final String adClient;
   final String adSlot;
-  final double width;
-  final double height;
+  final double minHeight;
+  final bool adTest;
+  final bool responsive;
 
   const AdSenseWidget({
     super.key,
     required this.adClient,
     required this.adSlot,
-    this.width = 320,
-    this.height = 100,
+    this.minHeight = 90,
+    this.adTest = false,
+    this.responsive = true,
   });
 
   @override
@@ -34,17 +42,26 @@ class _AdSenseWidgetState extends State<AdSenseWidget> {
       final adElement = web.document.createElement('ins') as web.HTMLElement
         ..className = 'adsbygoogle'
         ..style.display = 'block'
-        ..style.width = '${widget.width}px'
-        ..style.height = '${widget.height}px'
+        ..style.width = '100%'
+        ..style.minHeight = '${widget.minHeight}px'
         ..setAttribute('data-ad-client', widget.adClient)
         ..setAttribute('data-ad-slot', widget.adSlot);
+
+      if (widget.responsive) {
+        adElement
+          ..setAttribute('data-ad-format', 'auto')
+          ..setAttribute('data-full-width-responsive', 'true');
+      }
+
+      if (widget.adTest) {
+        adElement.setAttribute('data-adtest', 'on');
+      }
 
       final scriptElement = web.HTMLScriptElement()
         ..innerHTML = '(adsbygoogle = window.adsbygoogle || []).push({});'.toJS;
 
       final container = web.HTMLDivElement()
         ..style.width = '100%'
-        ..style.height = '100%'
         ..append(adElement)
         ..append(scriptElement);
 
@@ -54,10 +71,12 @@ class _AdSenseWidgetState extends State<AdSenseWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: widget.width,
-      height: widget.height,
-      child: HtmlElementView(viewType: _viewTypeId),
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: widget.minHeight),
+      child: SizedBox(
+        width: double.infinity,
+        child: HtmlElementView(viewType: _viewTypeId),
+      ),
     );
   }
 }
