@@ -18,6 +18,8 @@ class ProductsUseCases {
 
   Future<ExecuteGuard<List<ProductOrderEntity>>> getOrders(int productId) => repo.getOrders(productId);
 
+  Future<ExecuteGuard<void>> updateOrderStatus(int orderId, String status) => repo.updateOrderStatus(orderId, status);
+
   Future<ExecuteGuard<void>> orderProduct({required int productId, required int quantity}) =>
       repo.orderProduct(productId: productId, quantity: quantity);
 }

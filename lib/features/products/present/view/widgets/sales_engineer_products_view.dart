@@ -85,15 +85,32 @@ class _SalesEngineerProductsViewState extends State<SalesEngineerProductsView> {
   }
 }
 
-class _OrderHistory extends StatelessWidget {
+class _OrderHistory extends StatefulWidget {
   const _OrderHistory({required this.productId});
 
   final int productId;
 
   @override
+  State<_OrderHistory> createState() => _OrderHistoryState();
+}
+
+class _OrderHistoryState extends State<_OrderHistory> {
+  late Future<ExecuteGuard<List<ProductOrderEntity>>> _ordersFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  void _load() {
+    _ordersFuture = getIt<ProductsUseCases>().getOrders(widget.productId);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return FutureBuilder<ExecuteGuard<List<ProductOrderEntity>>>(
-      future: getIt<ProductsUseCases>().getOrders(productId),
+      future: _ordersFuture,
       builder: (context, snapshot) {
         final orders = snapshot.data?.when(
               success: (orders) => orders ?? const [],
@@ -101,11 +118,61 @@ class _OrderHistory extends StatelessWidget {
             ) ??
             const [];
         if (orders.isEmpty) return const SizedBox.shrink();
-        return Padding(
-          padding: .only(top: 4),
-          child: Text('طلبات العدد: ${orders.map((o) => '${o.quantity} (${o.status})').join(', ')}'),
+        return Column(
+          crossAxisAlignment: .start,
+          children: [
+            Padding(
+              padding: .only(top: 4),
+              child: Text('طلبات العدد', style: Theme.of(context).textTheme.labelMedium),
+            ),
+            for (final order in orders)
+              _OrderRow(
+                order: order,
+                onChanged: () {
+                  setState(_load);
+                },
+              ),
+          ],
         );
       },
+    );
+  }
+}
+
+class _OrderRow extends StatelessWidget {
+  const _OrderRow({required this.order, required this.onChanged});
+
+  final ProductOrderEntity order;
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: Text('${order.quantity} (${order.status})')),
+        PopupMenuButton<String>(
+          onSelected: (status) async {
+            final result = await getIt<ProductsUseCases>().updateOrderStatus(order.id, status);
+            if (!context.mounted) return;
+            result.when(
+              success: (_) {
+                onChanged();
+              },
+              failure: (error) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(error.message)),
+                );
+              },
+            );
+          },
+          itemBuilder: (context) => const [
+            PopupMenuItem(value: 'accepted', child: Text('قبول')),
+            PopupMenuItem(value: 'fulfilled', child: Text('تم التنفيذ')),
+            PopupMenuItem(value: 'rejected', child: Text('رفض')),
+          ],
+          child: const Icon(Icons.more_vert),
+        ),
+      ],
     );
   }
 }

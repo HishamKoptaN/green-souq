@@ -7,5 +7,6 @@ abstract class ProductsRepo {
   Future<ExecuteGuard<List<ProductEntity>>> getProducts(int userId);
   Future<ExecuteGuard<void>> addProduct({required String name, String? description});
   Future<ExecuteGuard<List<ProductOrderEntity>>> getOrders(int productId);
+  Future<ExecuteGuard<void>> updateOrderStatus(int orderId, String status);
   Future<ExecuteGuard<void>> orderProduct({required int productId, required int quantity});
 }
