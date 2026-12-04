@@ -50,15 +50,17 @@ class _AddProductDialogState extends State<AddProductDialog> {
           child: const Text('إلغاء'),
         ),
         FilledButton(
-          onPressed: () {
+          onPressed: () async {
             if (_name.text.trim().isEmpty) return;
-            getIt<ProductsBloc>().add(
-              ProductsEvent.addProduct(
-                name: _name.text.trim(),
-                description: _description.text.trim().isEmpty ? null : _description.text.trim(),
-              ),
+            final added = await getIt<ProductsBloc>().addProduct(
+              name: _name.text.trim(),
+              description: _description.text.trim().isEmpty ? null : _description.text.trim(),
             );
+            if (!context.mounted) return;
             Navigator.pop(context);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(added ? 'تمت إضافة المنتج' : 'تعذر إضافة المنتج')),
+            );
           },
           child: const Text('حفظ'),
         ),

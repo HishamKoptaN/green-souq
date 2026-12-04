@@ -64,6 +64,22 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   }
 
 
+  /// إضافة منتج وإعادة تحميل قائمة البائع عند النجاح.
+  Future<bool> addProduct({required String name, String? description}) async {
+    final current = state;
+    final result = await useCases.addProduct(name: name, description: description);
+    return result.when(
+      success: (_) {
+        final userId = current.maybeWhen(loaded: (_, userId) => userId, orElse: () => null);
+        if (userId != null) {
+          add(ProductsEvent.load(userId: userId));
+        }
+        return true;
+      },
+      failure: (_) => false,
+    );
+  }
+
   /// إرسال طلب عدد ثم إرجاع نجاح الحفظ في API.
   Future<bool> orderProduct({required int productId, required int quantity}) async {
     final result = await useCases.orderProduct(productId: productId, quantity: quantity);
