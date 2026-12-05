@@ -22,6 +22,8 @@ class SalesEngineerProductsView extends StatefulWidget {
 }
 
 class _SalesEngineerProductsViewState extends State<SalesEngineerProductsView> {
+  final _ordersRevision = ValueNotifier<int>(0);
+
   @override
   void initState() {
     super.initState();
@@ -30,6 +32,12 @@ class _SalesEngineerProductsViewState extends State<SalesEngineerProductsView> {
 
   bool get _isShopOwner {
     return getIt<ProfileBloc>().state.profile?.profile.userType == UserType.shop;
+  }
+
+  @override
+  void dispose() {
+    _ordersRevision.dispose();
+    super.dispose();
   }
 
   @override
@@ -59,16 +67,17 @@ class _SalesEngineerProductsViewState extends State<SalesEngineerProductsView> {
                       crossAxisAlignment: .start,
                       children: [
                         if (product.description?.isNotEmpty ?? false) Text(product.description!),
-                        _OrderHistory(productId: product.id),
+                        _OrderHistory(productId: product.id, revision: _ordersRevision),
                       ],
                     ),
                     trailing: _isShopOwner
                         ? FilledButton(
-                            onPressed: () {
-                              showDialog<void>(
+                            onPressed: () async {
+                              final ordered = await showDialog<bool>(
                                 context: context,
                                 builder: (context) => OrderQuantityDialog(product: product),
                               );
+                              if (ordered == true) _ordersRevision.value++;
                             },
                             child: const Text('طلب عدد'),
                           )
@@ -86,9 +95,10 @@ class _SalesEngineerProductsViewState extends State<SalesEngineerProductsView> {
 }
 
 class _OrderHistory extends StatefulWidget {
-  const _OrderHistory({required this.productId});
+  const _OrderHistory({required this.productId, required this.revision});
 
   final int productId;
+  final ValueNotifier<int> revision;
 
   @override
   State<_OrderHistory> createState() => _OrderHistoryState();
@@ -100,11 +110,22 @@ class _OrderHistoryState extends State<_OrderHistory> {
   @override
   void initState() {
     super.initState();
-    _load();
+    _ordersFuture = _fetch();
+    widget.revision.addListener(_onRevision);
   }
 
-  void _load() {
-    _ordersFuture = getIt<ProductsUseCases>().getOrders(widget.productId);
+  @override
+  void dispose() {
+    widget.revision.removeListener(_onRevision);
+    super.dispose();
+  }
+
+  Future<ExecuteGuard<List<ProductOrderEntity>>> _fetch() =>
+      getIt<ProductsUseCases>().getOrders(widget.productId);
+
+  void _onRevision() {
+    if (!mounted) return;
+    setState(() => _ordersFuture = _fetch());
   }
 
   @override
@@ -128,9 +149,7 @@ class _OrderHistoryState extends State<_OrderHistory> {
             for (final order in orders)
               _OrderRow(
                 order: order,
-                onChanged: () {
-                  setState(_load);
-                },
+                onChanged: _onRevision,
               ),
           ],
         );

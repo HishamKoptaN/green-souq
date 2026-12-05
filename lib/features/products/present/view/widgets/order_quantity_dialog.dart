@@ -46,7 +46,7 @@ class _OrderQuantityDialogState extends State<OrderQuantityDialog> {
               quantity: quantity,
             );
             if (!context.mounted) return;
-            Navigator.pop(context);
+            Navigator.pop(context, ordered);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(ordered ? 'تم إرسال طلب العدد' : 'تعذر إرسال الطلب'),
