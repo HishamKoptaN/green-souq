@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -12,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'config/env_config.dart';
+import 'core/config/supabase_config.dart';
 import 'core/utils/services/firebase_messaging/firebase_messaging_service.dart';
 import 'core/widgets/feedback/error_app.dart';
 import 'core/app_observer.dart';
@@ -28,6 +30,12 @@ void main({String? initialLocation}) {
         SemanticsBinding.instance.ensureSemantics();
         await initStorage();
         await Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
+        if (SupabaseConfig.isConfigured) {
+          await Supabase.initialize(
+            url: SupabaseConfig.url,
+            anonKey: SupabaseConfig.anonKey,
+          );
+        }
         await configureDependencies(environment: EnvConfig.config.envName);
         await getIt<FirebaseMessagingService>().initialize();
         Bloc.observer = AppBlocObserver();
