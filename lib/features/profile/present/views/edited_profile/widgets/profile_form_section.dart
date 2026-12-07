@@ -10,6 +10,7 @@ import '../../../../../../core/widgets/forms/custom_text_form_header.dart';
 import '../../../../../../core/widgets/forms/map_location_picker_field.dart';
 import '../../../../domain/entities/edited_profile_entity.dart';
 import '../../../../domain/entities/profile_state_entity.dart';
+import 'social_links_section.dart';
 import '../../../bloc/profile_bloc.dart';
 
 class ProfileFormSection extends StatelessWidget {
@@ -38,6 +39,8 @@ class ProfileFormSection extends StatelessWidget {
           _buildGpsField(context),
           Gap(20.h),
           _buildPhoneField(context),
+          Gap(20.h),
+          SocialLinksSection(profileState: profileState),
         ],
       ),
     );

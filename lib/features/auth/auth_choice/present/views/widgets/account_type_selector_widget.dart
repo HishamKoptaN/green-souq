@@ -49,6 +49,27 @@ class AccountTypeItem {
       icon: Icons.work_outline,
     ),
     AccountTypeItem(
+      type: UserType.technicalSupportEngineer,
+      title: 'مهندس دعم فني',
+      badgeText: 'دعم فني',
+      subtitle: 'الصيانة والدعم الميداني للمزارع',
+      icon: Icons.build_outlined,
+    ),
+    AccountTypeItem(
+      type: UserType.landscapeEngineer,
+      title: 'مهندس لاندسكيب',
+      badgeText: 'لاندسكيب',
+      subtitle: 'تصميم وتنفيذ المساحات الخضراء',
+      icon: Icons.grass,
+    ),
+    AccountTypeItem(
+      type: UserType.agriculturalMechanizationEngineer,
+      title: 'مهندس ميكنة زراعية',
+      badgeText: 'ميكنة',
+      subtitle: 'إدارة المعدات والآلات الزراعية',
+      icon: Icons.agriculture,
+    ),
+    AccountTypeItem(
       type: UserType.farmer,
       title: 'مزارع / صاحب مزرعة',
       badgeText: 'زراعة',

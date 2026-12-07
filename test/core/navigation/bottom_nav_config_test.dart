@@ -86,6 +86,23 @@ void main() {
     expect(tapped, [NavBranches.jobs, NavBranches.settings]);
   });
 
+  test('guest can browse every app section from the bottom bar', () {
+    final tabs = guestBottomNavTabs();
+    expect(tabs, hasLength(7));
+    expect(
+      tabs.map((tab) => tab.branch).toList(),
+      [
+        NavBranches.home,
+        NavBranches.shops,
+        NavBranches.engineers,
+        NavBranches.jobs,
+        NavBranches.products,
+        NavBranches.profile,
+        NavBranches.settings,
+      ],
+    );
+  });
+
   test('every user type maps to a unique home/profile/settings layout', () {
     for (final type in UserType.values) {
       final tabs = bottomNavTabs(type);
