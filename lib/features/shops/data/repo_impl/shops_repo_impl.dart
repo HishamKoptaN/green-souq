@@ -110,14 +110,4 @@ class ShopsRepoImpl implements ShopsRepo {
       ),
     );
   }
-
-  @override
-  Future<ExecuteGuard<void>> suggestShop({required Map<String, dynamic> body}) async {
-    try {
-      await api.suggestShop(body);
-      return const ExecuteGuard.success(data: null);
-    } catch (error) {
-      return .failure(errorInfo: ErrorInfo(message: error.toString()));
-    }
-  }
 }

@@ -23,7 +23,7 @@ class ReplayOnboardingTile extends StatelessWidget {
       ),
       onTap: () {
         getIt<OnboardingBloc>().add(const .replay());
-        context.push('/${OnboardingView.routeName}');
+        context.go('/${OnboardingView.routeName}');
       },
     );
   }

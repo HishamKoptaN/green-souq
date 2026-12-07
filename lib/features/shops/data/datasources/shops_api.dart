@@ -23,7 +23,4 @@ abstract class ShopsApi {
 
   @POST('shops/{id}/visit')
   Future<void> recordVisit(@Path('id') String id);
-
-  @POST('shops/suggestions')
-  Future<void> suggestShop(@Body() Map<String, dynamic> body);
 }

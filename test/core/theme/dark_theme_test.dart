@@ -26,7 +26,7 @@ void main() {
       final theme = darkTheme();
       expect(theme.colorScheme.brightness, Brightness.dark);
       expect(theme.scaffoldBackgroundColor, theme.colorScheme.surface);
-      expect(theme.cardTheme.color, theme.colorScheme.surfaceContainerLow);
+      expect(theme.cardTheme?.color, theme.colorScheme.surfaceContainerLow);
     });
 
     testWidgets('builds input decoration from the dark color scheme', (
@@ -36,11 +36,11 @@ void main() {
 
       final theme = darkTheme();
       expect(
-        theme.inputDecorationTheme.fillColor,
+        theme.inputDecorationTheme?.fillColor,
         theme.colorScheme.surfaceContainerLowest,
       );
       expect(
-        theme.inputDecorationTheme.focusedBorder?.borderSide.color,
+        theme.inputDecorationTheme?.focusedBorder?.borderSide.color,
         theme.colorScheme.primary,
       );
     });

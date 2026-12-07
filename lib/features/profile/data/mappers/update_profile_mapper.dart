@@ -11,10 +11,6 @@ extension UpdateProfileReqX on EditedProfileEntity {
       latitude: latitude,
       longitude: longitude,
       phone: phone,
-      facebook: facebook,
-      whatsapp: whatsapp,
-      instagram: instagram,
-      tiktok: tiktok,
     );
   }
 }

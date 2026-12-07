@@ -8,7 +8,6 @@ abstract interface class ShopsUseCasesContract {
   Stream<ShopsResEntity?> watch();
   Future<ExecuteGuard<void>> get({int? page, String? query});
   Future<ExecuteGuard<void>> show({required int id});
-  Future<ExecuteGuard<void>> suggestShop({required Map<String, dynamic> body});
 }
 
 @singleton
@@ -28,10 +27,5 @@ class ShopsUseCases implements ShopsUseCasesContract {
   @override
   Future<ExecuteGuard<void>> show({required int id}) async {
     return await shopsRepo.show(id: id);
-  }
-
-  @override
-  Future<ExecuteGuard<void>> suggestShop({required Map<String, dynamic> body}) async {
-    return await shopsRepo.suggestShop(body: body);
   }
 }

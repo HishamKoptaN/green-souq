@@ -7,7 +7,6 @@ import '../../../../core/widgets/forms/translated_text.dart';
 import '../../domain/entities/sales_engineer_entity.dart';
 import 'widgets/engineer_card/engineer_actions.dart';
 import 'widgets/engineer_card/engineer_avatar.dart';
-import '../../../products/present/view/widgets/sales_engineer_products_view.dart';
 
 class SalesEngineerDetailsView extends StatefulWidget {
   const SalesEngineerDetailsView({super.key, required this.salesEngineer});
@@ -88,7 +87,6 @@ class _SalesEngineerDetailsViewState extends State<SalesEngineerDetailsView> {
           ),
           const SizedBox(height: 12),
           EngineerActions(salesEngineer: engineer),
-          SalesEngineerProductsView(engineerId: int.tryParse(engineer.id) ?? 0),
         ],
       ),
     );

@@ -147,8 +147,8 @@ class SettingsView extends StatelessWidget {
           Padding(
             padding: .symmetric(horizontal: 16.w, vertical: 16.h),
             child: OutlinedButton.icon(
-              onPressed: () async {
-                await getIt<AuthBloc>().signOut();
+              onPressed: () {
+                getIt<AuthBloc>().add(const AuthEvent.signedOut());
                 context.go('/${SignInView.routeName}');
               },
               icon: Icon(LucideIcons.logOut, size: 18.r),

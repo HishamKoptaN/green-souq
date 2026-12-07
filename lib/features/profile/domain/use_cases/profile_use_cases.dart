@@ -37,20 +37,11 @@ class ProfileUseCases implements ProfileUseCasesContract {
             return result.when(
               success: (uploadReq) async {
                 try {
-                  final uploadResult = await storageRepo.upload(
-                    uploadReq: uploadReq!,
-                  );
-                  return await uploadResult.when(
-                    success: (_) async {
-                      return await _profileRepo.updateProfile(
-                        updateProfileReqEntity: editableProfile.copyWith(
-                          avatar: uploadReq.filePath,
-                        ),
-                      );
-                    },
-                    failure: (error) async {
-                      return .failure(errorInfo: error);
-                    },
+                  await storageRepo.upload(uploadReq: uploadReq!);
+                  return await _profileRepo.updateProfile(
+                    updateProfileReqEntity: editableProfile.copyWith(
+                      avatar: uploadReq.filePath,
+                    ),
                   );
                 } catch (e) {
                   return const .failure(

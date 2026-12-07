@@ -5,16 +5,7 @@ import 'shop/shop_registration_entity.dart';
 
 part 'sign_up_req_entity.freezed.dart';
 
-enum UserType {
-  shop,
-  salesEngineer,
-  farmer,
-  agriculturalToolsMerchant,
-  jobSeeker,
-  technicalSupportEngineer,
-  landscapeEngineer,
-  agriculturalMechanizationEngineer,
-}
+enum UserType { shop, salesEngineer, farmer, agriculturalToolsMerchant, jobSeeker }
 
 @freezed
 abstract class SignUpReqEntity with _$SignUpReqEntity {

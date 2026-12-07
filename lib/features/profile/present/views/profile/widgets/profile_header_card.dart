@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import 'package:green/core/utils/extensions/date_time_extensions.dart';
 import 'package:green/features/profile/present/views/edited_profile/edit_profile_view.dart';
@@ -116,8 +114,6 @@ class ProfileHeaderCard extends StatelessWidget {
             ],
           ),
           Gap(12.h),
-          _SocialIcons(profile: profile),
-          Gap(12.h),
           Container(
             padding: .symmetric(horizontal: 12.w, vertical: 6.h),
             decoration: BoxDecoration(
@@ -199,58 +195,6 @@ class ProfileHeaderCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SocialIcons extends StatelessWidget {
-  const _SocialIcons({required this.profile});
-
-  final ProfileEntity profile;
-
-  @override
-  Widget build(BuildContext context) {
-    final entries = <({String url, FaIconData icon})>[
-      if ((profile.facebook ?? '').isNotEmpty)
-        (url: profile.facebook!, icon: FontAwesomeIcons.facebook),
-      if ((profile.whatsapp ?? '').isNotEmpty)
-        (url: profile.whatsapp!, icon: FontAwesomeIcons.whatsapp),
-      if ((profile.instagram ?? '').isNotEmpty)
-        (url: profile.instagram!, icon: FontAwesomeIcons.instagram),
-      if ((profile.tiktok ?? '').isNotEmpty)
-        (url: profile.tiktok!, icon: FontAwesomeIcons.tiktok),
-    ];
-    if (entries.isEmpty) {
-      return const SizedBox.shrink();
-    }
-    return Wrap(
-      spacing: 12.w,
-      runSpacing: 8.h,
-      alignment: .center,
-      children: [
-        for (final entry in entries)
-          InkWell(
-            onTap: () {
-              final uri = Uri.tryParse(entry.url);
-              if (uri != null) {
-                launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
-            },
-            child: Container(
-              padding: .all(8.r),
-              decoration: BoxDecoration(
-                color: context.colorScheme.surfaceContainerHigh,
-                borderRadius: .circular(12.r),
-                border: .all(color: context.colorScheme.outlineVariant),
-              ),
-              child: FaIcon(
-                entry.icon,
-                size: 18.r,
-                color: context.colorScheme.primary,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

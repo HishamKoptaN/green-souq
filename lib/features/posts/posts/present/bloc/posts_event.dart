@@ -14,5 +14,4 @@ abstract class PostsEvent with _$PostsEvent {
   }) = _SharePost;
   const factory PostsEvent.report({required ReportReq reportReq}) = _Report;
   const factory PostsEvent.hide({required HideReq hideReq}) = _Hide;
-  const factory PostsEvent.deletePost({required int id}) = _DeletePost;
 }

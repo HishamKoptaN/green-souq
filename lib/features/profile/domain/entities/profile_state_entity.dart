@@ -40,22 +40,6 @@ abstract class ProfileStateEntity with _$ProfileStateEntity {
     return editedProfile?.longitude ?? profile.longitude;
   }
 
-  String? get facebook {
-    return editedProfile?.facebook ?? profile.facebook;
-  }
-
-  String? get whatsapp {
-    return editedProfile?.whatsapp ?? profile.whatsapp;
-  }
-
-  String? get instagram {
-    return editedProfile?.instagram ?? profile.instagram;
-  }
-
-  String? get tiktok {
-    return editedProfile?.tiktok ?? profile.tiktok;
-  }
-
   bool get isChanged {
     return editedProfile?.avatar != null ||
         editedProfile?.name?.value != profile.name ||
@@ -63,10 +47,6 @@ abstract class ProfileStateEntity with _$ProfileStateEntity {
         editedProfile?.phone != profile.phone ||
         editedProfile?.address != profile.address ||
         editedProfile?.latitude != profile.latitude ||
-        editedProfile?.longitude != profile.longitude ||
-        editedProfile?.facebook != profile.facebook ||
-        editedProfile?.whatsapp != profile.whatsapp ||
-        editedProfile?.instagram != profile.instagram ||
-        editedProfile?.tiktok != profile.tiktok;
+        editedProfile?.longitude != profile.longitude;
   }
 }

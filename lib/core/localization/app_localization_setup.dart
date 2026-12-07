@@ -4,9 +4,14 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'custom_localization_delegates.dart';
 
 abstract class AppLocalizationSetup {
-  static const List<Locale> supportedLocales = [
+  static List<Locale> supportedLocales = const [
     Locale('ar'),
     Locale('en'),
+    Locale('fr'),
+    Locale('sw'),
+    Locale('ak'),
+    Locale('ff'),
+    Locale('lg'),
   ];
 
   static List<LocalizationsDelegate<dynamic>> localizationDelegates = [

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/theme/extensions/theme_ext.dart';
-import '../../core/widgets/forms/translated_text.dart';
 
 class ServiceTile extends StatelessWidget {
   final VoidCallback? onTap;
@@ -54,7 +53,7 @@ class ServiceTile extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 12.w),
-                  TrText(
+                  Text(
                     title,
                     style: context.textTheme.labelLarge?.copyWith(
                       fontWeight: .w700,
@@ -76,7 +75,7 @@ class ServiceTile extends StatelessWidget {
                             ),
                         borderRadius: .circular(8.r),
                       ),
-                      child: TrText(
+                      child: Text(
                         badgeText!,
                         style: context.textTheme.bodySmall?.copyWith(
                           color:

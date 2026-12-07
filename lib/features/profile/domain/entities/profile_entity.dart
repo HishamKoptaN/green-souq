@@ -22,9 +22,5 @@ abstract class ProfileEntity with _$ProfileEntity {
     int? postsCount,
     int? followersCount,
     bool? verified,
-    String? facebook,
-    String? whatsapp,
-    String? instagram,
-    String? tiktok,
   }) = _ProfileEntity;
 }

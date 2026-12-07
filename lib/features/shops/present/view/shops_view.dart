@@ -5,7 +5,6 @@ import 'package:green/core/widgets/loading/custom_circular_progress.dart';
 
 import '../../../../core/widgets/custom_pagination_widget.dart';
 import '../bloc/shops_bloc.dart';
-import 'widgets/modal/suggest_shop_dialog.dart';
 import 'widgets/shops_body.dart';
 
 class ShopsView extends StatelessWidget {
@@ -31,20 +30,7 @@ class ShopsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     {
-      return Scaffold(
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () {
-            showDialog<void>(
-              context: context,
-              builder: (context) {
-                return const SuggestShopDialog();
-              },
-            );
-          },
-          icon: const Icon(Icons.add_location_alt_outlined),
-          label: const Text('أضف موقع محل'),
-        ),
-        body: RefreshIndicator(
+      return RefreshIndicator(
         onRefresh: _refresh,
         child: CustomPaginationWidget(
           bottomReachedCallback: () {
@@ -77,7 +63,6 @@ class ShopsView extends StatelessWidget {
             ),
           ],
         ),
-      ),
       );
     }
   }

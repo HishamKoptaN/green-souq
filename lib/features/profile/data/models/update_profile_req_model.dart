@@ -13,10 +13,6 @@ abstract class UpdateProfileReqModel with _$UpdateProfileReqModel {
     @JsonKey(includeIfNull: false) String? address,
     @JsonKey(includeIfNull: false) String? latitude,
     @JsonKey(includeIfNull: false) String? longitude,
-    @JsonKey(includeIfNull: false) String? facebook,
-    @JsonKey(includeIfNull: false) String? whatsapp,
-    @JsonKey(includeIfNull: false) String? instagram,
-    @JsonKey(includeIfNull: false) String? tiktok,
   }) = _UpdateProfileReqModel;
 
   factory UpdateProfileReqModel.fromJson(Map<String, dynamic> json) =>

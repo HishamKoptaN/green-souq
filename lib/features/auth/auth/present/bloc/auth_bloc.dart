@@ -18,19 +18,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   StreamSubscription<User?>? _authStateSubscription;
   bool _skipInitialAuthState = true;
 
-  /// إنهاء الجلسة ثم الانتظار حتى يصبح المستخدم غير مصادق قبل التنقل.
-  Future<void> signOut() async {
-    add(const AuthEvent.signedOut());
-    await stream.firstWhere(
-      (state) {
-        return state.maybeWhen(
-          unauthenticated: () => true,
-          orElse: () => false,
-        );
-      },
-    );
-  }
-
   AuthBloc({required this.authUseCases}) : super(const .loading()) {
     on<AuthEvent>((event, emit) async {
       await event.when(

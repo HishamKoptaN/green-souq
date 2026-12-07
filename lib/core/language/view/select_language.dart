@@ -45,7 +45,9 @@ class SelectLanguageView extends StatelessWidget {
                     return Skeletonizer(
                       enabled: true,
                       child: BodyWidget(
-                        languages: languages,
+                        languages: List.generate(10, (index) {
+                          return {'name': 'language$index', 'code': 'en'};
+                        }),
                         currentLocale: const Locale('ar'),
                       ),
                     );

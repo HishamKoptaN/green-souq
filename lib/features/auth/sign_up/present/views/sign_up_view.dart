@@ -63,14 +63,10 @@ class SignUpView extends StatelessWidget {
                             formzSubmissionStatus: state.formzSubmissionStatus,
                             userType: userType,
                           ),
-                          .salesEngineer ||
-                          .technicalSupportEngineer ||
-                          .landscapeEngineer ||
-                          .agriculturalMechanizationEngineer =>
-                            SalesEngineerSignUpBody(
-                              signUpReq: state.signUpReq,
-                              formzSubmissionStatus: state.formzSubmissionStatus,
-                            ),
+                          .salesEngineer => SalesEngineerSignUpBody(
+                            signUpReq: state.signUpReq,
+                            formzSubmissionStatus: state.formzSubmissionStatus,
+                          ),
                           .farmer => FarmerSignUpForm(
                             signUpReq: state.signUpReq,
                           ),

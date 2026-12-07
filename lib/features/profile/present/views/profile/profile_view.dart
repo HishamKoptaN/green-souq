@@ -27,13 +27,6 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   @override
-  void dispose() {
-    // استعادة فلتر الرئيسية حتى لا تظهر صفحة فارغة عند العودة إليها.
-    getIt<PostsBloc>().add(const .watch(type: null, userId: null));
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return CustomPaginationWidget(
       bottomReachedCallback: () {
