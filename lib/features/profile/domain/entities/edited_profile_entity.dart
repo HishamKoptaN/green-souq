@@ -12,5 +12,9 @@ abstract class EditedProfileEntity with _$EditedProfileEntity {
     String? latitude,
     String? longitude,
     String? phone,
+    String? facebook,
+    String? whatsapp,
+    String? instagram,
+    String? tiktok,
   }) = _EditedProfileEntity;
 }

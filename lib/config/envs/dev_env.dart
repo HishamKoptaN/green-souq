@@ -18,7 +18,8 @@ class DevEnv extends Env {
   String get baseUrl {
     return const String.fromEnvironment(
       'DEV_API_URL',
-      defaultValue: 'https://lawngreen-tapir-650317.hostingersite.com',
+      defaultValue:
+          'https://europe-west1-greensouq-dev.cloudfunctions.net',
     );
   }
 

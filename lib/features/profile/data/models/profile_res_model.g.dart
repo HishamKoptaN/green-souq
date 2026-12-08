@@ -19,6 +19,10 @@ _ProfileModel _$ProfileModelFromJson(Map<String, dynamic> json) =>
       phone: json['phone'] as String?,
       createdAt: json['created_at'] as String? ?? '',
       verified: json['verified'] as bool? ?? false,
+      facebook: json['facebook'] as String?,
+      whatsapp: json['whatsapp'] as String?,
+      instagram: json['instagram'] as String?,
+      tiktok: json['tiktok'] as String?,
     );
 
 Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
@@ -34,4 +38,8 @@ Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
       'phone': instance.phone,
       'created_at': instance.createdAt,
       'verified': instance.verified,
+      'facebook': instance.facebook,
+      'whatsapp': instance.whatsapp,
+      'instagram': instance.instagram,
+      'tiktok': instance.tiktok,
     };
