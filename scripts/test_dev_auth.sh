@@ -3,7 +3,7 @@
 set -euo pipefail
 
 API_KEY="${FIREBASE_API_KEY:?set FIREBASE_API_KEY from dev Firebase options}"
-API_URL="${DEV_API_URL:-https://lawngreen-tapir-650317.hostingersite.com}"
+API_URL="${DEV_API_URL:-https://europe-west1-greensouq-dev.cloudfunctions.net}"
 PROJECT="${FIREBASE_PROJECT:-greensoouq-dev}"
 TS="$(date +%s)"
 EMAIL="opencode-smoke-$TS@example.com"
