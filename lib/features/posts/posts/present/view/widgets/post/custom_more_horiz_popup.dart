@@ -43,7 +43,11 @@ class CustomMoreHorizPopup extends StatelessWidget {
             }
           });
         } else if (value == 'report') {
-          showPostReportDialog(context: context, id: widget.post.id);
+          showPostReportDialog(
+            context: context,
+            id: widget.post.id,
+            type: widget.post.type ?? 'social',
+          );
         } else if (value == 'hide') {
           getIt<PostsBloc>().add(
             PostsEvent.hide(
