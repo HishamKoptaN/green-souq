@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileEntity {
 
- int get id; UserType? get userType; String? get avatar; String? get name; String? get bio; String? get address; String? get latitude; String? get longitude; String? get phone; String? get email; String? get rating; String? get ratingCount; String? get createdAt; int? get postsCount; int? get followersCount; bool? get verified;
+ int get id; UserType? get userType; String? get avatar; String? get name; String? get bio; String? get address; String? get latitude; String? get longitude; String? get phone; String? get email; String? get rating; String? get ratingCount; String? get createdAt; int? get postsCount; int? get followersCount; bool? get verified; String? get facebook; String? get whatsapp; String? get instagram; String? get tiktok;
 /// Create a copy of ProfileEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ProfileEntityCopyWith<ProfileEntity> get copyWith => _$ProfileEntityCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as ProfileEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userType, _this.userType) || other.userType == _this.userType)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.ratingCount, _this.ratingCount) || other.ratingCount == _this.ratingCount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.postsCount, _this.postsCount) || other.postsCount == _this.postsCount)&&(identical(other.followersCount, _this.followersCount) || other.followersCount == _this.followersCount)&&(identical(other.verified, _this.verified) || other.verified == _this.verified));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userType, _this.userType) || other.userType == _this.userType)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.ratingCount, _this.ratingCount) || other.ratingCount == _this.ratingCount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.postsCount, _this.postsCount) || other.postsCount == _this.postsCount)&&(identical(other.followersCount, _this.followersCount) || other.followersCount == _this.followersCount)&&(identical(other.verified, _this.verified) || other.verified == _this.verified)&&(identical(other.facebook, _this.facebook) || other.facebook == _this.facebook)&&(identical(other.whatsapp, _this.whatsapp) || other.whatsapp == _this.whatsapp)&&(identical(other.instagram, _this.instagram) || other.instagram == _this.instagram)&&(identical(other.tiktok, _this.tiktok) || other.tiktok == _this.tiktok));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ProfileEntity;
-  return Object.hash(runtimeType,_this.id,_this.userType,_this.avatar,_this.name,_this.bio,_this.address,_this.latitude,_this.longitude,_this.phone,_this.email,_this.rating,_this.ratingCount,_this.createdAt,_this.postsCount,_this.followersCount,_this.verified);
+  return Object.hashAll([runtimeType,_this.id,_this.userType,_this.avatar,_this.name,_this.bio,_this.address,_this.latitude,_this.longitude,_this.phone,_this.email,_this.rating,_this.ratingCount,_this.createdAt,_this.postsCount,_this.followersCount,_this.verified,_this.facebook,_this.whatsapp,_this.instagram,_this.tiktok]);
 }
 
 @override
 String toString() {
   final _this = this as ProfileEntity;
-  return 'ProfileEntity(id: ${_this.id}, userType: ${_this.userType}, avatar: ${_this.avatar}, name: ${_this.name}, bio: ${_this.bio}, address: ${_this.address}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, phone: ${_this.phone}, email: ${_this.email}, rating: ${_this.rating}, ratingCount: ${_this.ratingCount}, createdAt: ${_this.createdAt}, postsCount: ${_this.postsCount}, followersCount: ${_this.followersCount}, verified: ${_this.verified})';
+  return 'ProfileEntity(id: ${_this.id}, userType: ${_this.userType}, avatar: ${_this.avatar}, name: ${_this.name}, bio: ${_this.bio}, address: ${_this.address}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, phone: ${_this.phone}, email: ${_this.email}, rating: ${_this.rating}, ratingCount: ${_this.ratingCount}, createdAt: ${_this.createdAt}, postsCount: ${_this.postsCount}, followersCount: ${_this.followersCount}, verified: ${_this.verified}, facebook: ${_this.facebook}, whatsapp: ${_this.whatsapp}, instagram: ${_this.instagram}, tiktok: ${_this.tiktok})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ProfileEntityCopyWith<$Res>  {
   factory $ProfileEntityCopyWith(ProfileEntity value, $Res Function(ProfileEntity) _then) = _$ProfileEntityCopyWithImpl;
 @useResult
 $Res call({
- int id, UserType? userType, String? avatar, String? name, String? bio, String? address, String? latitude, String? longitude, String? phone, String? email, String? rating, String? ratingCount, String? createdAt, int? postsCount, int? followersCount, bool? verified
+ int id, UserType? userType, String? avatar, String? name, String? bio, String? address, String? latitude, String? longitude, String? phone, String? email, String? rating, String? ratingCount, String? createdAt, int? postsCount, int? followersCount, bool? verified, String? facebook, String? whatsapp, String? instagram, String? tiktok
 });
 
 
@@ -68,7 +68,7 @@ class _$ProfileEntityCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userType = freezed,Object? avatar = freezed,Object? name = freezed,Object? bio = freezed,Object? address = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? phone = freezed,Object? email = freezed,Object? rating = freezed,Object? ratingCount = freezed,Object? createdAt = freezed,Object? postsCount = freezed,Object? followersCount = freezed,Object? verified = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userType = freezed,Object? avatar = freezed,Object? name = freezed,Object? bio = freezed,Object? address = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? phone = freezed,Object? email = freezed,Object? rating = freezed,Object? ratingCount = freezed,Object? createdAt = freezed,Object? postsCount = freezed,Object? followersCount = freezed,Object? verified = freezed,Object? facebook = freezed,Object? whatsapp = freezed,Object? instagram = freezed,Object? tiktok = freezed,}) {
   return _then(ProfileEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userType: freezed == userType ? _self.userType : userType // ignore: cast_nullable_to_non_nullable
@@ -86,7 +86,11 @@ as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // igno
 as String?,postsCount: freezed == postsCount ? _self.postsCount : postsCount // ignore: cast_nullable_to_non_nullable
 as int?,followersCount: freezed == followersCount ? _self.followersCount : followersCount // ignore: cast_nullable_to_non_nullable
 as int?,verified: freezed == verified ? _self.verified : verified // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,facebook: freezed == facebook ? _self.facebook : facebook // ignore: cast_nullable_to_non_nullable
+as String?,whatsapp: freezed == whatsapp ? _self.whatsapp : whatsapp // ignore: cast_nullable_to_non_nullable
+as String?,instagram: freezed == instagram ? _self.instagram : instagram // ignore: cast_nullable_to_non_nullable
+as String?,tiktok: freezed == tiktok ? _self.tiktok : tiktok // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -171,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  UserType? userType,  String? avatar,  String? name,  String? bio,  String? address,  String? latitude,  String? longitude,  String? phone,  String? email,  String? rating,  String? ratingCount,  String? createdAt,  int? postsCount,  int? followersCount,  bool? verified)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  UserType? userType,  String? avatar,  String? name,  String? bio,  String? address,  String? latitude,  String? longitude,  String? phone,  String? email,  String? rating,  String? ratingCount,  String? createdAt,  int? postsCount,  int? followersCount,  bool? verified,  String? facebook,  String? whatsapp,  String? instagram,  String? tiktok)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileEntity() when $default != null:
-return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.address,_that.latitude,_that.longitude,_that.phone,_that.email,_that.rating,_that.ratingCount,_that.createdAt,_that.postsCount,_that.followersCount,_that.verified);case _:
+return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.address,_that.latitude,_that.longitude,_that.phone,_that.email,_that.rating,_that.ratingCount,_that.createdAt,_that.postsCount,_that.followersCount,_that.verified,_that.facebook,_that.whatsapp,_that.instagram,_that.tiktok);case _:
   return orElse();
 
 }
@@ -192,10 +196,10 @@ return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  UserType? userType,  String? avatar,  String? name,  String? bio,  String? address,  String? latitude,  String? longitude,  String? phone,  String? email,  String? rating,  String? ratingCount,  String? createdAt,  int? postsCount,  int? followersCount,  bool? verified)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  UserType? userType,  String? avatar,  String? name,  String? bio,  String? address,  String? latitude,  String? longitude,  String? phone,  String? email,  String? rating,  String? ratingCount,  String? createdAt,  int? postsCount,  int? followersCount,  bool? verified,  String? facebook,  String? whatsapp,  String? instagram,  String? tiktok)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileEntity():
-return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.address,_that.latitude,_that.longitude,_that.phone,_that.email,_that.rating,_that.ratingCount,_that.createdAt,_that.postsCount,_that.followersCount,_that.verified);case _:
+return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.address,_that.latitude,_that.longitude,_that.phone,_that.email,_that.rating,_that.ratingCount,_that.createdAt,_that.postsCount,_that.followersCount,_that.verified,_that.facebook,_that.whatsapp,_that.instagram,_that.tiktok);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +216,10 @@ return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  UserType? userType,  String? avatar,  String? name,  String? bio,  String? address,  String? latitude,  String? longitude,  String? phone,  String? email,  String? rating,  String? ratingCount,  String? createdAt,  int? postsCount,  int? followersCount,  bool? verified)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  UserType? userType,  String? avatar,  String? name,  String? bio,  String? address,  String? latitude,  String? longitude,  String? phone,  String? email,  String? rating,  String? ratingCount,  String? createdAt,  int? postsCount,  int? followersCount,  bool? verified,  String? facebook,  String? whatsapp,  String? instagram,  String? tiktok)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileEntity() when $default != null:
-return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.address,_that.latitude,_that.longitude,_that.phone,_that.email,_that.rating,_that.ratingCount,_that.createdAt,_that.postsCount,_that.followersCount,_that.verified);case _:
+return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.address,_that.latitude,_that.longitude,_that.phone,_that.email,_that.rating,_that.ratingCount,_that.createdAt,_that.postsCount,_that.followersCount,_that.verified,_that.facebook,_that.whatsapp,_that.instagram,_that.tiktok);case _:
   return null;
 
 }
@@ -227,7 +231,7 @@ return $default(_that.id,_that.userType,_that.avatar,_that.name,_that.bio,_that.
 
 
 class _ProfileEntity implements ProfileEntity {
-  const _ProfileEntity({required this.id, this.userType, this.avatar, this.name, this.bio, this.address, this.latitude, this.longitude, this.phone, this.email, this.rating, this.ratingCount, this.createdAt, this.postsCount, this.followersCount, this.verified});
+  const _ProfileEntity({required this.id, this.userType, this.avatar, this.name, this.bio, this.address, this.latitude, this.longitude, this.phone, this.email, this.rating, this.ratingCount, this.createdAt, this.postsCount, this.followersCount, this.verified, this.facebook, this.whatsapp, this.instagram, this.tiktok});
   
 
 @override final  int id;
@@ -246,6 +250,10 @@ class _ProfileEntity implements ProfileEntity {
 @override final  int? postsCount;
 @override final  int? followersCount;
 @override final  bool? verified;
+@override final  String? facebook;
+@override final  String? whatsapp;
+@override final  String? instagram;
+@override final  String? tiktok;
 
 /// Create a copy of ProfileEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -257,18 +265,18 @@ _$ProfileEntityCopyWith<_ProfileEntity> get copyWith => __$ProfileEntityCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.name, name) || other.name == name)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.address, address) || other.address == address)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.postsCount, postsCount) || other.postsCount == postsCount)&&(identical(other.followersCount, followersCount) || other.followersCount == followersCount)&&(identical(other.verified, verified) || other.verified == verified));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.name, name) || other.name == name)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.address, address) || other.address == address)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.postsCount, postsCount) || other.postsCount == postsCount)&&(identical(other.followersCount, followersCount) || other.followersCount == followersCount)&&(identical(other.verified, verified) || other.verified == verified)&&(identical(other.facebook, facebook) || other.facebook == facebook)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.instagram, instagram) || other.instagram == instagram)&&(identical(other.tiktok, tiktok) || other.tiktok == tiktok));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,userType,avatar,name,bio,address,latitude,longitude,phone,email,rating,ratingCount,createdAt,postsCount,followersCount,verified);
+    return Object.hashAll([runtimeType,id,userType,avatar,name,bio,address,latitude,longitude,phone,email,rating,ratingCount,createdAt,postsCount,followersCount,verified,facebook,whatsapp,instagram,tiktok]);
 }
 
 @override
 String toString() {
-    return 'ProfileEntity(id: $id, userType: $userType, avatar: $avatar, name: $name, bio: $bio, address: $address, latitude: $latitude, longitude: $longitude, phone: $phone, email: $email, rating: $rating, ratingCount: $ratingCount, createdAt: $createdAt, postsCount: $postsCount, followersCount: $followersCount, verified: $verified)';
+    return 'ProfileEntity(id: $id, userType: $userType, avatar: $avatar, name: $name, bio: $bio, address: $address, latitude: $latitude, longitude: $longitude, phone: $phone, email: $email, rating: $rating, ratingCount: $ratingCount, createdAt: $createdAt, postsCount: $postsCount, followersCount: $followersCount, verified: $verified, facebook: $facebook, whatsapp: $whatsapp, instagram: $instagram, tiktok: $tiktok)';
 }
 
 
@@ -279,7 +287,7 @@ abstract mixin class _$ProfileEntityCopyWith<$Res> implements $ProfileEntityCopy
   factory _$ProfileEntityCopyWith(_ProfileEntity value, $Res Function(_ProfileEntity) _then) = __$ProfileEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int id, UserType? userType, String? avatar, String? name, String? bio, String? address, String? latitude, String? longitude, String? phone, String? email, String? rating, String? ratingCount, String? createdAt, int? postsCount, int? followersCount, bool? verified
+ int id, UserType? userType, String? avatar, String? name, String? bio, String? address, String? latitude, String? longitude, String? phone, String? email, String? rating, String? ratingCount, String? createdAt, int? postsCount, int? followersCount, bool? verified, String? facebook, String? whatsapp, String? instagram, String? tiktok
 });
 
 
@@ -296,7 +304,7 @@ class __$ProfileEntityCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userType = freezed,Object? avatar = freezed,Object? name = freezed,Object? bio = freezed,Object? address = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? phone = freezed,Object? email = freezed,Object? rating = freezed,Object? ratingCount = freezed,Object? createdAt = freezed,Object? postsCount = freezed,Object? followersCount = freezed,Object? verified = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userType = freezed,Object? avatar = freezed,Object? name = freezed,Object? bio = freezed,Object? address = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? phone = freezed,Object? email = freezed,Object? rating = freezed,Object? ratingCount = freezed,Object? createdAt = freezed,Object? postsCount = freezed,Object? followersCount = freezed,Object? verified = freezed,Object? facebook = freezed,Object? whatsapp = freezed,Object? instagram = freezed,Object? tiktok = freezed,}) {
   return _then(_ProfileEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userType: freezed == userType ? _self.userType : userType // ignore: cast_nullable_to_non_nullable
@@ -314,7 +322,11 @@ as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // igno
 as String?,postsCount: freezed == postsCount ? _self.postsCount : postsCount // ignore: cast_nullable_to_non_nullable
 as int?,followersCount: freezed == followersCount ? _self.followersCount : followersCount // ignore: cast_nullable_to_non_nullable
 as int?,verified: freezed == verified ? _self.verified : verified // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,facebook: freezed == facebook ? _self.facebook : facebook // ignore: cast_nullable_to_non_nullable
+as String?,whatsapp: freezed == whatsapp ? _self.whatsapp : whatsapp // ignore: cast_nullable_to_non_nullable
+as String?,instagram: freezed == instagram ? _self.instagram : instagram // ignore: cast_nullable_to_non_nullable
+as String?,tiktok: freezed == tiktok ? _self.tiktok : tiktok // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

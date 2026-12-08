@@ -14,6 +14,7 @@ import 'package:green/core/enums/post_type.dart';
 import '../../data/models/create_post_body.dart';
 import '../../data/models/share_post_req_body.dart';
 import '../../../hide/present/bloc/hide_bloc.dart';
+import '../../../hide/present/bloc/hide_event.dart';
 import '../../../reports/present/bloc/reports_bloc.dart';
 import '../../data/models/posts_res_model.dart';
 import '../../domain/entities/create_post_entity.dart';
@@ -40,7 +41,6 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
       _userId = ev.userId;
       try {
         emit(.loading());
-        emit(.loaded());
         await useCases.get(page: 1, type: _type, userId: _userId);
       } catch (e) {
         emit(.failure(errorInfo: ErrorInfo(message: e.toString())));
@@ -132,6 +132,36 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
               _emitCustomLoaded(emit: emit, loaded: updatedSt);
             },
           );
+        },
+        deletePost: (ev) async {
+          final st = state.mapOrNull(loaded: (s) => s);
+          if (st == null) return;
+          try {
+            final res = await useCases.deletePost(id: ev.id);
+            res.when(
+              success: (_) {
+                _emitCustomLoaded(
+                  emit: emit,
+                  loaded: st.copyWith(
+                    postsRes: st.postsRes.copyWith(
+                      posts: st.postsRes.posts
+                          .where((post) => post.id != ev.id)
+                          .toList(),
+                    ),
+                  ),
+                );
+              },
+              failure: (errorInfo) {
+                emit(PostsState.failure(errorInfo: errorInfo));
+              },
+            );
+          } catch (e) {
+            emit(
+              PostsState.failure(
+                errorInfo: ErrorHandler.handle(error: e.toString()),
+              ),
+            );
+          }
         },
         //! sharePost
         sharePost: (sharePost) async {
@@ -309,14 +339,21 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
           //   emitCustomLoaded(emit: emit);
           //   reportBloc.add(.report(reportReq: reportReq));
         },
-        hide: (hideReq) async {
-          // final updatedAllPosts = List<Post>.from(allPosts ?? []);
-          // updatedAllPosts.removeWhere((post) {
-          //   return post.id == hideReq.id;
-          // });
-          // allPosts = updatedAllPosts;
-          // emitCustomLoaded(emit: emit);
-          // hideBloc.add(.hide(hideReq: hideReq));
+        hide: (event) async {
+          final hideReq = event.hideReq;
+          hideBloc.add(HideEvent.hide(hideReq: hideReq));
+          final st = state.mapOrNull(loaded: (s) => s);
+          if (st == null) return;
+          _emitCustomLoaded(
+            emit: emit,
+            loaded: st.copyWith(
+              postsRes: st.postsRes.copyWith(
+                posts: st.postsRes.posts
+                    .where((post) => post.id != hideReq.id)
+                    .toList(),
+              ),
+            ),
+          );
         },
       );
     });

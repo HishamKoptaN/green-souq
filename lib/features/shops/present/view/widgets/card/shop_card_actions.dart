@@ -92,6 +92,35 @@ class ShopCardActions extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(
+            width: 44.w,
+            height: 34.h,
+            child: Tooltip(
+              message: 'تتبع مكان المحل',
+              child: IconButton(
+                onPressed: () {
+                  final lat = double.tryParse(shop.latitude ?? '');
+                  final lng = double.tryParse(shop.longitude ?? '');
+                  if (lat == null || lng == null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('موقع المحل غير متوفر')),
+                    );
+                    return;
+                  }
+                  openGoogleMaps('$lat', '$lng');
+                },
+                icon: Icon(
+                  Icons.navigation,
+                  size: 20.r,
+                  color: context.colorScheme.primary,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: context.colorScheme.surfaceContainer,
+                  shape: RoundedRectangleBorder(borderRadius: .circular(12.r)),
+                ),
+              ),
+            ),
+          ),
         ],
       );
     }
