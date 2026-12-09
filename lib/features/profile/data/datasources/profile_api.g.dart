@@ -30,7 +30,7 @@ class _ProfileApi implements ProfileApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/profile',
+            'profile',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -60,7 +60,7 @@ class _ProfileApi implements ProfileApi {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/profile/presigned',
+            'profile/presigned',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -90,7 +90,7 @@ class _ProfileApi implements ProfileApi {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/profile',
+            'profile',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -118,7 +118,7 @@ class _ProfileApi implements ProfileApi {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/devices',
+            'devices',
             queryParameters: queryParameters,
             data: _data,
           )

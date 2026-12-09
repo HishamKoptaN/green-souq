@@ -230,7 +230,7 @@ return $default(_that.disk,_that.uploadUrl,_that.filePath,_that.contentType,_tha
 @JsonSerializable()
 
 class _PresignedUrlResModel with DiagnosticableTreeMixin implements PresignedUrlResModel {
-  const _PresignedUrlResModel({@JsonKey(name: 'disk') required this.disk, @JsonKey(name: 'upload_url') this.uploadUrl, @JsonKey(name: 'file_path') this.filePath, @JsonKey(name: 'content_type') this.contentType, @JsonKey(name: 'overwrite') this.overwrite, @JsonKey(name: 'public_id') this.publicId, @JsonKey(name: 'timestamp') this.timestamp, @JsonKey(name: 'api_key') this.apiKey, @JsonKey(name: 'signature') this.signature});
+  const _PresignedUrlResModel({@JsonKey(name: 'disk') this.disk = 'public', @JsonKey(name: 'upload_url') this.uploadUrl, @JsonKey(name: 'file_path') this.filePath, @JsonKey(name: 'content_type') this.contentType, @JsonKey(name: 'overwrite') this.overwrite, @JsonKey(name: 'public_id') this.publicId, @JsonKey(name: 'timestamp') this.timestamp, @JsonKey(name: 'api_key') this.apiKey, @JsonKey(name: 'signature') this.signature});
   factory _PresignedUrlResModel.fromJson(Map<String, dynamic> json) => _$PresignedUrlResModelFromJson(json);
 
 @override@JsonKey(name: 'disk') final  String disk;

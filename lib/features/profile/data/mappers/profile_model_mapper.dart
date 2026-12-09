@@ -31,6 +31,10 @@ extension ProfileModelX on ProfileModel {
       longitude: longitude,
       createdAt: createdAt,
       verified: verified,
+      facebook: facebook,
+      whatsapp: whatsapp,
+      instagram: instagram,
+      tiktok: tiktok,
     );
   }
 }

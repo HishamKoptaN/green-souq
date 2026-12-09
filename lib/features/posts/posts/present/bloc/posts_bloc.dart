@@ -16,6 +16,7 @@ import '../../data/models/share_post_req_body.dart';
 import '../../../hide/present/bloc/hide_bloc.dart';
 import '../../../hide/present/bloc/hide_event.dart';
 import '../../../reports/present/bloc/reports_bloc.dart';
+import '../../../reports/present/bloc/reports_event.dart';
 import '../../data/models/posts_res_model.dart';
 import '../../domain/entities/create_post_entity.dart';
 import '../../domain/entities/posts_res_entity.dart';
@@ -318,26 +319,20 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
           //  emitCustomLoaded(emit: emit);
           //}
         },
-        // deletePost: (id) async {
-        //try {
-        //  final updatedAllPosts = List<Post>.from(allPosts ?? []);
-        //  final updatedScheduledPosts = List<Post>.from(scheduledPosts ?? []);
-        //  updatedAllPosts.removeWhere((post) => post.id == id);
-        //  updatedScheduledPosts.removeWhere((post) => post.id == id);
-        //  allPosts = updatedAllPosts;
-        //  scheduledPosts = updatedScheduledPosts;
-        //  emitCustomLoaded(emit: emit);
-        //  // postsUseCases.deletePost(id: id);
-        //} catch (e) {
-        //  emit(.createPostFailure(errorInfo: ErrorHandler.handle(error: e)));
-        //}
-        // },
-        report: (reportReq) async {
-          //   final updatedAllPosts = List<Post>.from(allPosts ?? []);
-          //   updatedAllPosts.removeWhere((post) => post.id == reportReq.id);
-          //   allPosts = updatedAllPosts;
-          //   emitCustomLoaded(emit: emit);
-          //   reportBloc.add(.report(reportReq: reportReq));
+
+        report: (event) async {
+          final reportReq = event.reportReq;
+          reportBloc.add(ReportEvent.report(reportReq: reportReq));
+          final st = state.mapOrNull(loaded: (s) => s);
+          if (st == null) return;
+          _emitCustomLoaded(
+            emit: emit,
+            loaded: st.copyWith(
+              postsRes: st.postsRes.copyWith(
+                posts: st.postsRes.posts.where((post) => post.id != reportReq.id).toList(),
+              ),
+            ),
+          );
         },
         hide: (event) async {
           final hideReq = event.hideReq;

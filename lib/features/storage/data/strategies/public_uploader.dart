@@ -1,11 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:error_handler/error_handler.dart';
-import 'package:http_parser/http_parser.dart';
 import 'package:injectable/injectable.dart';
 
 import 'upload_strategy.dart';
 import '../../domain/entities/upload_req_entity.dart';
 
+/// Uploads the file to the pre-signed URL the API returns
+/// (`POST /api/user/.../presigned`), so no Laravel upload route is used.
 @Named('public')
 @Injectable(as: UploadStrategy)
 class PublicUploader implements UploadStrategy {
@@ -19,31 +20,23 @@ class PublicUploader implements UploadStrategy {
     void Function(int count, int total)? onProgress,
   }) async {
     try {
-      final filePath = uploadReq.file.path;
-      final extension = filePath.split('.').last.toLowerCase();
-      String? mimeType;
-      if (extension == 'mp4') {
-        mimeType = 'video/mp4';
-      } else if (extension == 'mov') {
-        mimeType = 'video/quicktime';
-      } else if (extension == 'jpg' || extension == 'jpeg') {
-        mimeType = 'image/jpeg';
-      } else if (extension == 'png') {
-        mimeType = 'image/png';
+      final uploadUrl = uploadReq.uploadUrl ?? '';
+      if (uploadUrl.isEmpty) {
+        return const .failure(
+          errorInfo: ErrorInfo(message: 'رابط الرفع غير متوفر'),
+        );
       }
-
-      FormData formData = FormData.fromMap({
-        'file': await MultipartFile.fromFile(
-          filePath,
-          filename: filePath.split('/').last,
-          contentType: mimeType != null ? MediaType.parse(mimeType) : null,
+      final int fileLength = await uploadReq.file.length();
+      await _dio.put(
+        uploadUrl,
+        data: uploadReq.file.openRead(),
+        options: Options(
+          headers: {
+            'Content-Type': uploadReq.contentType,
+            'Content-Length': fileLength,
+            'Accept': '*/*',
+          },
         ),
-        'file_path': uploadReq.filePath ?? '',
-      });
-
-      await _dio.post(
-        '/upload',
-        data: formData,
         onSendProgress: (sent, total) {
           if (onProgress != null && total > 0) {
             onProgress(sent, total);
