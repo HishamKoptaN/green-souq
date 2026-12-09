@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:injectable/injectable.dart';
 import 'package:error_handler/error_handler.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../storage/data/mapper/mapper.dart';
 import '../../../storage/domain/entities/upload_req_entity.dart';
@@ -10,6 +12,7 @@ import '../../domain/entities/edited_profile_entity.dart';
 import '../../domain/entities/profile_entity.dart';
 import '../../domain/repo/profile_repo.dart';
 import '../datasources/profile_api.dart';
+import '../datasources/supabase_profile_data_source.dart';
 import '../mappers/update_profile_mapper.dart';
 import '../models/presigned/presigned_url_req_model.dart';
 import '../mappers/profile_model_mapper.dart';
@@ -20,6 +23,11 @@ class ProfileRepoImpl implements ProfileRepo {
   final FirebaseAuth _firebaseAuth;
 
   const ProfileRepoImpl(this._profileApi, this._firebaseAuth);
+
+  SupabaseProfileDataSource? get _supabase {
+    if (!SupabaseConfig.isConfigured) return null;
+    return SupabaseProfileDataSource(Supabase.instance.client);
+  }
 
   bool get _isGoogleUser {
     final user = _firebaseAuth.currentUser;
@@ -46,7 +54,10 @@ class ProfileRepoImpl implements ProfileRepo {
   @override
   Future<ExecuteGuard<ProfileEntity>> getProfile() async {
     try {
-      final res = await _profileApi.getProfile();
+      final supabase = _supabase;
+      final res = supabase != null
+          ? await supabase.getProfile()
+          : await _profileApi.getProfile();
       final googleName = _isGoogleUser ? _googleName : null;
       return .success(
         data: res.toEntity(
@@ -87,19 +98,18 @@ class ProfileRepoImpl implements ProfileRepo {
     required EditedProfileEntity updateProfileReqEntity,
   }) async {
     try {
-      return await _profileApi
-          .updateProfile(
-            updateProfileReqModel: updateProfileReqEntity.toModel(),
-          )
-          .then((res) async {
-            final googleName = _isGoogleUser ? _googleName : null;
-            return .success(
-              data: res.toEntity(
-                email: _firebaseAuth.currentUser?.email ?? '',
-                googleName: googleName,
-              ),
-            );
-          });
+      final supabase = _supabase;
+      final model = updateProfileReqEntity.toModel();
+      final res = supabase != null
+          ? await supabase.updateProfile(model)
+          : await _profileApi.updateProfile(updateProfileReqModel: model);
+      final googleName = _isGoogleUser ? _googleName : null;
+      return .success(
+        data: res.toEntity(
+          email: _firebaseAuth.currentUser?.email ?? '',
+          googleName: googleName,
+        ),
+      );
     } catch (e, st) {
       return .failure(
         errorInfo: ErrorHandler.handle(stackTrace: st, error: e),
