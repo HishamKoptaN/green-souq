@@ -142,3 +142,6 @@ create policy jobs_public_read on public.jobs for select using (true);
 drop policy if exists jobs_anon_write on public.jobs;
 create policy jobs_anon_write on public.jobs for all
   using (true) with check (title is not null);
+
+-- Realtime للإشعارات (يستخدمه التطبيق للاستماع الفوري).
+alter publication supabase_realtime add table public.notifications;

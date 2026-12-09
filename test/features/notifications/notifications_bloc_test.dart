@@ -19,6 +19,9 @@ void main() {
 
   setUp(() {
     useCases = MockNotificationsUseCases();
+    when(() => useCases.watchNotifications()).thenAnswer(
+      (_) => const Stream.empty(),
+    );
   });
 
   blocTest<NotificationsBloc, NotificationsState>(

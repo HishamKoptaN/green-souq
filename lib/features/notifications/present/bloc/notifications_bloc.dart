@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:error_handler/error_handler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -13,7 +15,13 @@ part 'notifications_state.dart';
 @lazySingleton
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   final NotificationsUseCases useCases;
+  StreamSubscription<List<NotificationEntity>>? _realtimeSubscription;
   NotificationsBloc(this.useCases) : super(const .initial()) {
+    _realtimeSubscription = useCases.watchNotifications().listen((items) {
+      if (items.isNotEmpty) {
+        add(const NotificationsEvent.getNotifications());
+      }
+    });
     on<NotificationsEvent>((event, emit) async {
       await event.when(
         getNotifications: (getMore) async {
@@ -82,5 +90,11 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         },
       );
     });
+  }
+
+  @override
+  Future<void> close() async {
+    await _realtimeSubscription?.cancel();
+    return super.close();
   }
 }
