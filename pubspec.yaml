@@ -85,6 +85,7 @@ dependencies:
   package_info_plus: ^10.2.1
   cloud_firestore: ^6.10.2
   web: ^1.1.1
+  supabase_flutter: ^2.18.3
 dev_dependencies:
   flutter_gen_runner:
   flutter_lints: ^6.0.0

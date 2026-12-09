@@ -7,6 +7,7 @@ import 'package:green/features/profile/domain/entities/profile_entity.dart';
 import 'package:green/features/profile/domain/repo/profile_repo.dart';
 import 'package:green/features/profile/domain/use_cases/profile_use_cases.dart';
 import 'package:green/features/storage/data/repo/storage_repo.dart';
+import 'package:green/features/storage/domain/entities/upload_req_entity.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockProfileRepo extends Mock implements ProfileRepo {}
@@ -24,6 +25,9 @@ void main() {
     storage = _MockStorageRepo();
     registerFallbackValue(edited);
     registerFallbackValue(File('avatar.png'));
+    registerFallbackValue(
+      UploadReqEntity(disk: 'public', file: File('avatar.png')),
+    );
   });
 
   test('getProfile delegates to the repository', () async {
@@ -53,5 +57,25 @@ void main() {
 
     verify(() => repo.updateProfile(updateProfileReqEntity: edited)).called(1);
     verifyNever(() => repo.presignedAvatarUrl(file: any(named: 'file')));
+  });
+
+  test('updateProfile with avatar fails when upload fails', () async {
+    final avatarProfile = const EditedProfileEntity(avatar: 'avatar.png');
+    when(() => repo.presignedAvatarUrl(file: any(named: 'file'))).thenAnswer(
+      (_) async => .success(
+        data: UploadReqEntity(
+          disk: 'public',
+          file: File('avatar.png'),
+          filePath: 'users/profiles/avatar/1.png',
+        ),
+      ),
+    );
+    when(() => storage.upload(uploadReq: any(named: 'uploadReq')))
+        .thenAnswer((_) async => const .failure(errorInfo: ErrorInfo(message: 'upload failed')));
+
+    final result = await ProfileUseCases(repo, storage).updateProfile(editableProfile: avatarProfile);
+
+    expect(result, isA<Failure<ProfileEntity>>());
+    verifyNever(() => repo.updateProfile(updateProfileReqEntity: any(named: 'updateProfileReqEntity')));
   });
 }

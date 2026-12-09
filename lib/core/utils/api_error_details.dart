@@ -3,7 +3,7 @@ import 'package:error_handler/error_handler.dart';
 
 /// Maps an API failure to the message actually shown to the user.
 ///
-/// Laravel puts useful details in `errors` and sometimes sends an opaque
+/// The API puts useful details in `errors` and sometimes sends an opaque
 /// `Server Error` in `message`; the default mapper only reads `message`.
 ErrorInfo mapApiError(Object error) {
   if (error case final DioException e
