@@ -77,6 +77,7 @@ class SignUpRepoImpl implements SignUpRepo {
           phone: _firebaseAuth.currentUser?.phoneNumber ?? '',
           userType: userType.name,
           idToken: idToken,
+          isGuest: _firebaseAuth.currentUser?.isAnonymous ?? false,
         ),
       );
       return const ExecuteGuard.success(data: null);

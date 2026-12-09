@@ -1,0 +1,61 @@
+-- مخطط Supabase لبقية الميزات الخلفية (الهوية لا يزال Firebase UID).
+-- نفّذ هذا الملف في SQL Editor بمشروع Supabase قبل تشغيل التطبيق بـ dart-defines.
+-- ملاحظة: هذه الجداول تقابل مسارات Firebase الحالية حتى اكتمال الهجرة.
+
+-- تذاكر الدعم
+create table if not exists public.support_tickets (
+  id bigint generated always as identity primary key,
+  user_id text not null,
+  subject text not null,
+  type text not null default 'general',
+  description text not null,
+  status text not null default 'open' check (status in ('open', 'closed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists support_tickets_user_idx
+  on public.support_tickets (user_id, created_at desc);
+
+-- المراجعات بين المستخدمين
+create table if not exists public.reviews (
+  id bigint generated always as identity primary key,
+  reviewer_id text not null,
+  reviewee_id text not null,
+  rating integer not null check (rating between 1 and 5),
+  comment text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (reviewer_id, reviewee_id)
+);
+
+-- تنبيهات الوظائف
+create table if not exists public.job_alerts (
+  id bigint generated always as identity primary key,
+  user_id text not null,
+  specialization text not null,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index if not exists job_alerts_specialization_idx
+  on public.job_alerts (specialization) where is_active;
+
+alter table public.support_tickets enable row level security;
+alter table public.reviews enable row level security;
+alter table public.job_alerts enable row level security;
+
+-- TODO(security): الكتابة مفتوحة مؤقتاً لأن الهوية لا يزال Firebase ولا يوجد exchange لـ Supabase JWT.
+-- قبل الإنتاج: أضف Edge Function تتحقق من Firebase ID token وتصدر JWT لـ Supabase،
+-- ثم استبدل السياسات أدناه بـ auth.uid() = user_id / reviewer_id.
+drop policy if exists support_tickets_public_read on public.support_tickets;
+create policy support_tickets_public_read on public.support_tickets for select using (true);
+drop policy if exists support_tickets_anon_write on public.support_tickets;
+create policy support_tickets_anon_write on public.support_tickets for all
+  using (true) with check (user_id is not null);
+drop policy if exists reviews_public_read on public.reviews;
+create policy reviews_public_read on public.reviews for select using (true);
+drop policy if exists reviews_anon_write on public.reviews;
+create policy reviews_anon_write on public.reviews for all
+  using (true) with check (reviewer_id is not null);
+drop policy if exists job_alerts_anon_all on public.job_alerts;
+create policy job_alerts_anon_all on public.job_alerts for all
+  using (true) with check (user_id is not null);

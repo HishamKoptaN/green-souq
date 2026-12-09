@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:green/core/di/dependency_injection.dart';
+import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
+import 'package:green/features/posts/hide/domain/entities/hide_req.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/custom_header_post.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/show_post_report_dialog.dart';
 
@@ -16,8 +19,21 @@ class CustomMoreHorizPopup extends StatelessWidget {
         if (value == 'edit') {
         } else if (value == 'delete') {
         } else if (value == 'report') {
-          showPostReportDialog(context: context, id: widget.post.id);
-        } else if (value == 'hide') {}
+          showPostReportDialog(
+            context: context,
+            id: widget.post.id,
+            type: widget.post.type ?? 'social',
+          );
+        } else if (value == 'hide') {
+          getIt<PostsBloc>().add(
+            PostsEvent.hide(
+              hideReq: HideReq(
+                id: widget.post.id,
+                type: widget.post.type ?? 'social',
+              ),
+            ),
+          );
+        }
       },
       itemBuilder: (BuildContext context) {
         final isMyPost = widget.post.author?.isFollowing == null;

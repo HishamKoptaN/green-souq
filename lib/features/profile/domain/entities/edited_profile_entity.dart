@@ -7,6 +7,7 @@ abstract class EditedProfileEntity with _$EditedProfileEntity {
   const factory EditedProfileEntity({
     String? avatar,
     GenericFormInput? name,
+    String? username,
     String? bio,
     String? address,
     String? latitude,

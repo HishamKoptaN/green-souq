@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:green/features/profile/present/bloc/profile_bloc.dart';
+import 'package:green/features/profile/present/views/edited_profile/edit_profile_view.dart';
 import 'package:green/features/shops/present/view/details/widgets/shop_details_body.dart';
 
 import '../../../../../core/di/dependency_injection.dart';
@@ -38,9 +41,33 @@ class _ShopDetailsViewState extends State<ShopDetailsView> {
         builder: (context, state) {
           return state.maybeMap(
             loaded: (st) {
-              return ShopDetailsBody(
-                shop: st.shopsRes.shopDetails,
-               
+              final shop = st.shopsRes.shopDetails;
+              final currentUserId = getIt<ProfileBloc>()
+                  .state
+                  .profile
+                  ?.profile
+                  .id;
+              final isOwner =
+                  currentUserId != null &&
+                  int.tryParse(shop.id) == currentUserId;
+              return Column(
+                children: [
+                  if (isOwner)
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            context.push('/${EditProfileView.routeName}');
+                          },
+                          icon: const Icon(Icons.edit),
+                          label: const Text('تعديل بيانات المحل'),
+                        ),
+                      ),
+                    ),
+                  ShopDetailsBody(shop: shop),
+                ],
               );
             },
             orElse: () {
