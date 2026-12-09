@@ -33,6 +33,13 @@ create table if not exists public.post_comments (
   created_at timestamptz not null default now()
 );
 
+alter table public.post_comments
+  add column if not exists commentable_type text not null default 'social';
+alter table public.post_comments add column if not exists image_url text;
+alter table public.post_comments add column if not exists video_url text;
+alter table public.post_comments
+  add column if not exists author jsonb not null default '{}'::jsonb;
+
 create index if not exists post_comments_post_idx on public.post_comments (post_id, created_at desc);
 
 create or replace function public.posts_likes_counter()
@@ -74,6 +81,8 @@ drop policy if exists posts_public_read on public.posts;
 create policy posts_public_read on public.posts for select using (true);
 drop policy if exists likes_public_read on public.post_likes;
 create policy likes_public_read on public.post_likes for select using (true);
+drop policy if exists comments_public_read on public.post_comments;
+create policy comments_public_read on public.post_comments for select using (true);
 
 -- TODO(security): الكتابة مفتوحة مؤقتاً لأن الهويةلا يزال Firebase ولا يوجد exchange لـ Supabase JWT.
 -- قبل الإنتاج: أضف Edge Function تتحقق من Firebase ID token وتصدر JWT لـ Supabase،
