@@ -3,7 +3,7 @@
 set -euo pipefail
 
 API_KEY="${FIREBASE_API_KEY:?set FIREBASE_API_KEY from dev Firebase options}"
-API_URL="${DEV_API_URL:-https://europe-west1-greensouq-dev.cloudfunctions.net}"
+API_URL="${DEV_API_URL:-https://europe-west1-greensouq-dev.cloudfunctions.net/api}"
 PROJECT="${FIREBASE_PROJECT:-greensoouq-dev}"
 TS="$(date +%s)"
 EMAIL="opencode-smoke-$TS@example.com"
@@ -32,7 +32,7 @@ CREATED_UID="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("l
 echo 'email/password (Firebase sign-up): OK'
 
 backend="$(curl -s -X POST -H 'Content-Type: application/json' \
-  "$API_URL/api/auth/sign-up" \
+  "$API_URL/auth/sign-up" \
   -d "{\"id_token\":\"$ID_TOKEN\",\"name\":\"smoke\",\"user_type\":\"farmer\",\"phone\":\"01000000000\"}")"
 echo "$backend" | grep -q 'firebase_uid' && echo 'email/password (backend sign-up): OK' || { echo "backend sign-up: FAIL $backend"; exit 1; }
 
