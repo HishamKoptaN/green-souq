@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
+
+import 'package:green/core/di/dependency_injection.dart';
+import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
+import 'package:green/features/posts/reports/domain/entities/report_req.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:green/core/widgets/custom_divider.dart';
 
 import 'report_item.dart';
 
-void showPostReportDialog({required BuildContext context, required int? id}) {
+void showPostReportDialog({
+  required BuildContext context,
+  required int? id,
+  String type = 'social',
+}) {
   String selectedReason = "";
   showDialog(
     context: context,
@@ -98,6 +106,23 @@ void showPostReportDialog({required BuildContext context, required int? id}) {
                     ),
                     const CustomDivider(),
                     SizedBox(height: 16.h),
+                    FilledButton(
+                      onPressed: selectedReason.isEmpty
+                          ? null
+                          : () {
+                              getIt<PostsBloc>().add(
+                                PostsEvent.report(
+                                  reportReq: ReportReq(
+                                    id: id ?? 0,
+                                    type: type,
+                                    reason: selectedReason,
+                                  ),
+                                ),
+                              );
+                              Navigator.pop(context);
+                            },
+                      child: const Text('إرسال'),
+                    ),
                   ],
                 ),
               ),
