@@ -59,3 +59,29 @@ create policy reviews_anon_write on public.reviews for all
 drop policy if exists job_alerts_anon_all on public.job_alerts;
 create policy job_alerts_anon_all on public.job_alerts for all
   using (true) with check (user_id is not null);
+
+-- الإشعارات
+create table if not exists public.notifications (
+  id bigint generated always as identity primary key,
+  user_id text,
+  title text not null,
+  body text not null,
+  type text not null default 'general',
+  target_type text,
+  target_value text,
+  read_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists notifications_user_idx
+  on public.notifications (user_id, created_at desc);
+
+alter table public.notifications enable row level security;
+
+-- TODO(security): مثل بقية الجداول، الكتابة مفتوحة مؤقتاً حتى exchange Firebase -> Supabase JWT.
+-- قبل الإنتاج: select/update مقيدة بـ auth.uid() = user_id، والإدخال عبر service role فقط.
+drop policy if exists notifications_anon_read on public.notifications;
+create policy notifications_anon_read on public.notifications for select using (true);
+drop policy if exists notifications_anon_update on public.notifications;
+create policy notifications_anon_update on public.notifications for update
+  using (true) with check (true);
