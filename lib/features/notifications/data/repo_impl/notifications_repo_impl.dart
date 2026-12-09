@@ -58,6 +58,17 @@ class NotificationsRepoImpl implements NotificationsRepo {
   }
 
   @override
+  Stream<List<NotificationEntity>> watchNotifications() {
+    final supabase = _supabase;
+    if (supabase == null) {
+      return const Stream.empty();
+    }
+    return supabase.watchNotifications().map(
+      (models) => models.map((model) => model.toEntity()).toList(),
+    );
+  }
+
+  @override
   Future<ExecuteGuard<void>> markAllAsRead() async {
     try {
       final supabase = _supabase;
