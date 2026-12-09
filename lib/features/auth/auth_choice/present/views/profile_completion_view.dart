@@ -60,24 +60,35 @@ class _ProfileCompletionViewState extends State<ProfileCompletionView> {
 
   Future<void> _submit() async {
     final entity = _entity;
-    if (!entity.canSubmit) {
+    if (!entity.canSubmit || _submitting) {
       return;
     }
     setState(() => _submitting = true);
-    final result = await getIt<SignUpUseCases>().completeProfile(
-      name: entity.name.value.trim(),
-      userType: entity.userType!,
-    );
-    if (!mounted) return;
-    await result.when(
-      success: (data) async {
-        context.go('/role-intro/${entity.userType!.name}');
-      },
-      failure: (error) {
-        setState(() => _submitting = false);
-        context.showErrorSnackBar(title: 'خطأ', message: error.message);
-      },
-    );
+    try {
+      final result = await getIt<SignUpUseCases>()
+          .completeProfile(
+            name: entity.name.value.trim(),
+            userType: entity.userType!,
+          )
+          .timeout(const Duration(seconds: 20));
+      if (!mounted) return;
+      await result.when(
+        success: (_) async {
+          context.go('/role-intro/${entity.userType!.name}');
+        },
+        failure: (error) {
+          setState(() => _submitting = false);
+          context.showErrorSnackBar(title: 'خطأ', message: error.message);
+        },
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      context.showErrorSnackBar(
+        title: 'خطأ',
+        message: 'تعذّر إكمال العملية. حاول مرة أخرى.',
+      );
+    }
   }
 
   @override
