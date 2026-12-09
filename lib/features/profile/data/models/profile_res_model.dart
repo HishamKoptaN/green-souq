@@ -10,6 +10,7 @@ abstract class ProfileModel with _$ProfileModel {
     String? userType,
     String? avatar,
     String? name,
+    String? username,
     String? bio,
     String? address,
     String? latitude,

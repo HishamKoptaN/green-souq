@@ -11,6 +11,7 @@ _UpdateProfileReqModel _$UpdateProfileReqModelFromJson(
 ) => _UpdateProfileReqModel(
   avatar: json['avatar'] as String?,
   name: json['name'] as String?,
+  username: json['username'] as String?,
   bio: json['bio'] as String?,
   phone: json['phone'] as String?,
   address: json['address'] as String?,
@@ -27,6 +28,7 @@ Map<String, dynamic> _$UpdateProfileReqModelToJson(
 ) => <String, dynamic>{
   'avatar': ?instance.avatar,
   'name': ?instance.name,
+  'username': ?instance.username,
   'bio': ?instance.bio,
   'phone': ?instance.phone,
   'address': ?instance.address,

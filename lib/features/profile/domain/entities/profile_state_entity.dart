@@ -20,6 +20,10 @@ abstract class ProfileStateEntity with _$ProfileStateEntity {
     return editedProfile?.name?.value ?? profile.name;
   }
 
+  String? get username {
+    return editedProfile?.username ?? profile.username;
+  }
+
   String? get bio {
     return editedProfile?.bio ?? profile.bio;
   }
@@ -59,6 +63,7 @@ abstract class ProfileStateEntity with _$ProfileStateEntity {
   bool get isChanged {
     return editedProfile?.avatar != null ||
         editedProfile?.name?.value != profile.name ||
+        editedProfile?.username != profile.username ||
         editedProfile?.bio != profile.bio ||
         editedProfile?.phone != profile.phone ||
         editedProfile?.address != profile.address ||

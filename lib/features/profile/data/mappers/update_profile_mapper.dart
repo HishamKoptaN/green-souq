@@ -6,6 +6,7 @@ extension UpdateProfileReqX on EditedProfileEntity {
     return UpdateProfileReqModel(
       avatar: avatar,
       name: name?.value,
+      username: username,
       bio: bio,
       address: address,
       latitude: latitude,

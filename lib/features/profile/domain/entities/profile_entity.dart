@@ -10,6 +10,7 @@ abstract class ProfileEntity with _$ProfileEntity {
     UserType? userType,
     String? avatar,
     String? name,
+    String? username,
     String? bio,
     String? address,
     String? latitude,

@@ -8,6 +8,7 @@ abstract class UpdateProfileReqModel with _$UpdateProfileReqModel {
   const factory UpdateProfileReqModel({
     @JsonKey(includeIfNull: false) String? avatar,
     @JsonKey(includeIfNull: false) String? name,
+    @JsonKey(includeIfNull: false) String? username,
     @JsonKey(includeIfNull: false) String? bio,
     @JsonKey(includeIfNull: false) String? phone,
     @JsonKey(includeIfNull: false) String? address,

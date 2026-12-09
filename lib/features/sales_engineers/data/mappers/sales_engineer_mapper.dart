@@ -23,6 +23,7 @@ extension SalesEngineerModelMapper on SalesEngineerModel {
     return SalesEngineerEntity(
       id: id?.toString() ?? '',
       name: name ?? '',
+      username: username ?? '',
       userType: userType ?? '',
       phone: phone ?? '',
       email: email ?? '',
