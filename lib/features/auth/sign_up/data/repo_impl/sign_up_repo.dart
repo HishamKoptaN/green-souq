@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../../core/di/dependency_injection.dart';
 
@@ -8,6 +10,7 @@ import 'package:error_handler/error_handler.dart';
 
 import '../../../../../core/utils/api_error_details.dart';
 import '../../../../../core/utils/services/token_service.dart';
+import '../../../../profile/data/datasources/supabase_profile_data_source.dart';
 import '../../domain/entities/sign_up_req_entity.dart';
 import '../../domain/repo/sign_up_repo.dart';
 import '../data_sources/sign_up_api.dart';
@@ -68,6 +71,12 @@ class SignUpRepoImpl implements SignUpRepo {
     required UserType userType,
   }) async {
     try {
+      if (SupabaseConfig.isConfigured) {
+        await SupabaseProfileDataSource(
+          Supabase.instance.client,
+        ).completeProfile(name: name, userType: userType.name);
+        return const ExecuteGuard.success(data: null);
+      }
       final idToken = await getIt<TokenService>().getIdToken(
         forceRefresh: true,
       );

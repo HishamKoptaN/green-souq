@@ -40,6 +40,21 @@ class SupabaseProfileDataSource {
     return mapProfile(Map<String, dynamic>.from(inserted));
   }
 
+  /// إنشاء/تحديث الملف الشخصي بعد اختيار نوع المستخدم.
+  Future<void> completeProfile({
+    required String name,
+    required String userType,
+  }) async {
+    final user = getIt<FirebaseAuth>().currentUser;
+    await _client.from('profiles').upsert({
+      'user_id': _uid,
+      'name': name,
+      'user_type': userType,
+      'phone': user?.phoneNumber,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    }, onConflict: 'user_id');
+  }
+
   Future<ProfileModel> updateProfile(UpdateProfileReqModel update) async {
     final patch = update.toJson();
     final row = await _client

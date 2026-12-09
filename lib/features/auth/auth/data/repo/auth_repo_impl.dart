@@ -1,5 +1,6 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../../core/utils/database/shared_pref_helper.dart';
@@ -47,6 +48,11 @@ class AuthRepoImpl implements AuthRepo {
   @override
   Future<ExecuteGuard<void>> authToken() async {
     try {
+      // مع Supabase لا حاجة لتبادل توكن من الـ backend: الهوية Firebase
+      // والمفاتيح العامة لـ Supabase تتكفل بالوصول (RLS).
+      if (SupabaseConfig.isConfigured) {
+        return const ExecuteGuard.success(data: null);
+      }
       final result = await _api.authToken(
         exchangeToken: ExchangeTokenReqBodyModel(
           idToken: await _tokenService.getIdToken(forceRefresh: true),
