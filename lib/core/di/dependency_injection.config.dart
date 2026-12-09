@@ -160,7 +160,6 @@ import '../../features/shops/data/repo_impl/shops_repo_impl.dart' as _i480;
 import '../../features/shops/domain/repo/shops_repo.dart' as _i638;
 import '../../features/shops/domain/usecases/shops_use_cases.dart' as _i751;
 import '../../features/shops/present/bloc/shops_bloc.dart' as _i882;
-import '../../features/storage/data/datasources/storage_api.dart' as _i439;
 import '../../features/storage/data/factories/storage_strategy_factory.dart'
     as _i809;
 import '../../features/storage/data/repo/storage_repo.dart' as _i223;
@@ -275,7 +274,6 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i923.SalesEngineersApi>(
     () => _i923.SalesEngineersApi(gh<_i361.Dio>()),
   );
-  gh.lazySingleton<_i439.StorageApi>(() => _i439.StorageApi(gh<_i361.Dio>()));
   gh.singleton<_i352.NotificationsApi>(
     () => _i352.NotificationsApi(gh<_i361.Dio>()),
   );

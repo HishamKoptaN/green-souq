@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
 import '../../utils/services/auth_storage_service.dart';
 
@@ -10,7 +11,19 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await AuthStorageService.getJwtToken();
+    // The API credential is the Firebase ID token. Read it fresh so an expired
+    // token never reaches the backend.
+    String? token;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      try {
+        token = await user.getIdToken();
+      } catch (_) {
+        token = await AuthStorageService.getJwtToken();
+      }
+    } else {
+      token = await AuthStorageService.getJwtToken();
+    }
     if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
     }

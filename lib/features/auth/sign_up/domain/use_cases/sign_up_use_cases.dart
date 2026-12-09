@@ -58,7 +58,13 @@ class SignUpUseCases implements SignUpUseCasesContract {
     final authBloc = getIt<AuthBloc>();
     final completer = Completer<void>();
     authBloc.add(AuthEvent.authToken(onComplete: completer));
-    await completer.future;
+    try {
+      await completer.future.timeout(const Duration(seconds: 20));
+    } on TimeoutException {
+      return const ExecuteGuard<void>.failure(
+        errorInfo: ErrorInfo(message: 'انتهت مهلة التحقق من توكن الدخول'),
+      );
+    }
     final authenticated = authBloc.state.maybeMap(
       authenticated: (_) => true,
       orElse: () => false,

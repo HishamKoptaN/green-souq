@@ -15,17 +15,17 @@ part 'profile_api.g.dart';
 abstract class ProfileApi {
   @factoryMethod
   factory ProfileApi(Dio dio) = _ProfileApi;
-  @GET('/profile')
+  @GET('profile')
   Future<ProfileModel> getProfile();
   //! presignedAvatarUrl
-  @POST('/profile/presigned')
+  @POST('profile/presigned')
   Future<PresignedUrlResModel> presignedAvatarUrl({
     @Body() required PresignedUrlReqModel presignedUrlReqModel,
   });
-  @POST('/profile')
+  @POST('profile')
   Future<ProfileModel> updateProfile({
     @Body() required UpdateProfileReqModel updateProfileReqModel,
   });
-  @POST('/devices')
+  @POST('devices')
   Future<void> devices({@Body() required DeviceModel device});
 }
