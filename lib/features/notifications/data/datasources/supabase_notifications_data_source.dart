@@ -39,6 +39,20 @@ class SupabaseNotificationsDataSource {
     }).eq('user_id', _uid).isFilter('read_at', null);
   }
 
+  /// بث فوري لتغييرات إشعارات المستخدم عبر Supabase Realtime.
+  Stream<List<NotificationModel>> watchNotifications() {
+    return _client
+        .from('notifications')
+        .stream(primaryKey: ['id'])
+        .eq('user_id', _uid)
+        .order('created_at')
+        .map(
+          (rows) => rows
+              .map((row) => mapNotification(Map<String, dynamic>.from(row)))
+              .toList(),
+        );
+  }
+
   /// تحويل صف Supabase إلى نموذج الإشعار المستخدم في الواجهة.
   static NotificationModel mapNotification(Map<String, dynamic> row) {
     return NotificationModel(
