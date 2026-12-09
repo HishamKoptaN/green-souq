@@ -1,10 +1,13 @@
 import 'package:error_handler/error_handler.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../domain/entities/product_entity.dart';
 import '../../domain/entities/product_order_entity.dart';
 import '../../domain/repo/products_repo.dart';
 import '../datasources/products_api.dart';
+import '../datasources/supabase_orders_data_source.dart';
 import '../models/product_model.dart';
 
 @LazySingleton(as: ProductsRepo)
@@ -12,6 +15,17 @@ class ProductsRepoImpl implements ProductsRepo {
   ProductsRepoImpl(this.api);
 
   final ProductsApi api;
+  SupabaseOrdersDataSource? _supabaseDataSource;
+
+  /// Supabase يُستخدم عند تمرير SUPABASE_URL / SUPABASE_ANON_KEY عبر dart-define.
+  SupabaseOrdersDataSource? get _supabase {
+    if (!SupabaseConfig.isConfigured) {
+      return null;
+    }
+    return _supabaseDataSource ??= SupabaseOrdersDataSource(
+      Supabase.instance.client,
+    );
+  }
 
   @override
   Future<ExecuteGuard<List<ProductEntity>>> getProducts(int userId) async {
@@ -38,9 +52,12 @@ class ProductsRepoImpl implements ProductsRepo {
   @override
   Future<ExecuteGuard<List<ProductOrderEntity>>> getOrders(int productId) async {
     try {
-      final res = await api.getOrders(productId);
+      final supabase = _supabase;
+      final orders = supabase != null
+          ? await supabase.getOrders(productId)
+          : (await api.getOrders(productId)).data;
       return .success(
-        data: res.data.map((e) => ProductOrderEntity(id: e.id, productId: e.productId, userId: e.userId, quantity: e.quantity, status: e.status)).toList(),
+        data: orders.map((e) => ProductOrderEntity(id: e.id, productId: e.productId, userId: e.userId, quantity: e.quantity, status: e.status)).toList(),
       );
     } catch (e) {
       return .failure(errorInfo: ErrorInfo(message: e.toString()));
@@ -50,7 +67,12 @@ class ProductsRepoImpl implements ProductsRepo {
   @override
   Future<ExecuteGuard<void>> updateOrderStatus(int orderId, String status, {String? reason}) async {
     try {
-      await api.updateOrderStatus(orderId, {'status': status, 'reason': reason});
+      final supabase = _supabase;
+      if (supabase != null) {
+        await supabase.updateOrderStatus(orderId, status, reason: reason);
+      } else {
+        await api.updateOrderStatus(orderId, {'status': status, 'reason': reason});
+      }
       return const .success(data: null);
     } catch (e) {
       return .failure(errorInfo: ErrorInfo(message: e.toString()));
@@ -60,7 +82,12 @@ class ProductsRepoImpl implements ProductsRepo {
   @override
   Future<ExecuteGuard<void>> orderProduct({required int productId, required int quantity}) async {
     try {
-      await api.orderProduct(productId, {'quantity': quantity});
+      final supabase = _supabase;
+      if (supabase != null) {
+        await supabase.orderProduct(productId: productId, quantity: quantity);
+      } else {
+        await api.orderProduct(productId, {'quantity': quantity});
+      }
       return const .success(data: null);
     } catch (e) {
       return .failure(errorInfo: ErrorInfo(message: e.toString()));
