@@ -1,21 +1,17 @@
 # ADR 0003 — Firebase Auth + Supabase بدون استبدال مصدر الهوية
 
-- الحالة: مقبول (بانتظار تحديد ميزة تحتاج Supabase)
+- الحالة: مقبول — Supabase Posts additive للمنشورات الاجتماعية + likes عبر `POSTS_DRIVER=supabase`.
 - السياق: السوق الأخضر يستخدم Firebase Auth (Google/email/phone/anonymous)، ثم Laravel يتحقق من Firebase ID token ويصدر Sanctum token. البيانات الأساسية في Laravel/MySQL، وFCM من Firebase، والشكاوى/الاقتراحات من Firestore مع وجود جداول SQL موازية. تم إنشاء مشروعي Supabase `green-souq-dev` و`green-souq-prod`.
 
 ## القرار
 
 1. **إبقاء Firebase Auth** كمزود هوية؛ لا نستبدله بـ Supabase Auth.
 2. **لا نستبدل Laravel/MySQL** كمصدر حقيقة لبيانات Green Souq الحالية.
-3. **Supabase غير موصّل بوقت التشغيل** حالياً. لا `supabase_flutter`, ولا Supabase SDK جديد، ولا secrets في Git.
-4. إذا احتجنا Supabase لاحقاً، الخيار الأول هو **Supabase Postgres** لميزة محددة (مع Firebase Auth كمزود هوية)، وليس ترحيل كل المنصة. يحتاج اختيار مصدر الحقيقة وخطة migration.
-5. يمكن تقييم **Supabase Storage** بشكل مستقل، و**Supabase Realtime** بشكل مستقل، دون مساس بالمصادقة.
-6. إن تم اختيار Supabase Postgres لاحقاً:
-   - Flutter `supabase_flutter` **أو** اتصال Laravel `DB_CONNECTION=pgsql` بـ Supabase، وليس كلاهما.
-   - Firebase ID token يُستخدم لإصدار Sanctum؛ `firebase_uid` يربط المستخدم.
-   - env vars منفصلة للـ dev/prod: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_DB_URL`.
-   - secrets في GitHub/CI وSupabase، لا داخل الكود أو commits.
-   - Migrations + **Row Level Security** + ownership policies + tests + rollback + deploy checks.
+3. **Supabase Postgres للمنشورات الاجتماعية + likes فقط**، خلف feature flag `POSTS_DRIVER=supabase`. القيمة الافتراضية `POSTS_DRIVER=laravel` تبقى. Flutter لا يستخدم `supabase_flutter`، ولا `secret key` في Flutter، ولا secrets في Git.
+4. **Laravel هو BFF**: `SupabasePostsRepository` يستخدم server-side `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_TIMEOUT`. Firebase ID token → Sanctum authentication يبقى كما هو؛ `user_id` يربط Laravel user بصفوف Supabase. لا نستخدم Supabase Auth.
+5. **Schema:** `supabase_posts`, `supabase_post_likes`, atomic `toggle_supabase_post_like`, indexes، **RLS enabled + forced**، no `anon/authenticated` grants، `service_role` server-only. Migration: `supabase/migrations/20261209000000_supabase_posts.sql`. Dev `green-souq-dev` migration + transaction rollback test تم؛ prod لم يُلمس.
+6. **Contracts:** `/api/*`, `/api/v1/*`, Flutter `PostsApi`, `PostModel`, `PostableModel`, likes payload, pagination shape تبقى. Supabase driver يدعم **social posts + existing media references + likes + pagination + delete**، ليس event/poll/news.
+7. **ليس في النطاق حالياً:** Supabase Auth، Supabase Storage uploads، comments/shares/hides/reports migration، show/update routing، migration كل Laravel/MySQL، Firestore `complaints/suggestions`. **Supabase Realtime** يمكن تقييمه منفصلاً.
 
 ## البدائل المرفوضة
 
@@ -25,10 +21,10 @@
 
 ## الأثر
 
-- الآن: إنشاء مشروعي Supabase dev/prod فقط؛ **لا تغيير runtime**.
 - Flutter auth files (`sign_in`, `auth_bloc`, `token_service`, profile completion, anonymous guest, Google Sign-In) تبقى على Firebase.
 - API auth (`AuthController`, `FirebaseUseCases`, `firebase_uid`, Sanctum) يبقى.
-- قسما Firestore `complaints/suggestions` المطلوب توحيدهما أفضل ترحيلهما إلى **Laravel + MySQL** الحالية أو Supabase فقط بعد قرار منفصل، ليس عبر Supabase Auth.
+- مشروعا Supabase `green-souq-dev`, `green-souq-prod` موجودان؛ هذا التغيير يضيف backend code + migration + tests + flag ولا يفعّل prod.
+- Flutter لا يتغير لأن Laravel يحافظ على نفس API output. Runtime activation: `POSTS_DRIVER=supabase`, Supabase URL/secret، apply migration على Supabase project المختار، integration test، deploy checks. **لا تُخلط posts قديمة Laravel مع posts جديدة Supabase** بدون migration وقرار rollback.
 - Firebase Hosting failure المعروف هو Firebase Hosting IAM، غير متعلق باختيار Supabase.
 
 ## المتابعة
