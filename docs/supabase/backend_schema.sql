@@ -116,3 +116,29 @@ create policy profiles_anon_read on public.profiles for select using (true);
 drop policy if exists profiles_anon_write on public.profiles;
 create policy profiles_anon_write on public.profiles for all
   using (true) with check (user_id is not null);
+
+-- الوظائف
+create table if not exists public.jobs (
+  id bigint generated always as identity primary key,
+  title text not null,
+  description text not null,
+  location text,
+  company_name text,
+  company_logo text,
+  contact_phone text,
+  contact_email text,
+  status text not null default 'open' check (status in ('open', 'closed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists jobs_status_created_idx
+  on public.jobs (status, created_at desc);
+
+alter table public.jobs enable row level security;
+
+-- TODO(security): مثل بقية الجداول، مفتوح مؤقتاً حتى exchange Firebase -> Supabase JWT.
+drop policy if exists jobs_public_read on public.jobs;
+create policy jobs_public_read on public.jobs for select using (true);
+drop policy if exists jobs_anon_write on public.jobs;
+create policy jobs_anon_write on public.jobs for all
+  using (true) with check (title is not null);
