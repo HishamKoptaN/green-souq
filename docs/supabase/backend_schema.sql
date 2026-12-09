@@ -145,3 +145,6 @@ create policy jobs_anon_write on public.jobs for all
 
 -- Realtime للإشعارات (يستخدمه التطبيق للاستماع الفوري).
 alter publication supabase_realtime add table public.notifications;
+
+-- فهرس بحث المتاجر (المتاجر والمزارعون صفوف profiles).
+create index if not exists profiles_user_type_idx on public.profiles (user_type);

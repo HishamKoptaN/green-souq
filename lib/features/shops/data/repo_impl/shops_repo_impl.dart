@@ -1,10 +1,12 @@
 import 'dart:developer';
 
 import 'package:geolocator/geolocator.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:green/core/mapper/meta_mapper.dart';
 import 'package:injectable/injectable.dart';
 import 'package:error_handler/error_handler.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/bus_events/app_event_bus.dart';
 import '../../../../core/bus_events/global_events.dart';
@@ -13,6 +15,7 @@ import '../../../location/domain/repo/location_repo.dart';
 import '../../domain/entities/shops_res_entity.dart';
 import '../../domain/repo/shops_repo.dart';
 import '../datasources/shops_api.dart';
+import '../datasources/supabase_shops_data_source.dart';
 import '../mappers/shop_mapper.dart';
 
 @Singleton(as: ShopsRepo)
@@ -71,7 +74,12 @@ class ShopsRepoImpl implements ShopsRepo {
   @override
   Future<ExecuteGuard<void>> getShops({int? page, String? query}) async {
     try {
-      final res = await api.getShops(page: page, query: query);
+      final supabase = SupabaseConfig.isConfigured
+          ? SupabaseShopsDataSource(Supabase.instance.client)
+          : null;
+      final res = supabase != null
+          ? await supabase.getShops(page: page, query: query)
+          : await api.getShops(page: page, query: query);
       final isFirstPage = page == null || page == 1;
       _nots$.add(
         _nots$.value.copyWith(
