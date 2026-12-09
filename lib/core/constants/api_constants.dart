@@ -29,7 +29,7 @@ abstract class ApiConstants {
   static const String jobs = 'jobs';
 
   // Headers
-  static const String authToken = 'auth-token';
+  static const String authToken = 'token';
   static const String contentType = 'Content-Type';
   static const String applicationJson = 'application/json';
   static const String authorization = 'Authorization';
