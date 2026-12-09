@@ -7,6 +7,7 @@ abstract interface class AuthUseCasesContract {
   Future<ExecuteGuard<void>> check();
   Future<ExecuteGuard<void>> authToken();
   Future<ExecuteGuard<void>> signOut();
+  Future<ExecuteGuard<void>> deleteGuestAccount();
 }
 
 @singleton
@@ -35,5 +36,10 @@ class AuthUseCases implements AuthUseCasesContract {
   @override
   Future<ExecuteGuard<void>> signOut() async {
     return await authRepo.signOut();
+  }
+
+  @override
+  Future<ExecuteGuard<void>> deleteGuestAccount() async {
+    return await authRepo.deleteGuestAccount();
   }
 }
