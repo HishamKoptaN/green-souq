@@ -16,17 +16,17 @@ class ProdEnv extends Env {
 
   @override
   String get baseUrl {
-    return 'https://springgreen-turtle-355093.hostingersite.com';
+    return 'https://europe-west1-green-soouq.cloudfunctions.net/api';
   }
 
   @override
   String get authBaseUrl {
-    return '$baseUrl/api/v1/auth/';
+    return '$baseUrl/auth/';
   }
 
   @override
   String get userBaseUrl {
-    return '$baseUrl/api/v1/user/';
+    return '$baseUrl/user/';
   }
 
   @override

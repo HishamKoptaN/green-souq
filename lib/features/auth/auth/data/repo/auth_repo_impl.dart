@@ -1,6 +1,7 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../../../core/utils/database/shared_pref_helper.dart';
 import '../../../../../core/utils/services/auth_storage_service.dart';
 import '../../../../../core/utils/services/token_service.dart';
@@ -70,6 +71,11 @@ class AuthRepoImpl implements AuthRepo {
       await _api.logout();
     } catch (_) {
       // Backend logout is best-effort; local sign-out must always continue.
+    }
+    // الزائر يحتفظ بحسابه Anonymous على الجهاز؛ نحذف توكن الخادم فقط.
+    if (_fa.currentUser?.isAnonymous ?? false) {
+      await _authStorageService.clearJwtToken();
+      return const ExecuteGuard.success(data: null);
     }
     try {
       await _fa.signOut();
