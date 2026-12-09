@@ -7,6 +7,7 @@ import '../repo/notifications_repo.dart';
 
 abstract interface class NotificationsUseCasesContract {
   Future<ExecuteGuard<List<NotificationEntity>>> getNotifications();
+  Stream<List<NotificationEntity>> watchNotifications();
   Future<ExecuteGuard<void>> markAsRead({required String id});
   Future<ExecuteGuard<void>> markAllAsRead();
 }
@@ -19,6 +20,11 @@ class NotificationsUseCases implements NotificationsUseCasesContract {
   @override
   Future<ExecuteGuard<List<NotificationEntity>>> getNotifications() async {
     return await notificationsRepo.getNotifications();
+  }
+
+  @override
+  Stream<List<NotificationEntity>> watchNotifications() {
+    return notificationsRepo.watchNotifications();
   }
 
   @override
