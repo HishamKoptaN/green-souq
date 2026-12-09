@@ -1,10 +1,13 @@
 import 'package:injectable/injectable.dart';
 
 import 'package:error_handler/error_handler.dart';
+import 'package:green/core/config/supabase_config.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../domain/entities/notification_entity.dart';
 import '../../domain/repo/notifications_repo.dart';
 import '../datasources/notifications_api.dart';
+import '../datasources/supabase_notifications_data_source.dart';
 import '../mappers/notification_mapper.dart';
 import '../models/notification_model.dart';
 
@@ -12,10 +15,26 @@ import '../models/notification_model.dart';
 class NotificationsRepoImpl implements NotificationsRepo {
   final NotificationsApi api;
   NotificationsRepoImpl(this.api);
+  SupabaseNotificationsDataSource? _supabaseDataSource;
+
+  /// Supabase يُستخدم عند تمرير SUPABASE_URL / SUPABASE_ANON_KEY عبر dart-define.
+  SupabaseNotificationsDataSource? get _supabase {
+    if (!SupabaseConfig.isConfigured) {
+      return null;
+    }
+    return _supabaseDataSource ??= SupabaseNotificationsDataSource(
+      Supabase.instance.client,
+    );
+  }
 
   @override
   Future<ExecuteGuard<List<NotificationEntity>>> getNotifications() async {
     try {
+      final supabase = _supabase;
+      if (supabase != null) {
+        final models = await supabase.getNotifications();
+        return .success(data: models.map((model) => model.toEntity()).toList());
+      }
       final res = await api.get();
       final result = <NotificationEntity>[];
       for (final item in _asList(res)) {
@@ -41,7 +60,12 @@ class NotificationsRepoImpl implements NotificationsRepo {
   @override
   Future<ExecuteGuard<void>> markAllAsRead() async {
     try {
-      await api.markAllAsRead();
+      final supabase = _supabase;
+      if (supabase != null) {
+        await supabase.markAllAsRead();
+      } else {
+        await api.markAllAsRead();
+      }
       return const ExecuteGuard.success(data: null);
     } catch (error) {
       return .failure(errorInfo: ErrorInfo(message: error.toString()));
@@ -51,7 +75,12 @@ class NotificationsRepoImpl implements NotificationsRepo {
   @override
   Future<ExecuteGuard<void>> markAsRead({required String id}) async {
     try {
-      await api.markAsRead(id);
+      final supabase = _supabase;
+      if (supabase != null) {
+        await supabase.markAsRead(id);
+      } else {
+        await api.markAsRead(id);
+      }
       return const ExecuteGuard.success(data: null);
     } catch (error) {
       return .failure(errorInfo: ErrorInfo(message: error.toString()));
