@@ -8,7 +8,9 @@ import '../../../core/routing/require_sign_in.dart';
 import '../../../core/widgets/forms/translated_text.dart';
 import '../../auth/auth/domain/usecases/auth_use_casees.dart';
 import '../../auth/auth/present/bloc/auth_bloc.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../auth/sign_in/present/views/sign_in_view.dart';
 
 class DrawerFooter extends StatelessWidget {
@@ -86,8 +88,8 @@ class DrawerFooter extends StatelessWidget {
             SizedBox(width: 12.w),
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () {
-                  getIt<AuthBloc>().add(const AuthEvent.signedOut());
+                onPressed: () async {
+                  await getIt<AuthBloc>().signOut();
                   context.go('/${SignInView.routeName}');
                 },
                 style: OutlinedButton.styleFrom(
@@ -103,7 +105,7 @@ class DrawerFooter extends StatelessWidget {
                   color: context.colorScheme.error,
                   size: 18.r,
                 ),
-                label: Text(
+                label: TrText(
                   'تسجيل الخروج',
                   style: context.textTheme.labelLarge?.copyWith(
                     color: context.colorScheme.error,

@@ -17,6 +17,10 @@ _UpdateProfileReqModel _$UpdateProfileReqModelFromJson(
   address: json['address'] as String?,
   latitude: json['latitude'] as String?,
   longitude: json['longitude'] as String?,
+  facebook: json['facebook'] as String?,
+  whatsapp: json['whatsapp'] as String?,
+  instagram: json['instagram'] as String?,
+  tiktok: json['tiktok'] as String?,
 );
 
 Map<String, dynamic> _$UpdateProfileReqModelToJson(
@@ -30,4 +34,8 @@ Map<String, dynamic> _$UpdateProfileReqModelToJson(
   'address': ?instance.address,
   'latitude': ?instance.latitude,
   'longitude': ?instance.longitude,
+  'facebook': ?instance.facebook,
+  'whatsapp': ?instance.whatsapp,
+  'instagram': ?instance.instagram,
+  'tiktok': ?instance.tiktok,
 };

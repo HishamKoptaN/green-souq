@@ -21,6 +21,14 @@ class PostsListView extends StatelessWidget {
         return state.maybeMap(
           loaded: (st) {
             final posts = st.postsRes.posts;
+            if (posts.isEmpty && !st.postsRes.meta.hasNextPage) {
+              return const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Text('لا توجد منشورات بعد'),
+                ),
+              );
+            }
             final items = <Widget>[
               for (var i = 0; i < posts.length; i++) ...[
                 PostCard(post: posts[i]),

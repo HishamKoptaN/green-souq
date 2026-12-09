@@ -73,7 +73,7 @@ import '../../features/complaints/domain/repo/complaints_repo.dart' as _i557;
 import '../../features/complaints/domain/usecases/create_complaint_usecase.dart'
     as _i1049;
 import '../../features/complaints/domain/usecases/get_complaints_usecase.dart'
-    as _i38;
+    as _i39;
 import '../../features/complaints/present/bloc/complaints_bloc.dart' as _i176;
 import '../../features/instructions/present/bloc/instructions_bloc.dart'
     as _i197;
@@ -134,6 +134,13 @@ import '../../features/posts/reports/domain/repositories/reports_repo.dart'
 import '../../features/posts/reports/domain/usecases/reports_usecases.dart'
     as _i820;
 import '../../features/posts/reports/present/bloc/reports_bloc.dart' as _i202;
+import '../../features/products/data/datasources/products_api.dart' as _i38;
+import '../../features/products/data/repo_impl/products_repo_impl.dart'
+    as _i249;
+import '../../features/products/domain/repo/products_repo.dart' as _i482;
+import '../../features/products/domain/usecases/products_use_cases.dart'
+    as _i388;
+import '../../features/products/present/bloc/products_bloc.dart' as _i275;
 import '../../features/profile/data/datasources/profile_api.dart' as _i191;
 import '../../features/profile/data/repo/profile_repo_impl.dart' as _i256;
 import '../../features/profile/domain/repo/profile_repo.dart' as _i364;
@@ -277,12 +284,16 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i352.NotificationsApi>(
     () => _i352.NotificationsApi(gh<_i361.Dio>()),
   );
+  gh.singleton<_i38.ProductsApi>(() => _i38.ProductsApi(gh<_i361.Dio>()));
   gh.singleton<_i398.RatingsApi>(() => _i398.RatingsApi(gh<_i361.Dio>()));
   gh.singleton<_i522.ShopsApi>(() => _i522.ShopsApi(gh<_i361.Dio>()));
   gh.factory<_i830.JobsApi>(() => _i830.JobsApi(gh<_i361.Dio>()));
   gh.lazySingleton<_i364.ProfileRepo>(
     () =>
         _i256.ProfileRepoImpl(gh<_i191.ProfileApi>(), gh<_i59.FirebaseAuth>()),
+  );
+  gh.lazySingleton<_i482.ProductsRepo>(
+    () => _i249.ProductsRepoImpl(gh<_i38.ProductsApi>()),
   );
   gh.factory<_i432.AuthStrategy>(
     () => _i251.PhoneAuthStrategy(),
@@ -296,6 +307,9 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i354.ComplaintsRemoteDataSource>(),
       gh<_i59.FirebaseAuth>(),
     ),
+  );
+  gh.singleton<_i388.ProductsUseCases>(
+    () => _i388.ProductsUseCases(gh<_i482.ProductsRepo>()),
   );
   gh.lazySingleton<_i265.LocationUseCases>(
     () => _i265.LocationUseCases(gh<_i932.LocationRepo>()),
@@ -339,6 +353,9 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i573.RatingsRepo>(
     () => _i606.RatingsRepoImpl(gh<_i398.RatingsApi>()),
+  );
+  gh.lazySingleton<_i275.ProductsBloc>(
+    () => _i275.ProductsBloc(gh<_i388.ProductsUseCases>()),
   );
   gh.lazySingleton<_i1052.TokenService>(
     () => _i1052.TokenService(gh<_i59.FirebaseAuth>()),
@@ -418,8 +435,8 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i1049.CreateComplaintUseCase>(
     () => _i1049.CreateComplaintUseCase(gh<_i557.ComplaintsRepo>()),
   );
-  gh.factory<_i38.GetComplaintsUseCase>(
-    () => _i38.GetComplaintsUseCase(gh<_i557.ComplaintsRepo>()),
+  gh.factory<_i39.GetComplaintsUseCase>(
+    () => _i39.GetComplaintsUseCase(gh<_i557.ComplaintsRepo>()),
   );
   gh.singleton<_i751.ShopsUseCases>(
     () => _i751.ShopsUseCases(gh<_i638.ShopsRepo>()),
@@ -483,7 +500,7 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.factory<_i176.ComplaintsBloc>(
     () => _i176.ComplaintsBloc(
-      gh<_i38.GetComplaintsUseCase>(),
+      gh<_i39.GetComplaintsUseCase>(),
       gh<_i1049.CreateComplaintUseCase>(),
     ),
   );

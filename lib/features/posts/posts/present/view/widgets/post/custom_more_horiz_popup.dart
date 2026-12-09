@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
+import 'package:green/features/profile/present/bloc/profile_bloc.dart';
 import 'package:green/features/posts/hide/domain/entities/hide_req.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/custom_header_post.dart';
 import 'package:green/features/posts/posts/present/view/widgets/post/show_post_report_dialog.dart';
@@ -18,6 +19,29 @@ class CustomMoreHorizPopup extends StatelessWidget {
       onSelected: (value) {
         if (value == 'edit') {
         } else if (value == 'delete') {
+          showDialog<bool>(
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                title: const Text('حذف المنشور'),
+                content: const Text('هل تريد حذف هذا المنشور؟'),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('إلغاء'),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('حذف'),
+                  ),
+                ],
+              );
+            },
+          ).then((confirmed) {
+            if (confirmed ?? false) {
+              getIt<PostsBloc>().add(PostsEvent.deletePost(id: widget.post.id));
+            }
+          });
         } else if (value == 'report') {
           showPostReportDialog(
             context: context,
@@ -36,7 +60,10 @@ class CustomMoreHorizPopup extends StatelessWidget {
         }
       },
       itemBuilder: (BuildContext context) {
-        final isMyPost = widget.post.author?.isFollowing == null;
+        final currentUserId = getIt<ProfileBloc>().state.profile?.profile.id;
+        final isMyPost =
+            widget.post.author == null ||
+            widget.post.author?.id == currentUserId;
         if (isMyPost) {
           return [
             const PopupMenuItem<String>(

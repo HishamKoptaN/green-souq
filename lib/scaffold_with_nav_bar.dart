@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/di/dependency_injection.dart';
 import 'core/navigation/bottom_nav_config.dart';
+import 'core/routing/require_sign_in.dart';
+import 'core/localization/auto_localizer.dart';
 import 'core/theme/extensions/theme_ext.dart';
 import 'core/widgets/custom_scaffold.dart';
 import 'core/widgets/theme_toggle_button.dart';
@@ -12,11 +15,13 @@ import 'features/notifications/present/view/notifications_view.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'features/auth/auth/present/bloc/auth_bloc.dart';
 import 'features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import 'features/profile/present/bloc/profile_bloc.dart';
 import 'features/profile/present/views/profile/profile_view.dart';
 import 'profile_icon_btn.dart';
 import 'features/drawer/drawer_card.dart';
+import 'features/posts/posts/present/bloc/posts_bloc.dart';
 
 class ScaffoldWithNavBar extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -27,6 +32,10 @@ class ScaffoldWithNavBar extends StatefulWidget {
 }
 
 class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
+  /// لتنبيه الزائر مرة واحدة فقط عند دخول الأقسام الشخصية (محفوظ محلياً).
+  bool _guestNoticeShown = false;
+  static const String _guestNoticeKey = 'guest_signin_notice_shown';
+
   String get _title {
     return switch (widget.navigationShell.currentIndex) {
       NavBranches.shops => 'المحلات والزراعة',
@@ -42,6 +51,19 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
   @override
   void initState() {
     super.initState();
+    _loadGuestNotice();
+  }
+
+  Future<void> _loadGuestNotice() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) {
+        return;
+      }
+      _guestNoticeShown = prefs.getBool(_guestNoticeKey) ?? false;
+    } catch (_) {
+      // تجاهل غياب التخزين المحلي؛ الافتراضي لا تنبيه إضافي.
+    }
   }
 
   @override
@@ -87,42 +109,100 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
         ],
       ),
       body: widget.navigationShell,
-      bottomNavigationBar: BlocBuilder<ProfileBloc, ProfileState>(
-        bloc: getIt<ProfileBloc>(),
-        builder: (context, state) {
-          final tabs = bottomNavTabs(
-            state.profile?.profile.userType ?? UserType.farmer,
+      bottomNavigationBar: BlocBuilder<AuthBloc, AuthState>(
+        bloc: getIt<AuthBloc>(),
+        builder: (context, authState) {
+          // الزائر غير المسجّل يتصفح كل أقسام التطبيق من الشريط السفلي.
+          final isGuest = authState.maybeWhen(
+            unauthenticated: () {
+              return true;
+            },
+            orElse: () {
+              return false;
+            },
           );
-          final branches = tabs.map((tab) => tab.branch).toList();
-          final selected = branches.indexOf(widget.navigationShell.currentIndex);
-          return BottomNavigationBar(
-            type: .fixed,
-            backgroundColor: context.colorScheme.onPrimary,
-            currentIndex: selected < 0 ? 0 : selected,
-            onTap: (i) {
-              widget.navigationShell.goBranch(
-                branches[i],
-                initialLocation: branches[i] == widget.navigationShell.currentIndex,
+          return BlocBuilder<ProfileBloc, ProfileState>(
+            bloc: getIt<ProfileBloc>(),
+            builder: (context, state) {
+              final tabs = isGuest
+                  ? guestBottomNavTabs()
+                  : bottomNavTabs(
+                      state.profile?.profile.userType ?? UserType.farmer,
+                    );
+              final branches = tabs.map((tab) => tab.branch).toList();
+              final selected = branches.indexOf(
+                widget.navigationShell.currentIndex,
+              );
+              return FutureBuilder<List<String>>(
+                future: Future.wait(
+                  tabs.map(
+                    (tab) => AutoLocalizer.translate(
+                      tab.label,
+                      Localizations.localeOf(context).languageCode,
+                    ),
+                  ),
+                ),
+                initialData: tabs.map((tab) => tab.label).toList(),
+                builder: (context, labelsSnapshot) {
+                  final labels = labelsSnapshot.data ?? const <String>[];
+                  return BottomNavigationBar(
+                    type: .fixed,
+                    backgroundColor: context.colorScheme.onPrimary,
+                    currentIndex: selected < 0 ? 0 : selected,
+                    onTap: (i) {
+                      // الأقسام الشخصية تحتاج حساباً؛ الزائر يتصفحها بعد تنبيه لطيف.
+                      if (isGuest &&
+                          !_guestNoticeShown &&
+                          (branches[i] == NavBranches.profile ||
+                              branches[i] == NavBranches.settings)) {
+                        _guestNoticeShown = true;
+                        try {
+                          SharedPreferences.getInstance().then(
+                            (prefs) => prefs.setBool(_guestNoticeKey, true),
+                          );
+                        } catch (_) {
+                          // تجاهل فشل الحفظ؛ التنبيه يُطبّق لهذه الجلسة.
+                        }
+                        requireSignIn(context);
+                      }
+                      // عند العودة للرئيسية نُعيد تحميل المنشورات؛ صفحة الملف الشخصي
+                      // تستخدم نفس الـ PostsBloc بفلتر "me" فتُفرغ حالة الرئيسية.
+                      if (branches[i] == NavBranches.home) {
+                        getIt<PostsBloc>().add(
+                          const .watch(type: null, userId: null),
+                        );
+                      }
+                      widget.navigationShell.goBranch(
+                        branches[i],
+                        initialLocation:
+                            branches[i] == widget.navigationShell.currentIndex,
+                      );
+                    },
+                    selectedLabelStyle: context.textTheme.labelLarge?.copyWith(
+                      fontWeight: .bold,
+                    ),
+                    unselectedLabelStyle: context.textTheme.labelSmall
+                        ?.copyWith(fontWeight: .bold),
+                    elevation: 0,
+                    selectedFontSize: isGuest ? 10 : 14,
+                    unselectedFontSize: isGuest ? 9 : 12,
+                    selectedItemColor: context.colorScheme.primary,
+                    unselectedItemColor: context.colorScheme.onSurfaceVariant,
+                    items: tabs
+                        .asMap()
+                        .entries
+                        .map(
+                          (entry) => BottomNavigationBarItem(
+                            icon: Icon(entry.value.icon, size: 22.r),
+                            activeIcon: Icon(entry.value.icon, size: 22.r),
+                            label: labels[entry.key],
+                          ),
+                        )
+                        .toList(),
+                  );
+                },
               );
             },
-            selectedLabelStyle: context.textTheme.labelLarge?.copyWith(
-              fontWeight: .bold,
-            ),
-            unselectedLabelStyle: context.textTheme.labelSmall?.copyWith(
-              fontWeight: .bold,
-            ),
-            elevation: 0,
-            selectedItemColor: context.colorScheme.primary,
-            unselectedItemColor: context.colorScheme.onSurfaceVariant,
-            items: tabs
-                .map(
-                  (tab) => BottomNavigationBarItem(
-                    icon: Icon(tab.icon, size: 22.r),
-                    activeIcon: Icon(tab.icon, size: 22.r),
-                    label: tab.label,
-                  ),
-                )
-                .toList(),
           );
         },
       ),

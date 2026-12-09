@@ -74,8 +74,8 @@ class SelectAccountTypeView extends StatelessWidget {
           const ThemeToggleButton(),
           if (isSignedIn)
             IconButton(
-              onPressed: () {
-                getIt<AuthBloc>().add(const AuthEvent.signedOut());
+              onPressed: () async {
+                await getIt<AuthBloc>().signOut();
                 context.go('/${SignInView.routeName}');
               },
               icon: Icon(
@@ -90,7 +90,8 @@ class SelectAccountTypeView extends StatelessWidget {
       body: ValueListenableBuilder<UserType>(
         valueListenable: selectedRole,
         builder: (context, currentRole, child) {
-          return Column(
+          return SingleChildScrollView(
+            child: Column(
             crossAxisAlignment: .start,
             spacing: 8.h,
             children: [
@@ -146,7 +147,8 @@ class SelectAccountTypeView extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
+              ],
+            ),
           );
         },
       ),

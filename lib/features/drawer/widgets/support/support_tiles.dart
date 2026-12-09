@@ -17,7 +17,7 @@ class SupportTiles extends StatelessWidget {
           title: 'الشكاوى',
           onTap: () {
             Navigator.of(context).pop();
-            context.go(ComplaintsScreen.routeName);
+            context.push('/${ComplaintsScreen.routeName}');
           },
         ),
         ServiceTile(
@@ -25,7 +25,7 @@ class SupportTiles extends StatelessWidget {
           title: 'المقترحات',
           onTap: () {
             Navigator.of(context).pop();
-            context.go(SuggestionsScreen.routeName);
+            context.push('/${SuggestionsScreen.routeName}');
           },
         ),
       ],
