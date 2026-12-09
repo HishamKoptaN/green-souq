@@ -85,3 +85,34 @@ create policy notifications_anon_read on public.notifications for select using (
 drop policy if exists notifications_anon_update on public.notifications;
 create policy notifications_anon_update on public.notifications for update
   using (true) with check (true);
+
+-- الملفات الشخصية
+create table if not exists public.profiles (
+  user_id text primary key,
+  user_type text,
+  avatar text,
+  name text,
+  username text,
+  bio text,
+  address text,
+  latitude text,
+  longitude text,
+  phone text,
+  verified boolean not null default false,
+  facebook text,
+  whatsapp text,
+  instagram text,
+  tiktok text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+-- TODO(security): مثل بقية الجداول، مفتوح مؤقتاً حتى exchange Firebase -> Supabase JWT.
+-- قبل الإنتاج: select/update مقيدة بـ auth.uid() = user_id.
+drop policy if exists profiles_anon_read on public.profiles;
+create policy profiles_anon_read on public.profiles for select using (true);
+drop policy if exists profiles_anon_write on public.profiles;
+create policy profiles_anon_write on public.profiles for all
+  using (true) with check (user_id is not null);
