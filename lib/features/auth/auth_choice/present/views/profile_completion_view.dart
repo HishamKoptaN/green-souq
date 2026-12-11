@@ -1,7 +1,7 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:form_inputs/form_inputs.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -24,10 +24,10 @@ class ProfileCompletionView extends StatefulWidget {
   });
   static const String routeName = 'profile-completion';
 
-  /// تُستخدم في الاختبارات فقط لتجنب الاعتماد على FirebaseAuth.
+  /// تُستخدم في الاختبارات فقط لتجنب الاعتماد على جلسة Supabase.
   final bool? isGuestOverride;
 
-  /// تُستخدم في الاختبارات فقط لتجنب الاعتماد على FirebaseAuth.
+  /// تُستخدم في الاختبارات فقط لتجنب الاعتماد على جلسة Supabase.
   final String? initialNameOverride;
 
   @override
@@ -37,12 +37,9 @@ class ProfileCompletionView extends StatefulWidget {
 class _ProfileCompletionViewState extends State<ProfileCompletionView> {
   static const String _guestName = 'زائر السوق الأخضر';
 
-  bool get _isGuest =>
-      widget.isGuestOverride ??
-      (FirebaseAuth.instance.currentUser?.isAnonymous ?? false);
+  bool get _isGuest => widget.isGuestOverride ?? SupabaseConfig.isGuestUser;
   String get _initialName =>
-      widget.initialNameOverride ??
-      (FirebaseAuth.instance.currentUser?.displayName ?? '');
+      widget.initialNameOverride ?? SupabaseConfig.displayName ?? '';
   late final TextEditingController _nameController = TextEditingController(
     text: _isGuest ? _guestName : _initialName,
   );
