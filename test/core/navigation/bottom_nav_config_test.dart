@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/core/navigation/bottom_nav_config.dart';
 import 'package:green/features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
