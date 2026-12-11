@@ -64,20 +64,30 @@ class _CustomPhoneFormFieldState extends State<CustomPhoneFormField> {
         ),
         Directionality(
           textDirection: .ltr,
-          child: IntlPhoneField(
-            controller: _controller,
-            onChanged: widget.onChanged,
-            initialCountryCode: 'EG',
-            textAlign: .right,
-            showDropdownIcon: false,
-            autovalidateMode: .onUserInteractionIfError,
-            textAlignVertical: .center,
-            dropdownIconPosition: .trailing,
-            dropdownIcon: Icon(Icons.arrow_drop_down),
-            flagsButtonMargin: .all(6.r),
-            decoration: InputDecoration(
-              hintText: '11 1234 5678',
-              suffixIcon: Icon(Icons.phone_iphone_outlined),
+          child: Localizations(
+            locale: Localizations.maybeLocaleOf(context) ?? const Locale('ar'),
+            delegates: const [
+              DefaultMaterialLocalizations.delegate,
+              DefaultWidgetsLocalizations.delegate,
+            ],
+            child: Material(
+              color: Colors.transparent,
+              child: IntlPhoneField(
+                controller: _controller,
+                onChanged: widget.onChanged,
+                initialCountryCode: 'EG',
+                textAlign: .right,
+                showDropdownIcon: false,
+                autovalidateMode: .onUserInteractionIfError,
+                textAlignVertical: .center,
+                dropdownIconPosition: .trailing,
+                dropdownIcon: Icon(Icons.arrow_drop_down),
+                flagsButtonMargin: .all(6.r),
+                decoration: InputDecoration(
+                  hintText: '11 1234 5678',
+                  suffixIcon: Icon(Icons.phone_iphone_outlined),
+                ),
+              ),
             ),
           ),
         ),
