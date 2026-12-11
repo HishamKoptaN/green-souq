@@ -8,6 +8,7 @@ import '../forms/translated_text.dart';
 
 class NotificationIcon extends StatefulWidget {
   const NotificationIcon({super.key});
+  @override
   State<NotificationIcon> createState() => _NotificationIconState();
 }
 
