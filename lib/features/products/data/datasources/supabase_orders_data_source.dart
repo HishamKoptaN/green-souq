@@ -1,16 +1,15 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../../core/di/dependency_injection.dart';
+import '../../../../core/config/supabase_config.dart';
 import '../models/product_order_model.dart';
 
-/// مصدر بيانات طلبات المنتجات عبر Supabase (الهوية لا يزال Firebase UID).
+/// مصدر بيانات طلبات المنتجات عبر Supabase (الهوية Supabase Auth).
 class SupabaseOrdersDataSource {
   SupabaseOrdersDataSource(this._client);
 
   final SupabaseClient _client;
 
-  String get _uid => getIt<FirebaseAuth>().currentUser?.uid ?? 'anonymous';
+  String get _uid => SupabaseConfig.currentUserId ?? 'anonymous';
 
   static const String _columns =
       'id,product_id,buyer_id,seller_id,quantity,status,reason,created_at';
