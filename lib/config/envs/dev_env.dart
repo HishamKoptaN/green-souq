@@ -63,6 +63,16 @@ class DevEnv extends Env {
   }
 
   @override
+  String get cloudinaryCloudName {
+    return const String.fromEnvironment('CLOUDINARY_CLOUD_NAME', defaultValue: '');
+  }
+
+  @override
+  String get cloudinaryUploadPreset {
+    return const String.fromEnvironment('CLOUDINARY_UPLOAD_PRESET', defaultValue: '');
+  }
+
+  @override
   String get supabaseAnonKey {
     return const String.fromEnvironment(
       'SUPABASE_ANON_KEY',

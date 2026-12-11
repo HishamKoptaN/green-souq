@@ -11,4 +11,6 @@ abstract class Env {
   String get webVapidKey;
   String get supabaseUrl;
   String get supabaseAnonKey;
+  String get cloudinaryCloudName;
+  String get cloudinaryUploadPreset;
 }
