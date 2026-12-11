@@ -267,6 +267,7 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i510.LoggingInterceptor>(),
     ),
   );
+  gh.factory<_i871.SignUpRepo>(() => _i17.SignUpRepoImpl());
   gh.singleton<_i361.Dio>(() => dioModule.s3Dio(), instanceName: 's3Dio');
   gh.factory<_i730.UploadStrategy>(
     () => _i1051.PublicUploader(gh<_i361.Dio>()),
@@ -328,6 +329,9 @@ Future<_i174.GetIt> $initGetIt(
       connectionChecker: gh<_i161.InternetConnection>(),
     ),
   );
+  gh.factory<_i252.SignUpUseCases>(
+    () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
+  );
   gh.lazySingleton<_i223.StorageRepo>(
     () => _i869.StorageRepoImpl(gh<_i809.StorageStrategyFactory>()),
   );
@@ -345,11 +349,11 @@ Future<_i174.GetIt> $initGetIt(
     ),
     instanceName: 'google_auth',
   );
+  gh.factory<_i226.SignUpBloc>(
+    () => _i226.SignUpBloc(signUpUseCases: gh<_i252.SignUpUseCases>()),
+  );
   gh.lazySingleton<_i614.ForgotPassRepo>(
     () => _i877.ForgotPasswordRepositoryImpl(gh<_i59.FirebaseAuth>()),
-  );
-  gh.factory<_i871.SignUpRepo>(
-    () => _i17.SignUpRepoImpl(gh<_i552.SignUpApi>()),
   );
   gh.singleton<_i573.RatingsRepo>(
     () => _i606.RatingsRepoImpl(gh<_i398.RatingsApi>()),
@@ -397,14 +401,6 @@ Future<_i174.GetIt> $initGetIt(
     () => _i636.CloudinaryUploader(gh<_i361.Dio>()),
     instanceName: 'cloudinary',
   );
-  gh.singleton<_i610.AuthRepo>(
-    () => _i247.AuthRepoImpl(
-      gh<_i59.FirebaseAuth>(),
-      gh<_i976.AuthApi>(),
-      gh<_i1052.TokenService>(),
-      gh<_i566.AuthStorageService>(),
-    ),
-  );
   gh.lazySingleton<_i430.OnboardingRepository>(
     () => _i696.OnboardingRepositoryImpl(
       gh<_i870.OnboardingLocalDataSourceContract>(),
@@ -441,9 +437,6 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i751.ShopsUseCases>(
     () => _i751.ShopsUseCases(gh<_i638.ShopsRepo>()),
   );
-  gh.factory<_i252.SignUpUseCases>(
-    () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
-  );
   gh.lazySingleton<_i975.PostsRepo>(
     () => _i814.PostsRepoImpl(
       postsApi: gh<_i822.PostsApi>(),
@@ -468,11 +461,15 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i653.GetJobsUseCase>(
     () => _i653.GetJobsUseCase(gh<_i519.JobsRepo>()),
   );
+  gh.singleton<_i610.AuthRepo>(
+    () => _i247.AuthRepoImpl(
+      gh<_i59.FirebaseAuth>(),
+      gh<_i1052.TokenService>(),
+      gh<_i566.AuthStorageService>(),
+    ),
+  );
   gh.singleton<_i507.SalesEngineersUseCases>(
     () => _i507.SalesEngineersUseCases(gh<_i50.SalesEngineersRepo>()),
-  );
-  gh.factory<_i226.SignUpBloc>(
-    () => _i226.SignUpBloc(signUpUseCases: gh<_i252.SignUpUseCases>()),
   );
   gh.lazySingleton<_i494.ChangePassBloc>(
     () => _i494.ChangePassBloc(gh<_i146.SendPassResetEmailUseCase>()),
