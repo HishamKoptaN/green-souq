@@ -9,7 +9,19 @@ abstract final class SupabaseConfig {
 
   static String get anonKey => EnvConfig.config.supabaseAnonKey;
 
-  static bool get isConfigured => url.isNotEmpty && anonKey.isNotEmpty;
+  /// توفر بيانات الاتصال (تُستخدم كبوابة لتهيئة Supabase في main).
+  static bool get hasCredentials => url.isNotEmpty && anonKey.isNotEmpty;
+
+  /// مهيّأ فعلياً وجاهز للاستخدام (آمن في الاختبارات والبيئات غير المهيأة).
+  static bool get isConfigured {
+    if (!hasCredentials) return false;
+    try {
+      Supabase.instance;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   static User? get currentUser {
     if (!isConfigured) return null;
