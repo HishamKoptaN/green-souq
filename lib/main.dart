@@ -30,7 +30,7 @@ void main({String? initialLocation}) {
         SemanticsBinding.instance.ensureSemantics();
         await initStorage();
         await Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
-        if (SupabaseConfig.isConfigured) {
+        if (SupabaseConfig.hasCredentials) {
           await Supabase.initialize(
             url: SupabaseConfig.url,
             anonKey: SupabaseConfig.anonKey,
