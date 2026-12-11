@@ -21,13 +21,13 @@ part 'sign_in_state.dart';
 @injectable
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
   final SignInUseCases signInUseCases;
-  final AuthStrategyFactory _strategyFactory;
+  final AuthStrategyFactory strategyFactory;
   final AuthBloc authBloc;
   SignInBloc({
     required this.signInUseCases,
     required this.authBloc,
-    required AuthStrategyFactory strategyFactory,
-  }) : _strategyFactory = strategyFactory,
+    required this.strategyFactory,
+  }) :
        super(const .loaded(signInReq: SignInReqEntity())) {
     on<SignInEvent>((event, emit) async {
       await event.map(
@@ -53,7 +53,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
               await signInUseCases
                   .signIn(
                     signInReq: loaded.signInReq,
-                    strategy: _strategyFactory.getStrategy(type: e.type),
+                    strategy: strategyFactory.getStrategy(type: e.type),
                   )
                   .then((result) async {
                     await result.when(

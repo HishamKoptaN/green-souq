@@ -26,7 +26,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
           await state.mapOrNull(
             loaded: (state) async {
               try {
-                emitCustomLoaded(
+                _emitCustomLoaded(
                   emit: emit,
                   state: state,
                   formzSubmissionStatus: .inProgress,
@@ -40,7 +40,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
                     },
                     failure: (errorInfo) {
                       emitCustomFailure(emit: emit, errorInfo: errorInfo);
-                      emitCustomLoaded(emit: emit, state: state);
+                      _emitCustomLoaded(emit: emit, state: state);
                     },
                   );
                 });
@@ -49,7 +49,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
                   emit: emit,
                   errorInfo: ErrorInfo(message: 'خطأ: ${e.toString()}'),
                 );
-                emitCustomLoaded(emit: emit, state: state);
+                _emitCustomLoaded(emit: emit, state: state);
               }
             },
           );
@@ -57,7 +57,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
         dataChanged: (signUpReq) async {
           await state.mapOrNull(
             loaded: (state) async {
-              emitCustomLoaded(
+              _emitCustomLoaded(
                 emit: emit,
                 state: state.copyWith(signUpReq: signUpReq),
               );
@@ -67,7 +67,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       );
     });
   }
-  void emitCustomLoaded({
+  void _emitCustomLoaded({
     required Emitter<SignUpState> emit,
     required _Loaded state,
     FormzSubmissionStatus? formzSubmissionStatus,
