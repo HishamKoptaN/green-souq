@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/core/localization/app_localization_setup.dart';
-import 'package:green/core/localization/custom_localization_delegates.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('app supports only Arabic and English', () {
@@ -12,12 +12,13 @@ void main() {
     );
   });
 
-  test('material delegate accepts only Arabic and English', () {
-    final delegate = CustomMaterialLocalizationsDelegate();
-    expect(delegate.isSupported(const Locale('ar')), isTrue);
-    expect(delegate.isSupported(const Locale('en')), isTrue);
-    expect(delegate.isSupported(const Locale('fr')), isFalse);
-    expect(delegate.isSupported(const Locale('sw')), isFalse);
+  test('material delegate comes from material_ui and supports Arabic', () {
+    expect(
+      AppLocalizationSetup.localizationDelegates,
+      contains(GlobalMaterialLocalizations.delegate),
+    );
+    expect(GlobalMaterialLocalizations.delegate.isSupported(const Locale('ar')), isTrue);
+    expect(GlobalMaterialLocalizations.delegate.isSupported(const Locale('en')), isTrue);
   });
 
   test('unknown system locales resolve to English', () {

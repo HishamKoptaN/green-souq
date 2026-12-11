@@ -1,7 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-
-import 'custom_localization_delegates.dart';
 
 abstract class AppLocalizationSetup {
   static const List<Locale> supportedLocales = [
@@ -9,12 +6,12 @@ abstract class AppLocalizationSetup {
     Locale('en'),
   ];
 
+  /// واجهات التطبيق مبنية على حزمة material_ui (فورك لـ Material)، لذا يجب
+  /// استخدام الـ delegates الخاصة بها نفسها؛ استخدام delegates من
+  /// flutter_localizations الأصلي يعطي أنواع MaterialLocalizations غير متوافقة
+  /// ويسبب «No MaterialLocalizations found» مع اللغة العربية.
   static List<LocalizationsDelegate<dynamic>> localizationDelegates = [
-    CustomMaterialLocalizationsDelegate(),
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    DefaultMaterialLocalizations.delegate,
-    DefaultWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   static LocaleResolutionCallback localeResolutionCallback =
