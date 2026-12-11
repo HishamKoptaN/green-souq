@@ -1,6 +1,6 @@
 # ADR 0003 — Firebase Auth + Supabase بدون استبدال مصدر الهوية
 
-- الحالة: مقبول — Supabase Posts additive للمنشورات الاجتماعية + likes عبر `POSTS_DRIVER=supabase`.
+- الحالة: **مستبدل جزئياً بـ ADR 0004** — لم يعد معتمداً فيما يخص مصادقة Firebase أو تخزين بيانات المستخدمين. ما زال يوثّق مرحلة سابقة تاريخياً فقط.
 - السياق: السوق الأخضر يستخدم Firebase Auth (Google/email/phone/anonymous)، ثم Laravel يتحقق من Firebase ID token ويصدر Sanctum token. البيانات الأساسية في Laravel/MySQL، وFCM من Firebase، والشكاوى/الاقتراحات من Firestore مع وجود جداول SQL موازية. تم إنشاء مشروع Supabase `green-souq-dev`.
 
 ## القرار

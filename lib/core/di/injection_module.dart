@@ -1,6 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -20,14 +19,14 @@ abstract class InjectionModule {
     return FlutterLocalNotificationsPlugin();
   }
 
-  @singleton
-  FirebaseAuth get firebaseAuth {
-    return FirebaseAuth.instance;
+  @lazySingleton
+  SupabaseClient get supabaseClient {
+    return Supabase.instance.client;
   }
 
-  @singleton
-  FirebaseFirestore get firestore {
-    return FirebaseFirestore.instance;
+  @lazySingleton
+  GoTrueClient get goTrueClient {
+    return Supabase.instance.client.auth;
   }
 
   @lazySingleton

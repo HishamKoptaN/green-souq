@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:form_inputs/form_inputs.dart';
 import 'package:formz/formz.dart';
@@ -84,63 +82,23 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   Future<bool> _hasCompleteProfile() async {
-    String? uid;
+    if (!SupabaseConfig.isConfigured) return false;
     try {
-      uid = FirebaseAuth.instance.currentUser?.uid;
-    } catch (_) {
-      // Firebase قد لا تكون مهيّأة في اختبارات الوحدة أو في بيئات local-only.
-      return false;
-    }
-    if (uid == null) return false;
-
-    if (SupabaseConfig.isConfigured) {
-      try {
-        final row = await Supabase.instance.client
-            .from('profiles')
-            .select('user_id,user_type,name')
-            .eq('user_id', uid)
-            .maybeSingle();
-        if (row != null) {
-          final userType = row['user_type']?.toString();
-          final name = row['name']?.toString();
-          if ((userType?.trim().isNotEmpty ?? false) ||
-              (name?.trim().isNotEmpty ?? false)) {
-            return true;
-          }
-        }
-      } catch (_) {
-        // Supabase غير متاح: نكمل بالفحص من Firestore.
-      }
-    }
-
-    try {
-      final firestore = FirebaseFirestore.instance;
-      final userDoc = await firestore.collection('users').doc(uid).get();
-      final userData = userDoc.data();
-      if (userData != null) {
-        final userType =
-            (userData['userType'] ?? userData['user_type'])?.toString();
-        final name = userData['name']?.toString();
-        if ((userType?.trim().isNotEmpty ?? false) ||
-            (name?.trim().isNotEmpty ?? false)) {
-          return true;
-        }
-      }
-
-      final profileDoc = await firestore.collection('profiles').doc(uid).get();
-      final profileData = profileDoc.data();
-      if (profileData != null) {
-        final userType =
-            (profileData['userType'] ?? profileData['user_type'])?.toString();
-        final name = profileData['name']?.toString();
-        return (userType?.trim().isNotEmpty ?? false) ||
-            (name?.trim().isNotEmpty ?? false);
-      }
+      final uid = Supabase.instance.client.auth.currentUser?.id;
+      if (uid == null) return false;
+      final row = await Supabase.instance.client
+          .from('profiles')
+          .select('user_type,name')
+          .eq('user_id', uid)
+          .maybeSingle();
+      if (row == null) return false;
+      final userType = row['user_type']?.toString();
+      final name = row['name']?.toString();
+      return (userType?.trim().isNotEmpty ?? false) ||
+          (name?.trim().isNotEmpty ?? false);
     } catch (_) {
       return false;
     }
-
-    return false;
   }
 
   void _emitCustomLoaded({

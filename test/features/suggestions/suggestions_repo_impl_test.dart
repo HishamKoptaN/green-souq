@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/features/suggestions/data/datasources/suggestions_remote_data_source.dart';
 import 'package:green/features/suggestions/data/models/suggestion_model.dart';
@@ -8,7 +8,7 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockRemote extends Mock implements SuggestionsRemoteDataSource {}
 
-class _MockAuth extends Mock implements FirebaseAuth {}
+class _MockAuth extends Mock implements GoTrueClient {}
 
 class _MockUser extends Mock implements User {}
 
@@ -25,7 +25,7 @@ void main() {
 
   test('returns mapped suggestions for the signed in user', () async {
     when(() => auth.currentUser).thenReturn(user);
-    when(() => user.uid).thenReturn('u1');
+    when(() => user.id).thenReturn('u1');
     when(() => remote.getSuggestions('u1')).thenAnswer(
       (_) async => [
         SuggestionModel(

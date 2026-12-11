@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -8,14 +7,14 @@ import '../../../../core/theme/extensions/theme_ext.dart';
 class MfaEnrollForm extends StatelessWidget {
   const MfaEnrollForm({
     super.key,
-    required this.secret,
+    required this.secretKey,
     required this.controller,
     required this.busy,
     required this.onEnroll,
     required this.onCopy,
   });
 
-  final TotpSecret secret;
+  final String secretKey;
   final TextEditingController controller;
   final bool busy;
   final VoidCallback onEnroll;
@@ -32,7 +31,7 @@ class MfaEnrollForm extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
         SelectableText(
-          secret.secretKey,
+          secretKey,
           style: context.textTheme.titleMedium?.copyWith(fontWeight: .bold),
         ),
         IconButton(

@@ -10,9 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
 import 'package:dio/dio.dart' as _i361;
-import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:firebase_messaging/firebase_messaging.dart' as _i892;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
     as _i163;
@@ -23,6 +21,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart'
     as _i161;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
+import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
 import '../../features/auth/auth/data/datasources/auth_api.dart' as _i976;
 import '../../features/auth/auth/data/repo/auth_repo_impl.dart' as _i247;
@@ -121,7 +120,7 @@ import '../../features/posts/hide/present/bloc/hide_bloc.dart' as _i232;
 import '../../features/posts/posts/data/datasources/posts_api.dart' as _i822;
 import '../../features/posts/posts/data/repo_impl/posts_repo_impl.dart'
     as _i814;
-import '../../features/posts/posts/domain/repo/posts_repo.dart' as _i975;
+import '../../features/posts/posts/domain/repo/posts_repo.dart' as _i974;
 import '../../features/posts/posts/domain/usecases/posts_use_cases.dart'
     as _i991;
 import '../../features/posts/posts/present/bloc/posts_bloc.dart' as _i559;
@@ -195,7 +194,6 @@ import '../utils/services/auth_storage_service.dart' as _i566;
 import '../utils/services/firebase_messaging/firebase_messaging_service.dart'
     as _i608;
 import '../utils/services/notification_manager.dart' as _i749;
-import '../utils/services/token_service.dart' as _i1052;
 import 'dio/dio_module.dart' as _i374;
 import 'dio/Interceptor.dart' as _i510;
 import 'injection_module.dart' as _i212;
@@ -228,8 +226,6 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i163.FlutterLocalNotificationsPlugin>(
     () => injectionModule.notificationsPlugin,
   );
-  gh.singleton<_i59.FirebaseAuth>(() => injectionModule.firebaseAuth);
-  gh.singleton<_i974.FirebaseFirestore>(() => injectionModule.firestore);
   gh.singleton<_i892.FirebaseMessaging>(
     () => injectionModule.firebaseMessaging,
   );
@@ -241,19 +237,9 @@ Future<_i174.GetIt> $initGetIt(
     () => _i608.FirebaseMessagingService(),
   );
   gh.singleton<_i197.InstructionsBloc>(() => _i197.InstructionsBloc());
+  gh.lazySingleton<_i454.SupabaseClient>(() => injectionModule.supabaseClient);
+  gh.lazySingleton<_i454.GoTrueClient>(() => injectionModule.goTrueClient);
   gh.lazySingleton<_i116.GoogleSignIn>(() => injectionModule.googleSignIn);
-  gh.lazySingleton<_i785.SuggestionsRemoteDataSource>(
-    () => _i785.SuggestionsRemoteDataSourceImpl(
-      gh<_i974.FirebaseFirestore>(),
-      gh<_i59.FirebaseAuth>(),
-    ),
-  );
-  gh.lazySingleton<_i354.ComplaintsRemoteDataSource>(
-    () => _i354.ComplaintsRemoteDataSourceImpl(
-      gh<_i974.FirebaseFirestore>(),
-      gh<_i59.FirebaseAuth>(),
-    ),
-  );
   gh.singleton<_i361.Dio>(
     () => dioModule.authDio(
       gh<_i510.AuthInterceptor>(),
@@ -267,7 +253,10 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i510.LoggingInterceptor>(),
     ),
   );
-  gh.factory<_i871.SignUpRepo>(() => _i17.SignUpRepoImpl());
+  gh.factory<_i432.AuthStrategy>(
+    () => _i1026.EmailAndPassword(),
+    instanceName: 'email_and_password_auth',
+  );
   gh.singleton<_i361.Dio>(() => dioModule.s3Dio(), instanceName: 's3Dio');
   gh.factory<_i730.UploadStrategy>(
     () => _i1051.PublicUploader(gh<_i361.Dio>()),
@@ -289,9 +278,12 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i398.RatingsApi>(() => _i398.RatingsApi(gh<_i361.Dio>()));
   gh.singleton<_i522.ShopsApi>(() => _i522.ShopsApi(gh<_i361.Dio>()));
   gh.factory<_i830.JobsApi>(() => _i830.JobsApi(gh<_i361.Dio>()));
-  gh.lazySingleton<_i364.ProfileRepo>(
-    () =>
-        _i256.ProfileRepoImpl(gh<_i191.ProfileApi>(), gh<_i59.FirebaseAuth>()),
+  gh.factory<_i432.AuthStrategy>(
+    () => _i282.GoogleAuthStrategy(gh<_i116.GoogleSignIn>()),
+    instanceName: 'google_auth',
+  );
+  gh.singleton<_i610.AuthRepo>(
+    () => _i247.AuthRepoImpl(gh<_i566.AuthStorageService>()),
   );
   gh.lazySingleton<_i482.ProductsRepo>(
     () => _i249.ProductsRepoImpl(gh<_i38.ProductsApi>()),
@@ -303,14 +295,12 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i870.OnboardingLocalDataSourceContract>(
     () => _i870.OnboardingLocalDataSource(),
   );
-  gh.lazySingleton<_i557.ComplaintsRepo>(
-    () => _i354.ComplaintsRepoImpl(
-      gh<_i354.ComplaintsRemoteDataSource>(),
-      gh<_i59.FirebaseAuth>(),
-    ),
-  );
   gh.singleton<_i388.ProductsUseCases>(
     () => _i388.ProductsUseCases(gh<_i482.ProductsRepo>()),
+  );
+  gh.factory<_i432.AuthStrategy>(
+    () => _i165.AnonymousStrategy(auth: gh<_i454.GoTrueClient>()),
+    instanceName: 'anonymous_auth',
   );
   gh.lazySingleton<_i265.LocationUseCases>(
     () => _i265.LocationUseCases(gh<_i932.LocationRepo>()),
@@ -329,8 +319,11 @@ Future<_i174.GetIt> $initGetIt(
       connectionChecker: gh<_i161.InternetConnection>(),
     ),
   );
-  gh.factory<_i252.SignUpUseCases>(
-    () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
+  gh.lazySingleton<_i785.SuggestionsRemoteDataSource>(
+    () => _i785.SuggestionsRemoteDataSourceImpl(gh<_i454.SupabaseClient>()),
+  );
+  gh.lazySingleton<_i354.ComplaintsRemoteDataSource>(
+    () => _i354.ComplaintsRemoteDataSourceImpl(gh<_i454.SupabaseClient>()),
   );
   gh.lazySingleton<_i223.StorageRepo>(
     () => _i869.StorageRepoImpl(gh<_i809.StorageStrategyFactory>()),
@@ -339,57 +332,54 @@ Future<_i174.GetIt> $initGetIt(
     () =>
         _i749.NotificationManager(gh<_i163.FlutterLocalNotificationsPlugin>()),
   );
+  gh.lazySingleton<_i701.SuggestionsRepo>(
+    () => _i541.SuggestionsRepoImpl(
+      gh<_i785.SuggestionsRemoteDataSource>(),
+      gh<_i454.GoTrueClient>(),
+    ),
+  );
+  gh.lazySingleton<_i532.ChangePassRepo>(
+    () => _i901.ChangePassRepositoryImpl(gh<_i454.GoTrueClient>()),
+  );
+  gh.factory<_i871.SignUpRepo>(
+    () => _i17.SignUpRepoImpl(gh<_i454.SupabaseClient>()),
+  );
   gh.lazySingleton<_i204.HideRepo>(
     () => _i36.HideRepoImpl(hideApi: gh<_i883.HideApi>()),
   );
-  gh.factory<_i432.AuthStrategy>(
-    () => _i282.GoogleAuthStrategy(
-      gh<_i59.FirebaseAuth>(),
-      gh<_i116.GoogleSignIn>(),
-    ),
-    instanceName: 'google_auth',
-  );
-  gh.factory<_i226.SignUpBloc>(
-    () => _i226.SignUpBloc(signUpUseCases: gh<_i252.SignUpUseCases>()),
-  );
   gh.lazySingleton<_i614.ForgotPassRepo>(
-    () => _i877.ForgotPasswordRepositoryImpl(gh<_i59.FirebaseAuth>()),
+    () => _i877.ForgotPasswordRepositoryImpl(gh<_i454.GoTrueClient>()),
   );
   gh.singleton<_i573.RatingsRepo>(
     () => _i606.RatingsRepoImpl(gh<_i398.RatingsApi>()),
   );
+  gh.lazySingleton<_i930.CreateSuggestionUseCase>(
+    () => _i930.CreateSuggestionUseCase(gh<_i701.SuggestionsRepo>()),
+  );
+  gh.lazySingleton<_i200.GetSuggestionsUseCase>(
+    () => _i200.GetSuggestionsUseCase(gh<_i701.SuggestionsRepo>()),
+  );
   gh.lazySingleton<_i275.ProductsBloc>(
     () => _i275.ProductsBloc(gh<_i388.ProductsUseCases>()),
-  );
-  gh.lazySingleton<_i1052.TokenService>(
-    () => _i1052.TokenService(gh<_i59.FirebaseAuth>()),
   );
   gh.lazySingleton<_i547.ReportRepo>(
     () => _i963.ReportRepoImpl(reportApi: gh<_i1036.ReportApi>()),
   );
-  gh.factory<_i432.AuthStrategy>(
-    () => _i165.AnonymousStrategy(gh<_i59.FirebaseAuth>()),
-    instanceName: 'anonymous_auth',
-  );
-  gh.lazySingleton<_i701.SuggestionsRepo>(
-    () => _i541.SuggestionsRepoImpl(
-      gh<_i785.SuggestionsRemoteDataSource>(),
-      gh<_i59.FirebaseAuth>(),
-    ),
-  );
-  gh.factory<_i432.AuthStrategy>(
-    () => _i1026.EmailAndPassword(gh<_i59.FirebaseAuth>()),
-    instanceName: 'email_and_password_auth',
-  );
   gh.singleton<_i210.RatingsUseCases>(
     () => _i210.RatingsUseCases(gh<_i573.RatingsRepo>()),
-  );
-  gh.lazySingleton<_i532.ChangePassRepo>(
-    () => _i901.ChangePassRepositoryImpl(gh<_i59.FirebaseAuth>()),
   );
   gh.factory<_i730.UploadStrategy>(
     () => _i577.S3Uploader(gh<_i361.Dio>(instanceName: 's3Dio')),
     instanceName: 's3',
+  );
+  gh.factory<_i561.SuggestionsBloc>(
+    () => _i561.SuggestionsBloc(
+      gh<_i200.GetSuggestionsUseCase>(),
+      gh<_i930.CreateSuggestionUseCase>(),
+    ),
+  );
+  gh.singleton<_i151.AuthUseCases>(
+    () => _i151.AuthUseCases(authRepo: gh<_i610.AuthRepo>()),
   );
   gh.singleton<_i50.SalesEngineersRepo>(
     () => _i1030.SalesEngineersRepoImpl(
@@ -400,6 +390,15 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i730.UploadStrategy>(
     () => _i636.CloudinaryUploader(gh<_i361.Dio>()),
     instanceName: 'cloudinary',
+  );
+  gh.singleton<_i99.AuthBloc>(
+    () => _i99.AuthBloc(authUseCases: gh<_i151.AuthUseCases>()),
+  );
+  gh.lazySingleton<_i557.ComplaintsRepo>(
+    () => _i354.ComplaintsRepoImpl(
+      gh<_i354.ComplaintsRemoteDataSource>(),
+      gh<_i454.GoTrueClient>(),
+    ),
   );
   gh.lazySingleton<_i430.OnboardingRepository>(
     () => _i696.OnboardingRepositoryImpl(
@@ -415,6 +414,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i638.ShopsRepo>(
     () => _i480.ShopsRepoImpl(gh<_i522.ShopsApi>(), gh<_i932.LocationRepo>()),
   );
+  gh.lazySingleton<_i364.ProfileRepo>(
+    () => _i256.ProfileRepoImpl(gh<_i191.ProfileApi>()),
+  );
   gh.lazySingleton<_i12.CmntsRepo>(
     () => _i329.CmntsRepoImpl(cmntsApi: gh<_i6.CmntsApi>()),
   );
@@ -428,6 +430,13 @@ Future<_i174.GetIt> $initGetIt(
     () =>
         _i995.ProfileUseCases(gh<_i364.ProfileRepo>(), gh<_i223.StorageRepo>()),
   );
+  gh.factory<_i665.SignInBloc>(
+    () => _i665.SignInBloc(
+      signInUseCases: gh<_i941.SignInUseCases>(),
+      authBloc: gh<_i99.AuthBloc>(),
+      strategyFactory: gh<_i257.AuthStrategyFactory>(),
+    ),
+  );
   gh.factory<_i1049.CreateComplaintUseCase>(
     () => _i1049.CreateComplaintUseCase(gh<_i557.ComplaintsRepo>()),
   );
@@ -437,7 +446,10 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i751.ShopsUseCases>(
     () => _i751.ShopsUseCases(gh<_i638.ShopsRepo>()),
   );
-  gh.lazySingleton<_i975.PostsRepo>(
+  gh.factory<_i252.SignUpUseCases>(
+    () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
+  );
+  gh.lazySingleton<_i974.PostsRepo>(
     () => _i814.PostsRepoImpl(
       postsApi: gh<_i822.PostsApi>(),
       storageRepo: gh<_i223.StorageRepo>(),
@@ -461,27 +473,17 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i653.GetJobsUseCase>(
     () => _i653.GetJobsUseCase(gh<_i519.JobsRepo>()),
   );
-  gh.singleton<_i610.AuthRepo>(
-    () => _i247.AuthRepoImpl(
-      gh<_i59.FirebaseAuth>(),
-      gh<_i1052.TokenService>(),
-      gh<_i566.AuthStorageService>(),
-    ),
-  );
   gh.singleton<_i507.SalesEngineersUseCases>(
     () => _i507.SalesEngineersUseCases(gh<_i50.SalesEngineersRepo>()),
+  );
+  gh.factory<_i226.SignUpBloc>(
+    () => _i226.SignUpBloc(signUpUseCases: gh<_i252.SignUpUseCases>()),
   );
   gh.lazySingleton<_i494.ChangePassBloc>(
     () => _i494.ChangePassBloc(gh<_i146.SendPassResetEmailUseCase>()),
   );
   gh.lazySingleton<_i139.NotificationsUseCases>(
     () => _i139.NotificationsUseCases(gh<_i967.NotificationsRepo>()),
-  );
-  gh.lazySingleton<_i930.CreateSuggestionUseCase>(
-    () => _i930.CreateSuggestionUseCase(gh<_i701.SuggestionsRepo>()),
-  );
-  gh.lazySingleton<_i200.GetSuggestionsUseCase>(
-    () => _i200.GetSuggestionsUseCase(gh<_i701.SuggestionsRepo>()),
   );
   gh.lazySingleton<_i615.RatingsBloc>(
     () => _i615.RatingsBloc(gh<_i210.RatingsUseCases>()),
@@ -507,33 +509,14 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i882.ShopsBloc>(
     () => _i882.ShopsBloc(gh<_i751.ShopsUseCases>()),
   );
-  gh.factory<_i561.SuggestionsBloc>(
-    () => _i561.SuggestionsBloc(
-      gh<_i200.GetSuggestionsUseCase>(),
-      gh<_i930.CreateSuggestionUseCase>(),
-    ),
-  );
-  gh.singleton<_i151.AuthUseCases>(
-    () => _i151.AuthUseCases(authRepo: gh<_i610.AuthRepo>()),
-  );
   gh.singleton<_i708.OnboardingBloc>(
     () => _i708.OnboardingBloc(gh<_i430.OnboardingRepository>()),
   );
   gh.lazySingleton<_i709.SalesEngineersBloc>(
     () => _i709.SalesEngineersBloc(gh<_i507.SalesEngineersUseCases>()),
   );
-  gh.singleton<_i99.AuthBloc>(
-    () => _i99.AuthBloc(authUseCases: gh<_i151.AuthUseCases>()),
-  );
   gh.lazySingleton<_i991.PostsUseCases>(
-    () => _i991.PostsUseCases(postsRepo: gh<_i975.PostsRepo>()),
-  );
-  gh.factory<_i665.SignInBloc>(
-    () => _i665.SignInBloc(
-      signInUseCases: gh<_i941.SignInUseCases>(),
-      authBloc: gh<_i99.AuthBloc>(),
-      strategyFactory: gh<_i257.AuthStrategyFactory>(),
-    ),
+    () => _i991.PostsUseCases(postsRepo: gh<_i974.PostsRepo>()),
   );
   gh.lazySingleton<_i232.HideBloc>(
     () => _i232.HideBloc(statusUseCases: gh<_i1034.HideUseCases>()),

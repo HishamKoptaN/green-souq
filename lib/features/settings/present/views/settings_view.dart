@@ -1,8 +1,9 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import 'package:green/core/config/supabase_config.dart';
 
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/theme/extensions/theme_ext.dart';
@@ -21,14 +22,8 @@ import '../../../notifications/present/view/notifications_view.dart';
 import 'mfa_view.dart';
 
 /// شاشة الإعدادات: تفضيلات التطبيق، الإشعارات، الأمان والخصوصية.
-Future<List<MultiFactorInfo>> _enrolledFactors() async {
-  try {
-    return await FirebaseAuth.instance.currentUser?.multiFactor
-            .getEnrolledFactors() ??
-        const <MultiFactorInfo>[];
-  } catch (_) {
-    return const <MultiFactorInfo>[];
-  }
+Future<bool> _hasMfaFactor() async {
+  return SupabaseConfig.currentUser?.factors?.isNotEmpty ?? false;
 }
 
 class SettingsView extends StatelessWidget {
@@ -76,11 +71,10 @@ class SettingsView extends StatelessWidget {
               context.push('/${ChangePassView.routeName}');
             },
           ),
-          FutureBuilder(
-            future: _enrolledFactors(),
+          FutureBuilder<bool>(
+            future: _hasMfaFactor(),
             builder: (context, snapshot) {
-              final active = (snapshot.data ?? const <MultiFactorInfo>[])
-                  .isNotEmpty;
+              final active = snapshot.data ?? false;
               return ServiceTile(
                 icon: LucideIcons.shieldHalf,
                 title: 'التحقق بخطوتين (2FA)',

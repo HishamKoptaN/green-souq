@@ -1,7 +1,8 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../config/supabase_config.dart';
 import '../../utils/services/auth_storage_service.dart';
 
 @singleton
@@ -11,19 +12,13 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    // The API credential is the Firebase ID token. Read it fresh so an expired
-    // token never reaches the backend.
+    // الاعتماد هو access token لجلسة Supabase الحالية عند توفرها،
+    // وإلا التوكن المخزّن محلياً.
     String? token;
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      try {
-        token = await user.getIdToken();
-      } catch (_) {
-        token = await AuthStorageService.getJwtToken();
-      }
-    } else {
-      token = await AuthStorageService.getJwtToken();
+    if (SupabaseConfig.isConfigured) {
+      token = Supabase.instance.client.auth.currentSession?.accessToken;
     }
+    token ??= await AuthStorageService.getJwtToken();
     if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
     }

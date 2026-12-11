@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/features/complaints/data/models/complaint_model.dart';
 import 'package:green/features/complaints/data/repo/complaints_repo_impl.dart';
@@ -7,7 +7,7 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockRemote extends Mock implements ComplaintsRemoteDataSource {}
 
-class _MockAuth extends Mock implements FirebaseAuth {}
+class _MockAuth extends Mock implements GoTrueClient {}
 
 class _MockUser extends Mock implements User {}
 
@@ -24,7 +24,7 @@ void main() {
 
   test('returns mapped complaints for the signed in user', () async {
     when(() => auth.currentUser).thenReturn(user);
-    when(() => user.uid).thenReturn('u1');
+    when(() => user.id).thenReturn('u1');
     when(() => remote.getComplaints('u1')).thenAnswer(
       (_) async => [
         ComplaintModel(

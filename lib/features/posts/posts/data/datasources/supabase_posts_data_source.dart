@@ -1,20 +1,19 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../../core/di/dependency_injection.dart';
+import '../../../../../core/config/supabase_config.dart';
 import '../../../../../core/models/media_model.dart';
 import '../models/author.dart';
 import '../models/create_post_body.dart';
 import '../models/posts_res_model.dart';
 
-/// مصدر بيانات المنشورات عبر Supabase (الهويةلا يزال Firebase UID).
+/// مصدر بيانات المنشورات عبر Supabase (الهوية Supabase Auth).
 class SupabasePostsDataSource {
   SupabasePostsDataSource(this._client);
 
   final SupabaseClient _client;
   static const int pageSize = 5;
 
-  String get _uid => getIt<FirebaseAuth>().currentUser?.uid ?? 'anonymous';
+  String get _uid => SupabaseConfig.currentUserId ?? 'anonymous';
 
   Future<List<PostModel>> getPosts({
     required int page,
@@ -54,8 +53,8 @@ class SupabasePostsDataSource {
     final author = <String, dynamic>{
       'id': uid.hashCode,
       'type': 'farmer',
-      'name': getIt<FirebaseAuth>().currentUser?.displayName ?? 'مستخدم',
-      'avatar': getIt<FirebaseAuth>().currentUser?.photoURL,
+      'name': SupabaseConfig.displayName ?? 'مستخدم',
+      'avatar': SupabaseConfig.avatarUrl,
     };
     final row = await _client
         .from('posts')

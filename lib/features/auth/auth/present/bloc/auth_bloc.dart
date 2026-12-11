@@ -1,8 +1,9 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:green/core/config/supabase_config.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:error_handler/error_handler.dart';
@@ -15,7 +16,7 @@ part 'auth_state.dart';
 @singleton
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthUseCases authUseCases;
-  StreamSubscription<User?>? _authStateSubscription;
+  StreamSubscription<dynamic>? _authStateSubscription;
   bool _skipInitialAuthState = true;
 
   /// إنهاء الجلسة ثم الانتظار حتى يصبح المستخدم غير مصادق قبل التنقل.
@@ -76,34 +77,35 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
     });
 
-    // Firebase emits the current state immediately; the initial `check` event
-    // above already handles it, so only react to subsequent changes.
-    _authStateSubscription = FirebaseAuth.instance.authStateChanges().listen((
-      user,
-    ) {
-      if (_skipInitialAuthState) {
-        _skipInitialAuthState = false;
-        return;
-      }
-      if (isClosed) {
-        return;
-      }
-      final alreadyAuthenticated = state.maybeWhen(
-        authenticated: () => true,
-        orElse: () => false,
-      );
-      final alreadyUnauthenticated = state.maybeWhen(
-        unauthenticated: () => true,
-        orElse: () => false,
-      );
-      if (user == null) {
-        if (!alreadyUnauthenticated) {
-          add(const AuthEvent.signedOut());
-        }
-      } else if (!alreadyAuthenticated) {
-        add(const AuthEvent.authToken());
-      }
-    });
+    // Supabase يبث الحالة الحالية فوراً؛ حدث `check` الأول يتعامل معها،
+    // فنردّ فقط على التغيرات اللاحقة.
+    if (SupabaseConfig.isConfigured) {
+      _authStateSubscription = Supabase.instance.client.auth.onAuthStateChange
+          .listen((authState) {
+            if (_skipInitialAuthState) {
+              _skipInitialAuthState = false;
+              return;
+            }
+            if (isClosed) {
+              return;
+            }
+            final alreadyAuthenticated = state.maybeWhen(
+              authenticated: () => true,
+              orElse: () => false,
+            );
+            final alreadyUnauthenticated = state.maybeWhen(
+              unauthenticated: () => true,
+              orElse: () => false,
+            );
+            if (authState.session == null) {
+              if (!alreadyUnauthenticated) {
+                add(const AuthEvent.signedOut());
+              }
+            } else if (!alreadyAuthenticated) {
+              add(const AuthEvent.authToken());
+            }
+          });
+    }
     add(.check());
   }
 

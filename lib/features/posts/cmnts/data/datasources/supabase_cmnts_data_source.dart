@@ -1,20 +1,19 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../../core/di/dependency_injection.dart';
+import '../../../../../core/config/supabase_config.dart';
 import '../../../../../core/models/meta_model.dart';
 import '../../../posts/data/models/author.dart';
 import '../models/cmnt_model.dart';
 import '../models/cmnts_res_model.dart';
 
-/// مصدر بيانات التعليقات عبر Supabase (الهوية لا يزال Firebase UID).
+/// مصدر بيانات التعليقات عبر Supabase (الهوية Supabase Auth).
 class SupabaseCmntsDataSource {
   SupabaseCmntsDataSource(this._client);
 
   final SupabaseClient _client;
   static const int pageSize = 15;
 
-  String get _uid => getIt<FirebaseAuth>().currentUser?.uid ?? 'anonymous';
+  String get _uid => SupabaseConfig.currentUserId ?? 'anonymous';
 
   static const String _columns =
       'id,post_id,commentable_type,user_id,comment,image_url,video_url,author,created_at';
@@ -55,7 +54,6 @@ class SupabaseCmntsDataSource {
     String? videoUrl,
   }) async {
     final uid = _uid;
-    final user = getIt<FirebaseAuth>().currentUser;
     final row = await _client
         .from('post_comments')
         .insert({
@@ -68,8 +66,8 @@ class SupabaseCmntsDataSource {
           'author': {
             'id': uid.hashCode,
             'type': 'farmer',
-            'name': user?.displayName ?? 'مستخدم',
-            'avatar': user?.photoURL,
+            'name': SupabaseConfig.displayName ?? 'مستخدم',
+            'avatar': SupabaseConfig.avatarUrl,
           },
         })
         .select(_columns)

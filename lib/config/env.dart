@@ -9,4 +9,6 @@ abstract class Env {
   String get clientId;
   String get serverClientId;
   String get webVapidKey;
+  String get supabaseUrl;
+  String get supabaseAnonKey;
 }
