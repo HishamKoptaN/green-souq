@@ -1,5 +1,5 @@
--- مخطط Supabase لفيتشر المنشورات (الهويةلا يزال Firebase).
--- نفّذ هذا الملف في SQL Editor بمشروع Supabase قبل تشغيل التطبيق بـ dart-defines.
+-- مخطط Supabase للمنشورات (Supabase Auth هو مصدر الهوية).
+-- يُطبَّق عبر Supabase MCP في مشروع dev، ويُ stor  في هذا الملف للرجوع إليه.
 
 create table if not exists public.posts (
   id bigint generated always as identity primary key,
@@ -30,15 +30,12 @@ create table if not exists public.post_comments (
   post_id bigint not null references public.posts(id) on delete cascade,
   user_id text not null,
   comment text not null,
+  commentable_type text not null default 'social',
+  image_url text,
+  video_url text,
+  author jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
-
-alter table public.post_comments
-  add column if not exists commentable_type text not null default 'social';
-alter table public.post_comments add column if not exists image_url text;
-alter table public.post_comments add column if not exists video_url text;
-alter table public.post_comments
-  add column if not exists author jsonb not null default '{}'::jsonb;
 
 create index if not exists post_comments_post_idx on public.post_comments (post_id, created_at desc);
 
@@ -76,26 +73,26 @@ alter table public.posts enable row level security;
 alter table public.post_likes enable row level security;
 alter table public.post_comments enable row level security;
 
--- القراءة عامة (الخبر/المنشورات متاحة للزائر).
+-- القراءة عامة للخبر/المنشورات، والكتابة لمالك الصف فقط عبر auth.uid().
 drop policy if exists posts_public_read on public.posts;
 create policy posts_public_read on public.posts for select using (true);
+drop policy if exists posts_owner_insert on public.posts;
+create policy posts_owner_insert on public.posts for insert
+  with check (user_id = auth.uid()::text);
+drop policy if exists posts_owner_delete on public.posts;
+create policy posts_owner_delete on public.posts for delete
+  using (user_id = auth.uid()::text);
 drop policy if exists likes_public_read on public.post_likes;
 create policy likes_public_read on public.post_likes for select using (true);
+drop policy if exists likes_owner_write on public.post_likes;
+create policy likes_owner_write on public.post_likes for all
+  using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
 drop policy if exists comments_public_read on public.post_comments;
 create policy comments_public_read on public.post_comments for select using (true);
+drop policy if exists comments_owner_write on public.post_comments;
+create policy comments_owner_write on public.post_comments for all
+  using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
 
--- TODO(security): الكتابة مفتوحة مؤقتاً لأن الهويةلا يزال Firebase ولا يوجد exchange لـ Supabase JWT.
--- قبل الإنتاج: أضف Edge Function تتحقق من Firebase ID token وتصدر JWT لـ Supabase،
--- ثم استبدل السياسات أدناه بـ auth.uid() = user_id.
-drop policy if exists posts_anon_insert on public.posts;
-create policy posts_anon_insert on public.posts for insert with check (user_id is not null);
-drop policy if exists posts_anon_delete on public.posts;
-create policy posts_anon_delete on public.posts for delete using (true);
-drop policy if exists likes_anon_write on public.post_likes;
-create policy likes_anon_write on public.post_likes for all using (true) with check (user_id is not null);
-drop policy if exists comments_anon_write on public.post_comments;
-create policy comments_anon_write on public.post_comments for all using (true) with check (user_id is not null);
-
--- Realtime لتحديث العدّادات/المنشورات فوراً.
+-- Realtime للتحديث الفوري.
 alter publication supabase_realtime add table public.posts;
 alter publication supabase_realtime add table public.post_likes;
