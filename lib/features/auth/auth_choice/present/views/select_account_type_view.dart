@@ -76,6 +76,7 @@ class SelectAccountTypeView extends StatelessWidget {
             IconButton(
               onPressed: () async {
                 await getIt<AuthBloc>().signOut();
+                if (!context.mounted) return;
                 context.go('/${SignInView.routeName}');
               },
               icon: Icon(

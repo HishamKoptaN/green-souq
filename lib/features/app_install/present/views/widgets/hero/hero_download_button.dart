@@ -27,6 +27,7 @@ class HeroDownloadButton extends StatelessWidget {
         }
       }
     } catch (e) {
+      if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('حدث خطأ أثناء جلب الرابط: $e')));
