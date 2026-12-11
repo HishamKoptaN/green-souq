@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:error_handler/error_handler.dart';
+import 'package:green/config/env_config.dart';
 import 'package:green/core/config/supabase_config.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -59,6 +60,20 @@ class ProfileRepoImpl implements ProfileRepo {
     required File file,
   }) async {
     try {
+      // رفع مباشر إلى Cloudinary عند توفر Preset؛ وإلا المسار الموقّع عبر الخادم.
+      final env = EnvConfig.config;
+      if (env.cloudinaryCloudName.isNotEmpty &&
+          env.cloudinaryUploadPreset.isNotEmpty) {
+        return .success(
+          data: UploadReqEntity(
+            disk: 'cloudinary',
+            file: file,
+            uploadUrl:
+                'https://api.cloudinary.com/v1_1/${env.cloudinaryCloudName}/image/upload',
+            filePath: 'avatars',
+          ),
+        );
+      }
       return await _profileApi
           .presignedAvatarUrl(
             presignedUrlReqModel: PresignedUrlReqModel(
