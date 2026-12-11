@@ -12,11 +12,7 @@ class ReviewModal extends StatefulWidget {
   });
 
   @override
-  State<ReviewModal> createState() {
-    {
-      return _ReviewModalState();
-    }
-  }
+  State<ReviewModal> createState() => _ReviewModalState();
 }
 
 class _ReviewModalState extends State<ReviewModal> {

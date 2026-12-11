@@ -27,7 +27,7 @@ class ChangePassBloc extends Bloc<ChangePassEvent, ChangePassState> {
         dataChanged: (changePasswordReq) async {
           state.mapOrNull(
             loaded: (state) {
-              customLoaded(
+              _customLoaded(
                 emit: emit,
                 state: state,
                 changePasswordReq: changePasswordReq,
@@ -45,11 +45,11 @@ class ChangePassBloc extends Bloc<ChangePassEvent, ChangePassState> {
               await res.when(
                 success: (_) {
                   emit(const ChangePassState.success());
-                  customLoaded(emit: emit, state: state);
+                  _customLoaded(emit: emit, state: state);
                 },
                 failure: (e) {
                   emit(.failure(e.toString()));
-                  customLoaded(emit: emit, state: state);
+                  _customLoaded(emit: emit, state: state);
                 },
               );
             },
@@ -58,7 +58,7 @@ class ChangePassBloc extends Bloc<ChangePassEvent, ChangePassState> {
       );
     });
   }
-  void customLoaded({
+  void _customLoaded({
     required Emitter<ChangePassState> emit,
     required _Loaded state,
     ChangePasswordReqEntity? changePasswordReq,

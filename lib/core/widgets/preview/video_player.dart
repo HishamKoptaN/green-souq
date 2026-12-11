@@ -9,7 +9,7 @@ class VideoPlayerView extends StatefulWidget {
   static const String routeName = "VideoPlayerView";
 
   @override
-  _VideoPlayerViewState createState() => _VideoPlayerViewState();
+  State<VideoPlayerView> createState() => _VideoPlayerViewState();
 }
 
 class _VideoPlayerViewState extends State<VideoPlayerView> {

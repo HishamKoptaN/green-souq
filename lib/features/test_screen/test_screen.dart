@@ -10,15 +10,11 @@ class TestScreen extends StatefulWidget {
   const TestScreen({super.key});
 
   @override
-  State<TestScreen> createState() {
-    {
-      return _TestScreenState();
-    }
-  }
+  State<TestScreen> createState() => _TestScreenState();
 }
 
 class _TestScreenState extends State<TestScreen> {
-  int _currentIndex = 1;
+  final int _currentIndex = 1;
   bool _isMapView = false;
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';

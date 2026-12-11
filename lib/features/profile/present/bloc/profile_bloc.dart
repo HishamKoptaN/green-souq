@@ -43,7 +43,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         dataChanged: (ev) async {
           await state.mapOrNull(
             loaded: (st) {
-              emitCustomLoaded(
+              _emitCustomLoaded(
                 emit: emit,
                 state: st.copyWith(
                   profileState: st.profileState.copyWith(
@@ -57,7 +57,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         updateProfile: (ev) async {
           await state.mapOrNull(
             loaded: (st) async {
-              emitCustomLoaded(
+              _emitCustomLoaded(
                 emit: emit,
                 state: st,
                 formzSubmissionStatus: .inProgress,
@@ -71,7 +71,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
                     await res.when(
                       success: (profile) async {
                         emit(const .success());
-                        emitCustomLoaded(
+                        _emitCustomLoaded(
                           emit: emit,
                           state: st.copyWith(
                             profileState: st.profileState.copyWith(
@@ -84,7 +84,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
                       },
                       failure: (error) {
                         emit(.failure(error: error.message));
-                        emitCustomLoaded(emit: emit, state: st);
+                        _emitCustomLoaded(emit: emit, state: st);
                       },
                     );
                   });
@@ -95,7 +95,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     });
     add(const .getProfile());
   }
-  void emitCustomLoaded({
+  void _emitCustomLoaded({
     required Emitter<ProfileState> emit,
     required _Loaded state,
     FormzSubmissionStatus? formzSubmissionStatus,
