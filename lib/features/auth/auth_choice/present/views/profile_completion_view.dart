@@ -17,8 +17,19 @@ import '../../domain/entities/profile_completion_entity.dart';
 import 'widgets/account_type_selector_widget.dart';
 
 class ProfileCompletionView extends StatefulWidget {
-  const ProfileCompletionView({super.key});
+  const ProfileCompletionView({
+    super.key,
+    this.isGuestOverride,
+    this.initialNameOverride,
+  });
   static const String routeName = 'profile-completion';
+
+  /// تُستخدم في الاختبارات فقط لتجنب الاعتماد على FirebaseAuth.
+  final bool? isGuestOverride;
+
+  /// تُستخدم في الاختبارات فقط لتجنب الاعتماد على FirebaseAuth.
+  final String? initialNameOverride;
+
   @override
   State<ProfileCompletionView> createState() => _ProfileCompletionViewState();
 }
@@ -26,9 +37,12 @@ class ProfileCompletionView extends StatefulWidget {
 class _ProfileCompletionViewState extends State<ProfileCompletionView> {
   static const String _guestName = 'زائر السوق الأخضر';
 
-  final bool _isGuest = FirebaseAuth.instance.currentUser?.isAnonymous ?? false;
-  final String _initialName =
-      FirebaseAuth.instance.currentUser?.displayName ?? '';
+  bool get _isGuest =>
+      widget.isGuestOverride ??
+      (FirebaseAuth.instance.currentUser?.isAnonymous ?? false);
+  String get _initialName =>
+      widget.initialNameOverride ??
+      (FirebaseAuth.instance.currentUser?.displayName ?? '');
   late final TextEditingController _nameController = TextEditingController(
     text: _isGuest ? _guestName : _initialName,
   );
