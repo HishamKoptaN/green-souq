@@ -38,8 +38,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
                     success: (_) async {
                       emit(const .success());
                     },
-                    failure: (ErrorInfo) {
-                      emitCustomFailure(emit: emit, ErrorInfo: ErrorInfo);
+                    failure: (errorInfo) {
+                      emitCustomFailure(emit: emit, errorInfo: errorInfo);
                       emitCustomLoaded(emit: emit, state: state);
                     },
                   );
@@ -47,7 +47,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
               } catch (e) {
                 emitCustomFailure(
                   emit: emit,
-                  ErrorInfo: ErrorInfo(message: 'خطأ: ${e.toString()}'),
+                  errorInfo: ErrorInfo(message: 'خطأ: ${e.toString()}'),
                 );
                 emitCustomLoaded(emit: emit, state: state);
               }
@@ -97,8 +97,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
 
   void emitCustomFailure({
     required Emitter<SignUpState> emit,
-    required ErrorInfo ErrorInfo,
+    required ErrorInfo errorInfo,
   }) {
-    return emit(.failure(error: ErrorInfo.message));
+    return emit(.failure(error: errorInfo.message));
   }
 }
