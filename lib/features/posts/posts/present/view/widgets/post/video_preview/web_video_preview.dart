@@ -2,7 +2,7 @@ import 'dart:typed_data';
 // ignore: avoid_web_libraries_in_flutter
 // ✅ هذا مهم جداً لتجنب الخطأ
 // ignore: undefined_prefixed_name
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'web_video_helper_stub.dart'
     if (dart.library.html) 'web_video_helper_web.dart';

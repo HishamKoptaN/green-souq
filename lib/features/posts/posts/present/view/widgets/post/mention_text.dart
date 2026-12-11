@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// يعرض النص ويبرز المنشنات `@username` بنفس نمط فيسبوك.
 class MentionText extends StatelessWidget {
