@@ -58,7 +58,7 @@ class ChangePassBloc extends Bloc<ChangePassEvent, ChangePassState> {
       );
     });
   }
-  customLoaded({
+  void customLoaded({
     required Emitter<ChangePassState> emit,
     required _Loaded state,
     ChangePasswordReqEntity? changePasswordReq,

@@ -53,7 +53,7 @@ class ForgotPassBloc extends Bloc<ForgotPassEvent, ForgotPassState> {
       );
     });
   }
-  customLoaded({
+  void customLoaded({
     required Emitter<ForgotPassState> emit,
     FormzSubmissionStatus? formzSubmissionStatus,
   }) {
