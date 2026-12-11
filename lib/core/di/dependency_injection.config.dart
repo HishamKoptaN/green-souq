@@ -195,7 +195,7 @@ import '../utils/services/firebase_messaging/firebase_messaging_service.dart'
     as _i608;
 import '../utils/services/notification_manager.dart' as _i749;
 import 'dio/dio_module.dart' as _i374;
-import 'dio/Interceptor.dart' as _i510;
+import 'dio/interceptor.dart' as _i439;
 import 'injection_module.dart' as _i212;
 
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -218,8 +218,8 @@ Future<_i174.GetIt> $initGetIt(
     () => _i809.StorageStrategyFactory(),
   );
   gh.singleton<_i725.ThemeBloc>(() => _i725.ThemeBloc());
-  gh.singleton<_i510.AuthInterceptor>(() => _i510.AuthInterceptor());
-  gh.singleton<_i510.LoggingInterceptor>(() => _i510.LoggingInterceptor());
+  gh.singleton<_i439.AuthInterceptor>(() => _i439.AuthInterceptor());
+  gh.singleton<_i439.LoggingInterceptor>(() => _i439.LoggingInterceptor());
   gh.singleton<_i161.InternetConnection>(
     () => injectionModule.connectionChecker,
   );
@@ -240,53 +240,18 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i454.SupabaseClient>(() => injectionModule.supabaseClient);
   gh.lazySingleton<_i454.GoTrueClient>(() => injectionModule.goTrueClient);
   gh.lazySingleton<_i116.GoogleSignIn>(() => injectionModule.googleSignIn);
-  gh.singleton<_i361.Dio>(
-    () => dioModule.authDio(
-      gh<_i510.AuthInterceptor>(),
-      gh<_i510.LoggingInterceptor>(),
-    ),
-    instanceName: 'authDio',
-  );
-  gh.singleton<_i361.Dio>(
-    () => dioModule.dio(
-      gh<_i510.AuthInterceptor>(),
-      gh<_i510.LoggingInterceptor>(),
-    ),
-  );
   gh.factory<_i432.AuthStrategy>(
     () => _i1026.EmailAndPassword(),
     instanceName: 'email_and_password_auth',
   );
   gh.singleton<_i361.Dio>(() => dioModule.s3Dio(), instanceName: 's3Dio');
-  gh.factory<_i730.UploadStrategy>(
-    () => _i1051.PublicUploader(gh<_i361.Dio>()),
-    instanceName: 'public',
-  );
   gh.lazySingleton<_i932.LocationRepo>(() => _i479.LocationRepoImpl());
-  gh.lazySingleton<_i6.CmntsApi>(() => _i6.CmntsApi(gh<_i361.Dio>()));
-  gh.lazySingleton<_i883.HideApi>(() => _i883.HideApi(gh<_i361.Dio>()));
-  gh.lazySingleton<_i822.PostsApi>(() => _i822.PostsApi(gh<_i361.Dio>()));
-  gh.lazySingleton<_i1036.ReportApi>(() => _i1036.ReportApi(gh<_i361.Dio>()));
-  gh.lazySingleton<_i191.ProfileApi>(() => _i191.ProfileApi(gh<_i361.Dio>()));
-  gh.lazySingleton<_i923.SalesEngineersApi>(
-    () => _i923.SalesEngineersApi(gh<_i361.Dio>()),
-  );
-  gh.singleton<_i352.NotificationsApi>(
-    () => _i352.NotificationsApi(gh<_i361.Dio>()),
-  );
-  gh.singleton<_i38.ProductsApi>(() => _i38.ProductsApi(gh<_i361.Dio>()));
-  gh.singleton<_i398.RatingsApi>(() => _i398.RatingsApi(gh<_i361.Dio>()));
-  gh.singleton<_i522.ShopsApi>(() => _i522.ShopsApi(gh<_i361.Dio>()));
-  gh.factory<_i830.JobsApi>(() => _i830.JobsApi(gh<_i361.Dio>()));
   gh.factory<_i432.AuthStrategy>(
     () => _i282.GoogleAuthStrategy(gh<_i116.GoogleSignIn>()),
     instanceName: 'google_auth',
   );
   gh.singleton<_i610.AuthRepo>(
     () => _i247.AuthRepoImpl(gh<_i566.AuthStorageService>()),
-  );
-  gh.lazySingleton<_i482.ProductsRepo>(
-    () => _i249.ProductsRepoImpl(gh<_i38.ProductsApi>()),
   );
   gh.factory<_i432.AuthStrategy>(
     () => _i251.PhoneAuthStrategy(),
@@ -295,24 +260,12 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i870.OnboardingLocalDataSourceContract>(
     () => _i870.OnboardingLocalDataSource(),
   );
-  gh.singleton<_i388.ProductsUseCases>(
-    () => _i388.ProductsUseCases(gh<_i482.ProductsRepo>()),
-  );
   gh.factory<_i432.AuthStrategy>(
     () => _i165.AnonymousStrategy(auth: gh<_i454.GoTrueClient>()),
     instanceName: 'anonymous_auth',
   );
   gh.lazySingleton<_i265.LocationUseCases>(
     () => _i265.LocationUseCases(gh<_i932.LocationRepo>()),
-  );
-  gh.factory<_i804.SignInApi>(
-    () => _i804.SignInApi(gh<_i361.Dio>(instanceName: 'authDio')),
-  );
-  gh.factory<_i552.SignUpApi>(
-    () => _i552.SignUpApi(gh<_i361.Dio>(instanceName: 'authDio')),
-  );
-  gh.singleton<_i976.AuthApi>(
-    () => _i976.AuthApi(gh<_i361.Dio>(instanceName: 'authDio')),
   );
   gh.singleton<_i303.NetworkInfo>(
     () => _i303.NetworkInfoImpl(
@@ -321,6 +274,12 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.lazySingleton<_i785.SuggestionsRemoteDataSource>(
     () => _i785.SuggestionsRemoteDataSourceImpl(gh<_i454.SupabaseClient>()),
+  );
+  gh.singleton<_i361.Dio>(
+    () => dioModule.dio(
+      gh<_i439.AuthInterceptor>(),
+      gh<_i439.LoggingInterceptor>(),
+    ),
   );
   gh.lazySingleton<_i354.ComplaintsRemoteDataSource>(
     () => _i354.ComplaintsRemoteDataSourceImpl(gh<_i454.SupabaseClient>()),
@@ -344,29 +303,21 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i871.SignUpRepo>(
     () => _i17.SignUpRepoImpl(gh<_i454.SupabaseClient>()),
   );
-  gh.lazySingleton<_i204.HideRepo>(
-    () => _i36.HideRepoImpl(hideApi: gh<_i883.HideApi>()),
+  gh.singleton<_i361.Dio>(
+    () => dioModule.authDio(
+      gh<_i439.AuthInterceptor>(),
+      gh<_i439.LoggingInterceptor>(),
+    ),
+    instanceName: 'authDio',
   );
   gh.lazySingleton<_i614.ForgotPassRepo>(
     () => _i877.ForgotPasswordRepositoryImpl(gh<_i454.GoTrueClient>()),
-  );
-  gh.singleton<_i573.RatingsRepo>(
-    () => _i606.RatingsRepoImpl(gh<_i398.RatingsApi>()),
   );
   gh.lazySingleton<_i930.CreateSuggestionUseCase>(
     () => _i930.CreateSuggestionUseCase(gh<_i701.SuggestionsRepo>()),
   );
   gh.lazySingleton<_i200.GetSuggestionsUseCase>(
     () => _i200.GetSuggestionsUseCase(gh<_i701.SuggestionsRepo>()),
-  );
-  gh.lazySingleton<_i275.ProductsBloc>(
-    () => _i275.ProductsBloc(gh<_i388.ProductsUseCases>()),
-  );
-  gh.lazySingleton<_i547.ReportRepo>(
-    () => _i963.ReportRepoImpl(reportApi: gh<_i1036.ReportApi>()),
-  );
-  gh.singleton<_i210.RatingsUseCases>(
-    () => _i210.RatingsUseCases(gh<_i573.RatingsRepo>()),
   );
   gh.factory<_i730.UploadStrategy>(
     () => _i577.S3Uploader(gh<_i361.Dio>(instanceName: 's3Dio')),
@@ -380,12 +331,6 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i151.AuthUseCases>(
     () => _i151.AuthUseCases(authRepo: gh<_i610.AuthRepo>()),
-  );
-  gh.singleton<_i50.SalesEngineersRepo>(
-    () => _i1030.SalesEngineersRepoImpl(
-      gh<_i923.SalesEngineersApi>(),
-      gh<_i932.LocationRepo>(),
-    ),
   );
   gh.factory<_i730.UploadStrategy>(
     () => _i636.CloudinaryUploader(gh<_i361.Dio>()),
@@ -405,6 +350,110 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i870.OnboardingLocalDataSourceContract>(),
     ),
   );
+  gh.factory<_i730.UploadStrategy>(
+    () => _i1051.PublicUploader(gh<_i361.Dio>()),
+    instanceName: 'public',
+  );
+  gh.lazySingleton<_i6.CmntsApi>(() => _i6.CmntsApi(gh<_i361.Dio>()));
+  gh.lazySingleton<_i883.HideApi>(() => _i883.HideApi(gh<_i361.Dio>()));
+  gh.lazySingleton<_i822.PostsApi>(() => _i822.PostsApi(gh<_i361.Dio>()));
+  gh.lazySingleton<_i1036.ReportApi>(() => _i1036.ReportApi(gh<_i361.Dio>()));
+  gh.lazySingleton<_i191.ProfileApi>(() => _i191.ProfileApi(gh<_i361.Dio>()));
+  gh.lazySingleton<_i923.SalesEngineersApi>(
+    () => _i923.SalesEngineersApi(gh<_i361.Dio>()),
+  );
+  gh.singleton<_i352.NotificationsApi>(
+    () => _i352.NotificationsApi(gh<_i361.Dio>()),
+  );
+  gh.singleton<_i38.ProductsApi>(() => _i38.ProductsApi(gh<_i361.Dio>()));
+  gh.singleton<_i398.RatingsApi>(() => _i398.RatingsApi(gh<_i361.Dio>()));
+  gh.singleton<_i522.ShopsApi>(() => _i522.ShopsApi(gh<_i361.Dio>()));
+  gh.factory<_i830.JobsApi>(() => _i830.JobsApi(gh<_i361.Dio>()));
+  gh.lazySingleton<_i55.LocationBloc>(
+    () => _i55.LocationBloc(locationUseCases: gh<_i265.LocationUseCases>()),
+  );
+  gh.factory<_i665.SignInBloc>(
+    () => _i665.SignInBloc(
+      signInUseCases: gh<_i941.SignInUseCases>(),
+      authBloc: gh<_i99.AuthBloc>(),
+      strategyFactory: gh<_i257.AuthStrategyFactory>(),
+    ),
+  );
+  gh.factory<_i1049.CreateComplaintUseCase>(
+    () => _i1049.CreateComplaintUseCase(gh<_i557.ComplaintsRepo>()),
+  );
+  gh.factory<_i39.GetComplaintsUseCase>(
+    () => _i39.GetComplaintsUseCase(gh<_i557.ComplaintsRepo>()),
+  );
+  gh.lazySingleton<_i482.ProductsRepo>(
+    () => _i249.ProductsRepoImpl(gh<_i38.ProductsApi>()),
+  );
+  gh.singleton<_i388.ProductsUseCases>(
+    () => _i388.ProductsUseCases(gh<_i482.ProductsRepo>()),
+  );
+  gh.factory<_i804.SignInApi>(
+    () => _i804.SignInApi(gh<_i361.Dio>(instanceName: 'authDio')),
+  );
+  gh.factory<_i552.SignUpApi>(
+    () => _i552.SignUpApi(gh<_i361.Dio>(instanceName: 'authDio')),
+  );
+  gh.singleton<_i976.AuthApi>(
+    () => _i976.AuthApi(gh<_i361.Dio>(instanceName: 'authDio')),
+  );
+  gh.factory<_i252.SignUpUseCases>(
+    () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
+  );
+  gh.lazySingleton<_i974.PostsRepo>(
+    () => _i814.PostsRepoImpl(
+      postsApi: gh<_i822.PostsApi>(),
+      storageRepo: gh<_i223.StorageRepo>(),
+    ),
+  );
+  gh.lazySingleton<_i146.SendPassResetEmailUseCase>(
+    () => _i146.SendPassResetEmailUseCase(gh<_i532.ChangePassRepo>()),
+  );
+  gh.lazySingleton<_i629.SendPassResetEmailUseCase>(
+    () => _i629.SendPassResetEmailUseCase(gh<_i614.ForgotPassRepo>()),
+  );
+  gh.lazySingleton<_i204.HideRepo>(
+    () => _i36.HideRepoImpl(hideApi: gh<_i883.HideApi>()),
+  );
+  gh.factory<_i226.SignUpBloc>(
+    () => _i226.SignUpBloc(signUpUseCases: gh<_i252.SignUpUseCases>()),
+  );
+  gh.lazySingleton<_i494.ChangePassBloc>(
+    () => _i494.ChangePassBloc(gh<_i146.SendPassResetEmailUseCase>()),
+  );
+  gh.singleton<_i573.RatingsRepo>(
+    () => _i606.RatingsRepoImpl(gh<_i398.RatingsApi>()),
+  );
+  gh.lazySingleton<_i154.ForgotPassBloc>(
+    () => _i154.ForgotPassBloc(gh<_i629.SendPassResetEmailUseCase>()),
+  );
+  gh.lazySingleton<_i275.ProductsBloc>(
+    () => _i275.ProductsBloc(gh<_i388.ProductsUseCases>()),
+  );
+  gh.lazySingleton<_i547.ReportRepo>(
+    () => _i963.ReportRepoImpl(reportApi: gh<_i1036.ReportApi>()),
+  );
+  gh.singleton<_i210.RatingsUseCases>(
+    () => _i210.RatingsUseCases(gh<_i573.RatingsRepo>()),
+  );
+  gh.factory<_i176.ComplaintsBloc>(
+    () => _i176.ComplaintsBloc(
+      gh<_i39.GetComplaintsUseCase>(),
+      gh<_i1049.CreateComplaintUseCase>(),
+    ),
+  );
+  gh.singleton<_i50.SalesEngineersRepo>(
+    () => _i1030.SalesEngineersRepoImpl(
+      gh<_i923.SalesEngineersApi>(),
+      gh<_i932.LocationRepo>(),
+    ),
+  );
+  gh.singleton<_i708.OnboardingBloc>(
+    () => _i708.OnboardingBloc(gh<_i430.OnboardingRepository>()),
+  );
   gh.lazySingleton<_i967.NotificationsRepo>(
     () => _i666.NotificationsRepoImpl(gh<_i352.NotificationsApi>()),
   );
@@ -423,46 +472,18 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i906.CmntsUseCases>(
     () => _i906.CmntsUseCases(cmntsRepo: gh<_i12.CmntsRepo>()),
   );
-  gh.lazySingleton<_i55.LocationBloc>(
-    () => _i55.LocationBloc(locationUseCases: gh<_i265.LocationUseCases>()),
-  );
   gh.lazySingleton<_i995.ProfileUseCases>(
     () =>
         _i995.ProfileUseCases(gh<_i364.ProfileRepo>(), gh<_i223.StorageRepo>()),
   );
-  gh.factory<_i665.SignInBloc>(
-    () => _i665.SignInBloc(
-      signInUseCases: gh<_i941.SignInUseCases>(),
-      authBloc: gh<_i99.AuthBloc>(),
-      strategyFactory: gh<_i257.AuthStrategyFactory>(),
-    ),
-  );
-  gh.factory<_i1049.CreateComplaintUseCase>(
-    () => _i1049.CreateComplaintUseCase(gh<_i557.ComplaintsRepo>()),
-  );
-  gh.factory<_i39.GetComplaintsUseCase>(
-    () => _i39.GetComplaintsUseCase(gh<_i557.ComplaintsRepo>()),
+  gh.lazySingleton<_i991.PostsUseCases>(
+    () => _i991.PostsUseCases(postsRepo: gh<_i974.PostsRepo>()),
   );
   gh.singleton<_i751.ShopsUseCases>(
     () => _i751.ShopsUseCases(gh<_i638.ShopsRepo>()),
   );
-  gh.factory<_i252.SignUpUseCases>(
-    () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
-  );
-  gh.lazySingleton<_i974.PostsRepo>(
-    () => _i814.PostsRepoImpl(
-      postsApi: gh<_i822.PostsApi>(),
-      storageRepo: gh<_i223.StorageRepo>(),
-    ),
-  );
-  gh.lazySingleton<_i146.SendPassResetEmailUseCase>(
-    () => _i146.SendPassResetEmailUseCase(gh<_i532.ChangePassRepo>()),
-  );
   gh.factory<_i1034.HideUseCases>(
     () => _i1034.HideUseCases(hideRepo: gh<_i204.HideRepo>()),
-  );
-  gh.lazySingleton<_i629.SendPassResetEmailUseCase>(
-    () => _i629.SendPassResetEmailUseCase(gh<_i614.ForgotPassRepo>()),
   );
   gh.factory<_i820.ReportUseCases>(
     () => _i820.ReportUseCases(reportRepo: gh<_i547.ReportRepo>()),
@@ -476,20 +497,11 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i507.SalesEngineersUseCases>(
     () => _i507.SalesEngineersUseCases(gh<_i50.SalesEngineersRepo>()),
   );
-  gh.factory<_i226.SignUpBloc>(
-    () => _i226.SignUpBloc(signUpUseCases: gh<_i252.SignUpUseCases>()),
-  );
-  gh.lazySingleton<_i494.ChangePassBloc>(
-    () => _i494.ChangePassBloc(gh<_i146.SendPassResetEmailUseCase>()),
-  );
   gh.lazySingleton<_i139.NotificationsUseCases>(
     () => _i139.NotificationsUseCases(gh<_i967.NotificationsRepo>()),
   );
   gh.lazySingleton<_i615.RatingsBloc>(
     () => _i615.RatingsBloc(gh<_i210.RatingsUseCases>()),
-  );
-  gh.lazySingleton<_i154.ForgotPassBloc>(
-    () => _i154.ForgotPassBloc(gh<_i629.SendPassResetEmailUseCase>()),
   );
   gh.lazySingleton<_i781.NotificationsBloc>(
     () => _i781.NotificationsBloc(gh<_i139.NotificationsUseCases>()),
@@ -497,26 +509,14 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i475.ProfileBloc>(
     () => _i475.ProfileBloc(gh<_i995.ProfileUseCases>()),
   );
-  gh.factory<_i176.ComplaintsBloc>(
-    () => _i176.ComplaintsBloc(
-      gh<_i39.GetComplaintsUseCase>(),
-      gh<_i1049.CreateComplaintUseCase>(),
-    ),
-  );
   gh.lazySingleton<_i635.CmntsBloc>(
     () => _i635.CmntsBloc(cmntsUseCases: gh<_i906.CmntsUseCases>()),
   );
   gh.lazySingleton<_i882.ShopsBloc>(
     () => _i882.ShopsBloc(gh<_i751.ShopsUseCases>()),
   );
-  gh.singleton<_i708.OnboardingBloc>(
-    () => _i708.OnboardingBloc(gh<_i430.OnboardingRepository>()),
-  );
   gh.lazySingleton<_i709.SalesEngineersBloc>(
     () => _i709.SalesEngineersBloc(gh<_i507.SalesEngineersUseCases>()),
-  );
-  gh.lazySingleton<_i991.PostsUseCases>(
-    () => _i991.PostsUseCases(postsRepo: gh<_i974.PostsRepo>()),
   );
   gh.lazySingleton<_i232.HideBloc>(
     () => _i232.HideBloc(statusUseCases: gh<_i1034.HideUseCases>()),

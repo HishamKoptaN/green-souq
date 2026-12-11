@@ -57,6 +57,16 @@ class ProdEnv extends Env {
   }
 
   @override
+  String get cloudinaryCloudName {
+    return const String.fromEnvironment('CLOUDINARY_CLOUD_NAME', defaultValue: '');
+  }
+
+  @override
+  String get cloudinaryUploadPreset {
+    return const String.fromEnvironment('CLOUDINARY_UPLOAD_PRESET', defaultValue: '');
+  }
+
+  @override
   String get webVapidKey {
     return const String.fromEnvironment(
       'VAPID_KEY',

@@ -4,6 +4,7 @@
 /// ```dart
 /// import 'widgets/widgets.dart';
 /// ```
+library;
 
 export 'tab_button_widget.dart';
 export 'tabs_widget.dart';

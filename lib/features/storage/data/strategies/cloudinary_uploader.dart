@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:error_handler/error_handler.dart';
+import 'package:green/config/env_config.dart';
 import 'package:injectable/injectable.dart';
 
 import 'upload_strategy.dart';
@@ -18,20 +19,32 @@ class CloudinaryUploader implements UploadStrategy {
   }) async {
     try {
       final filePath = uploadReq.file.path;
-      FormData formData = FormData.fromMap({
+      final preset = EnvConfig.config.cloudinaryUploadPreset;
+      final isSigned = (uploadReq.signature ?? '').isNotEmpty;
+      final formData = FormData.fromMap({
         'file': await MultipartFile.fromFile(
           filePath,
           filename: filePath.split('/').last,
         ),
-        'folder': uploadReq.filePath,
-        'public_id': uploadReq.publicId,
-        'overwrite': uploadReq.overwrite,
-        'timestamp': uploadReq.timestamp,
-        'api_key': uploadReq.apiKey,
-        'signature': uploadReq.signature,
+        if (isSigned) ...{
+          'folder': uploadReq.filePath,
+          'public_id': uploadReq.publicId,
+          'overwrite': uploadReq.overwrite,
+          'timestamp': uploadReq.timestamp,
+          'api_key': uploadReq.apiKey,
+          'signature': uploadReq.signature,
+        } else if (preset.isNotEmpty) ...{
+          'upload_preset': preset,
+          if ((uploadReq.filePath ?? '').isNotEmpty)
+            'folder': uploadReq.filePath,
+        },
       });
+      final cloudName = EnvConfig.config.cloudinaryCloudName;
+      final url = (uploadReq.uploadUrl ?? '').isNotEmpty
+          ? uploadReq.uploadUrl!
+          : 'https://api.cloudinary.com/v1_1/$cloudName/image/upload';
       await _dio.post(
-        uploadReq.uploadUrl!,
+        url,
         data: formData,
         onSendProgress: (sent, total) {
           if (onProgress != null && total > 0) {

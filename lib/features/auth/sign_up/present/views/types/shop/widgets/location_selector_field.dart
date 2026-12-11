@@ -17,10 +17,10 @@ class LocationSelectorField extends StatefulWidget {
 class _LocationSelectorFieldState extends State<LocationSelectorField> {
   String? _selectedGovernorate;
   String? _selectedDistrict;
-  List<String> _governorates = [];
-  List<String> _districts = [];
-  bool _isLoadingGovernorates = true;
-  bool _isLoadingDistricts = false;
+  final List<String> _governorates = [];
+  final List<String> _districts = [];
+  final bool _isLoadingGovernorates = true;
+  final bool _isLoadingDistricts = false;
 
   @override
   void initState() {
