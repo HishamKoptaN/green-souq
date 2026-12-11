@@ -4,7 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../config/env_config.dart';
-import 'Interceptor.dart';
+import 'interceptor.dart';
 
 @module
 abstract class DioModule {
