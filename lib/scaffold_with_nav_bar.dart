@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/di/dependency_injection.dart';
+import 'core/config/supabase_config.dart';
 import 'core/navigation/bottom_nav_config.dart';
 import 'core/routing/require_sign_in.dart';
 import 'core/localization/auto_localizer.dart';
@@ -112,15 +113,19 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
       bottomNavigationBar: BlocBuilder<AuthBloc, AuthState>(
         bloc: getIt<AuthBloc>(),
         builder: (context, authState) {
-          // الزائر غير المسجّل يتصفح كل أقسام التطبيق من الشريط السفلي.
-          final isGuest = authState.maybeWhen(
-            unauthenticated: () {
-              return true;
-            },
-            orElse: () {
-              return false;
-            },
-          );
+          // الزائر يتصفح كل أقسام التطبيق من الشريط السفلي. بعد الهجرة إلى
+          // Supabase يصبح حساب الزائر Anonymous «مصادقاً»، فنكشفه من الجلسة
+          // نفسها بدل حالة unauthenticated وحدها.
+          final isGuest =
+              SupabaseConfig.isGuestUser ||
+              authState.maybeWhen(
+                unauthenticated: () {
+                  return true;
+                },
+                orElse: () {
+                  return false;
+                },
+              );
           return BlocBuilder<ProfileBloc, ProfileState>(
             bloc: getIt<ProfileBloc>(),
             builder: (context, state) {
