@@ -53,7 +53,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
               success: (v) {
                 emit(const AuthState.authenticated());
               },
-              failure: (ErrorInfo) {
+              failure: (_) {
                 emit(const AuthState.unauthenticated());
               },
             );
