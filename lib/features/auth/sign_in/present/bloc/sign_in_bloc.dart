@@ -1,12 +1,16 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:form_inputs/form_inputs.dart';
 import 'package:formz/formz.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:green/features/auth/sign_in/data/factories/auth_strategy_factory.dart';
 import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:error_handler/error_handler.dart';
 
 import '../../../auth/present/bloc/auth_bloc.dart';
@@ -56,27 +60,12 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
                   .then((result) async {
                     await result.when(
                       success: (data) async {
-                        if (e.type == .google || e.type == .anonymous) {
-                          // No backend token exchange yet: exchanging now would
-                          // create a user row with an empty name and type.
+                        // بعد نجاح Firebase: المصدر الأول Supabase، ثم
+                        // Firestore كمرجع احتياطي. لا يتوقف التسجيل على Laravel.
+                        authBloc.add(const .authToken());
+                        final hasProfile = await _hasCompleteProfile();
+                        if (!hasProfile) {
                           emit(const .profileRequired());
-                          return;
-                        }
-                        final completer = Completer();
-                        authBloc.add(.authToken(onComplete: completer));
-                        await completer.future;
-                        final authenticated = authBloc.state.maybeMap(
-                          authenticated: (_) => true,
-                          orElse: () => false,
-                        );
-                        if (!authenticated) {
-                          emit(
-                            .failure(
-                              errorInfo: ErrorInfo(
-                                message: 'فشل تبادل توكن الدخول',
-                              ),
-                            ),
-                          );
                           return;
                         }
                         emit(const .success());
@@ -92,6 +81,66 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
         },
       );
     });
+  }
+
+  Future<bool> _hasCompleteProfile() async {
+    String? uid;
+    try {
+      uid = FirebaseAuth.instance.currentUser?.uid;
+    } catch (_) {
+      // Firebase قد لا تكون مهيّأة في اختبارات الوحدة أو في بيئات local-only.
+      return false;
+    }
+    if (uid == null) return false;
+
+    if (SupabaseConfig.isConfigured) {
+      try {
+        final row = await Supabase.instance.client
+            .from('profiles')
+            .select('user_id,user_type,name')
+            .eq('user_id', uid)
+            .maybeSingle();
+        if (row != null) {
+          final userType = row['user_type']?.toString();
+          final name = row['name']?.toString();
+          if ((userType?.trim().isNotEmpty ?? false) ||
+              (name?.trim().isNotEmpty ?? false)) {
+            return true;
+          }
+        }
+      } catch (_) {
+        // Supabase غير متاح: نكمل بالفحص من Firestore.
+      }
+    }
+
+    try {
+      final firestore = FirebaseFirestore.instance;
+      final userDoc = await firestore.collection('users').doc(uid).get();
+      final userData = userDoc.data();
+      if (userData != null) {
+        final userType =
+            (userData['userType'] ?? userData['user_type'])?.toString();
+        final name = userData['name']?.toString();
+        if ((userType?.trim().isNotEmpty ?? false) ||
+            (name?.trim().isNotEmpty ?? false)) {
+          return true;
+        }
+      }
+
+      final profileDoc = await firestore.collection('profiles').doc(uid).get();
+      final profileData = profileDoc.data();
+      if (profileData != null) {
+        final userType =
+            (profileData['userType'] ?? profileData['user_type'])?.toString();
+        final name = profileData['name']?.toString();
+        return (userType?.trim().isNotEmpty ?? false) ||
+            (name?.trim().isNotEmpty ?? false);
+      }
+    } catch (_) {
+      return false;
+    }
+
+    return false;
   }
 
   void _emitCustomLoaded({
