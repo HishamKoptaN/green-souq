@@ -2,7 +2,7 @@ import 'dart:js_interop';
 // ignore: undefined_prefixed_name
 import 'dart:ui_web' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:web/web.dart' as web;
 
 class Banner468x60Ad extends StatefulWidget {
