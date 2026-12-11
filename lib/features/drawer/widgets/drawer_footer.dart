@@ -90,6 +90,7 @@ class DrawerFooter extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () async {
                   await getIt<AuthBloc>().signOut();
+                  if (!context.mounted) return;
                   context.go('/${SignInView.routeName}');
                 },
                 style: OutlinedButton.styleFrom(

@@ -28,6 +28,7 @@ class WebInstallCtaSection extends StatelessWidget {
         // المتصفحات لا تسمح بالتحقق من المخططات المخصصة — نكمل للمتجر.
       }
     }
+    if (!context.mounted) return;
     await _openStore(context);
   }
 
