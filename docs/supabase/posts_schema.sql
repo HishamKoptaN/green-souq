@@ -1,6 +1,21 @@
 -- مخطط Supabase للمنشورات (Supabase Auth هو مصدر الهوية).
 -- يُطبَّق عبر Supabase MCP في مشروع dev، ويُ stor  في هذا الملف للرجوع إليه.
 
+-- توافق مع مخطط dev القديم: user_id bigint -> text، وإضافة أعمدة Supabase Auth.
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema='public' and table_name='posts' and column_name='user_id' and data_type='bigint'
+  ) then
+    alter table public.posts alter column user_id type text using user_id::text;
+    alter table public.post_likes alter column user_id type text using user_id::text;
+  end if;
+end $$;
+
+alter table public.posts add column if not exists type text;
+alter table public.posts add column if not exists author jsonb not null default '{}'::jsonb;
+
 create table if not exists public.posts (
   id bigint generated always as identity primary key,
   user_id text not null,
@@ -40,7 +55,7 @@ create table if not exists public.post_comments (
 create index if not exists post_comments_post_idx on public.post_comments (post_id, created_at desc);
 
 create or replace function public.posts_likes_counter()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public, pg_temp as $$
 begin
   if tg_op = 'INSERT' then
     update public.posts set likes_count = likes_count + 1 where id = new.post_id;
@@ -51,7 +66,7 @@ begin
 end $$;
 
 create or replace function public.posts_comments_counter()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public, pg_temp as $$
 begin
   if tg_op = 'INSERT' then
     update public.posts set comments_count = comments_count + 1 where id = new.post_id;
