@@ -1,6 +1,6 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:form_inputs/form_inputs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:green/core/config/supabase_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';

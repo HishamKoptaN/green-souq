@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:green/features/legal/present/views/privacy_policy_view.dart';
 import 'package:green/features/legal/present/views/terms_and_conditions_view.dart';
