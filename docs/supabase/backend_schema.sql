@@ -185,3 +185,7 @@ create policy suggestions_owner_all on public.suggestions for all
 -- Realtime للإشعارات (يستخدمه التطبيق للاستماع الفوري).
 alter publication supabase_realtime add table public.notifications;
 alter publication supabase_realtime add table public.posts;
+
+-- امتيازات DML أساسية للأدوار العامة (RLS ما زال يفرض الملكية عبر auth.uid()).
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
