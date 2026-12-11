@@ -1,27 +1,21 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:green/core/config/supabase_config.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../../core/di/dependency_injection.dart';
-
 import 'package:error_handler/error_handler.dart';
 
 import '../../../../../core/utils/api_error_details.dart';
-import '../../../../../core/utils/services/token_service.dart';
 import '../../../../profile/data/datasources/supabase_profile_data_source.dart';
 import '../../domain/entities/sign_up_req_entity.dart';
 import '../../domain/repo/sign_up_repo.dart';
-import '../data_sources/sign_up_api.dart';
-import '../mappers/sign_up_mapper.dart';
-import '../models/sign_up_req_model.dart';
 
 @Injectable(as: SignUpRepo)
 class SignUpRepoImpl implements SignUpRepo {
-  final SignUpApi _api;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  SignUpRepoImpl(this._api);
+  SignUpRepoImpl();
 
   @override
   Future<ExecuteGuard<void>> signUp({
@@ -48,10 +42,14 @@ class SignUpRepoImpl implements SignUpRepo {
         );
       }
 
-      await _api.signUp(
-        signUpReq.toModel(
-          idToken: await getIt<TokenService>().getIdToken(forceRefresh: true),
-        ),
+      await _persistProfile(
+        name: signUpReq.name?.value ?? '',
+        phone: signUpReq.phone?.value ?? '',
+        userType: signUpReq.userType,
+        address: signUpReq.address,
+        latitude: signUpReq.latitude?.value,
+        longitude: signUpReq.longitude?.value,
+        isGuest: _firebaseAuth.currentUser?.isAnonymous ?? false,
       );
 
       return const ExecuteGuard.success(data: null);
@@ -63,6 +61,42 @@ class SignUpRepoImpl implements SignUpRepo {
       );
       return ExecuteGuard.failure(errorInfo: mapApiError(e));
     }
+  }
+
+  Future<void> _persistProfile({
+    required String name,
+    required String phone,
+    required UserType? userType,
+    String address = '',
+    String? latitude,
+    String? longitude,
+    bool isGuest = false,
+  }) async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'no-user', message: 'No authenticated user found');
+    }
+
+    if (SupabaseConfig.isConfigured) {
+      await SupabaseProfileDataSource(Supabase.instance.client).completeProfile(
+        name: name,
+        userType: userType?.name ?? '',
+      );
+      return;
+    }
+
+    await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+      'firebaseUid': user.uid,
+      'name': name,
+      'phone': phone,
+      'userType': userType?.name,
+      'address': address,
+      'latitude': latitude,
+      'longitude': longitude,
+      'isGuest': isGuest,
+      'updatedAt': FieldValue.serverTimestamp(),
+      'createdAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
   }
 
   @override
@@ -77,17 +111,11 @@ class SignUpRepoImpl implements SignUpRepo {
         ).completeProfile(name: name, userType: userType.name);
         return const ExecuteGuard.success(data: null);
       }
-      final idToken = await getIt<TokenService>().getIdToken(
-        forceRefresh: true,
-      );
-      await _api.signUp(
-        SignUpReqModel(
-          name: name,
-          phone: _firebaseAuth.currentUser?.phoneNumber ?? '',
-          userType: userType.name,
-          idToken: idToken,
-          isGuest: _firebaseAuth.currentUser?.isAnonymous ?? false,
-        ),
+      await _persistProfile(
+        name: name,
+        phone: _firebaseAuth.currentUser?.phoneNumber ?? '',
+        userType: userType,
+        isGuest: _firebaseAuth.currentUser?.isAnonymous ?? false,
       );
       return const ExecuteGuard.success(data: null);
     } catch (e, st) {
