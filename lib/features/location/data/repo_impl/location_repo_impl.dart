@@ -4,7 +4,7 @@ import 'package:rxdart/rxdart.dart';
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:dio/dio.dart';
 import 'package:latlong2/latlong.dart';

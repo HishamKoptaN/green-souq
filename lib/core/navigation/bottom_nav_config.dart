@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:green/features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 

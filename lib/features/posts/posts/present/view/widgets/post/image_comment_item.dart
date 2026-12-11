@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:green/core/widgets/custom_image.dart';
 
 import '../../../../../../../core/theme/extensions/theme_ext.dart';

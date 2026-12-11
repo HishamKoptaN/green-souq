@@ -120,8 +120,10 @@ class ProfileFormSection extends StatelessWidget {
           decoration: InputDecoration(
             filled: true,
             fillColor: context.colorScheme.surfaceContainerLow,
-            prefixIcon: Icon(Icons.alternate_email,
-                color: context.colorScheme.primary),
+            prefixIcon: Icon(
+              Icons.alternate_email,
+              color: context.colorScheme.primary,
+            ),
             hintText: 'username',
             counterText: '',
             border: OutlineInputBorder(
@@ -384,35 +386,45 @@ class _PhoneFieldWidgetState extends State<_PhoneFieldWidget> {
         Gap(8.h),
         Directionality(
           textDirection: .ltr,
-          child: IntlPhoneField(
-            controller: _controller,
-            initialCountryCode: 'EG',
-            textAlign: .right,
-            showDropdownIcon: false,
-            autovalidateMode: .onUserInteractionIfError,
-            textAlignVertical: .center,
-            dropdownIconPosition: .trailing,
-            dropdownIcon: Icon(Icons.arrow_drop_down),
-            flagsButtonMargin: .all(6.r),
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: context.colorScheme.surfaceContainerLow,
-              hintText: '11 1234 5678',
-              suffixIcon: Icon(Icons.phone_iphone_outlined),
-              border: OutlineInputBorder(
-                borderRadius: .circular(12.r),
-                borderSide: .none,
-              ),
-            ),
-            onChanged: (v) {
-              getIt<ProfileBloc>().add(
-                .dataChanged(
-                  editedProfile: widget.editableProfile.copyWith(
-                    phone: v.completeNumber,
+          child: Localizations(
+            locale: Localizations.maybeLocaleOf(context) ?? const Locale('ar'),
+            delegates: const [
+              DefaultMaterialLocalizations.delegate,
+              DefaultWidgetsLocalizations.delegate,
+            ],
+            child: Material(
+              color: Colors.transparent,
+              child: IntlPhoneField(
+                controller: _controller,
+                initialCountryCode: 'EG',
+                textAlign: .right,
+                showDropdownIcon: false,
+                autovalidateMode: .onUserInteractionIfError,
+                textAlignVertical: .center,
+                dropdownIconPosition: .trailing,
+                dropdownIcon: Icon(Icons.arrow_drop_down),
+                flagsButtonMargin: .all(6.r),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: context.colorScheme.surfaceContainerLow,
+                  hintText: '11 1234 5678',
+                  suffixIcon: Icon(Icons.phone_iphone_outlined),
+                  border: OutlineInputBorder(
+                    borderRadius: .circular(12.r),
+                    borderSide: .none,
                   ),
                 ),
-              );
-            },
+                onChanged: (v) {
+                  getIt<ProfileBloc>().add(
+                    .dataChanged(
+                      editedProfile: widget.editableProfile.copyWith(
+                        phone: v.completeNumber,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
           ),
         ),
         Gap(4.h),

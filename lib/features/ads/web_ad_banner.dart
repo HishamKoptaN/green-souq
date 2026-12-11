@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'adsense_config.dart';
 import 'patforms/ad_sense/ad_sense_widget.dart';
