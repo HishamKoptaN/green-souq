@@ -1,6 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../data/models/complaint_model.dart';
 import '../../domain/entities/complaint_entity.dart';
@@ -13,39 +12,54 @@ abstract class ComplaintsRemoteDataSource {
 
 @LazySingleton(as: ComplaintsRemoteDataSource)
 class ComplaintsRemoteDataSourceImpl implements ComplaintsRemoteDataSource {
-  final FirebaseFirestore _firestore;
+  final SupabaseClient _client;
 
-  ComplaintsRemoteDataSourceImpl(this._firestore, FirebaseAuth auth);
+  ComplaintsRemoteDataSourceImpl(this._client);
 
   @override
   Future<List<ComplaintModel>> getComplaints(String userId) async {
-    final snapshot = await _firestore
-        .collection('complaints')
-        .where('userId', isEqualTo: userId)
-        .get();
-    final complaints = snapshot.docs
-        .map((doc) => ComplaintModel.fromMap(doc.data(), doc.id))
+    final rows = await _client
+        .from('complaints')
+        .select('id,title,description,user_id,created_at')
+        .eq('user_id', userId)
+        .order('created_at', ascending: false);
+    return rows
+        .map((row) => ComplaintModel.fromMap(_rowToMap(row), '${row['id']}'))
         .toList();
-    complaints.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return complaints;
   }
 
   @override
   Future<void> createComplaint(ComplaintModel complaint) async {
-    await _firestore.collection('complaints').add(complaint.toMap());
+    await _client.from('complaints').insert({
+      'title': complaint.title,
+      'description': complaint.description,
+      'user_id': complaint.userId,
+    });
+  }
+
+  Map<String, dynamic> _rowToMap(Map<String, dynamic> row) {
+    final createdAt = row['created_at'] as String?;
+    return {
+      'title': row['title'],
+      'description': row['description'],
+      'userId': row['user_id'],
+      'createdAt': createdAt != null
+          ? DateTime.parse(createdAt).millisecondsSinceEpoch
+          : null,
+    };
   }
 }
 
 @LazySingleton(as: ComplaintsRepo)
 class ComplaintsRepoImpl implements ComplaintsRepo {
   final ComplaintsRemoteDataSource _remoteDataSource;
-  final FirebaseAuth _auth;
+  final GoTrueClient _auth;
 
   ComplaintsRepoImpl(this._remoteDataSource, this._auth);
 
   @override
   Future<List<ComplaintEntity>> getComplaints() async {
-    final userId = _auth.currentUser?.uid;
+    final userId = _auth.currentUser?.id;
     if (userId == null) {
       return const <ComplaintEntity>[];
     }
@@ -55,7 +69,7 @@ class ComplaintsRepoImpl implements ComplaintsRepo {
 
   @override
   Future<void> createComplaint(ComplaintEntity complaint) async {
-    final userId = _auth.currentUser?.uid;
+    final userId = _auth.currentUser?.id;
     if (userId == null) {
       throw StateError('Cannot create a complaint while signed out');
     }

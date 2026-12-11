@@ -153,5 +153,35 @@ drop policy if exists job_alerts_owner_all on public.job_alerts;
 create policy job_alerts_owner_all on public.job_alerts for all
   using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
 
+-- الشكاوى والاقتراحات
+create table if not exists public.complaints (
+  id bigint generated always as identity primary key,
+  user_id text not null,
+  title text not null,
+  description text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists complaints_user_idx on public.complaints (user_id, created_at desc);
+
+create table if not exists public.suggestions (
+  id bigint generated always as identity primary key,
+  user_id text not null,
+  title text not null,
+  description text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists suggestions_user_idx on public.suggestions (user_id, created_at desc);
+
+alter table public.complaints enable row level security;
+alter table public.suggestions enable row level security;
+
+drop policy if exists complaints_owner_all on public.complaints;
+create policy complaints_owner_all on public.complaints for all
+  using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+drop policy if exists suggestions_owner_all on public.suggestions;
+create policy suggestions_owner_all on public.suggestions for all
+  using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+
+-- Realtime للإشعارات (يستخدمه التطبيق للاستماع الفوري).
 alter publication supabase_realtime add table public.notifications;
 alter publication supabase_realtime add table public.posts;

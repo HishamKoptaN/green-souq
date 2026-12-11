@@ -1,17 +1,16 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../core/di/dependency_injection.dart';
+import '../../../../core/config/supabase_config.dart';
 import '../models/profile_res_model.dart';
 import '../models/update_profile_req_model.dart';
 
-/// مصدر بيانات الملف الشخصي عبر Supabase (الهوية لا يزال Firebase UID).
+/// مصدر بيانات الملف الشخصي عبر Supabase (الهوية Supabase Auth).
 class SupabaseProfileDataSource {
   SupabaseProfileDataSource(this._client);
 
   final SupabaseClient _client;
 
-  String get _uid => getIt<FirebaseAuth>().currentUser?.uid ?? 'anonymous';
+  String get _uid => SupabaseConfig.currentUserId ?? 'anonymous';
 
   static const String _columns =
       'user_id,user_type,avatar,name,username,bio,address,latitude,longitude,'
@@ -27,13 +26,12 @@ class SupabaseProfileDataSource {
       return mapProfile(Map<String, dynamic>.from(row));
     }
 
-    final user = getIt<FirebaseAuth>().currentUser;
     final inserted = await _client
         .from('profiles')
         .insert({
           'user_id': _uid,
-          'name': user?.displayName,
-          'phone': user?.phoneNumber,
+          'name': SupabaseConfig.displayName,
+          'phone': SupabaseConfig.phone,
         })
         .select(_columns)
         .single();
@@ -45,12 +43,11 @@ class SupabaseProfileDataSource {
     required String name,
     required String userType,
   }) async {
-    final user = getIt<FirebaseAuth>().currentUser;
     await _client.from('profiles').upsert({
       'user_id': _uid,
       'name': name,
       'user_type': userType,
-      'phone': user?.phoneNumber,
+      'phone': SupabaseConfig.phone,
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     }, onConflict: 'user_id');
   }

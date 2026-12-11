@@ -1,11 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:error_handler/error_handler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/features/auth/sign_in/data/strategies/anonymous_strategy.dart';
 import 'package:green/features/auth/sign_in/domain/entities/sign_in_req_entity.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-class _MockAuth extends Mock implements FirebaseAuth {}
+class _MockAuth extends Mock implements GoTrueClient {}
 
 class _MockUser extends Mock implements User {}
 
@@ -15,9 +15,8 @@ void main() {
     final auth = _MockAuth();
     final user = _MockUser();
     when(() => auth.currentUser).thenReturn(user);
-    when(() => user.isAnonymous).thenReturn(true);
 
-    final result = await AnonymousStrategy(auth).signIn(
+    final result = await AnonymousStrategy(auth: auth).signIn(
       signInReq: const SignInReqEntity(),
     );
 

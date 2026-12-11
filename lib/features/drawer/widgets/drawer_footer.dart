@@ -1,5 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/di/dependency_injection.dart';
@@ -19,7 +19,7 @@ class DrawerFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isSignedIn) {
-      final isGuest = FirebaseAuth.instance.currentUser?.isAnonymous ?? false;
+      final isGuest = SupabaseConfig.isGuestUser;
       return Padding(
         padding: .all(16.r),
         child: Column(
