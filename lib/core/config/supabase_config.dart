@@ -1,9 +1,13 @@
+import 'package:green/config/env_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// إعدادات Supabase تُمرَّر عبر --dart-define (لا مفاتيح داخل المستودع).
+/// إعدادات Supabase من ملف البيئة الحالي (dev/prod عبر --dart-define ENV).
+/// القيم الافتراضية publishable/anon keys العامة لكل بيئة موجودة في
+/// DevEnv/ProdEnv؛ يمكن تجاوزها بـ SUPABASE_URL / SUPABASE_ANON_KEY.
 abstract final class SupabaseConfig {
-  static const String url = String.fromEnvironment('SUPABASE_URL');
-  static const String anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static String get url => EnvConfig.config.supabaseUrl;
+
+  static String get anonKey => EnvConfig.config.supabaseAnonKey;
 
   static bool get isConfigured => url.isNotEmpty && anonKey.isNotEmpty;
 

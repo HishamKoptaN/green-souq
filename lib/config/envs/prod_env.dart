@@ -40,6 +40,23 @@ class ProdEnv extends Env {
   }
 
   @override
+  String get supabaseUrl {
+    return const String.fromEnvironment(
+      'SUPABASE_URL',
+      defaultValue: 'https://mqjhxrtmopaokldlyqyk.supabase.co',
+    );
+  }
+
+  @override
+  String get supabaseAnonKey {
+    return const String.fromEnvironment(
+      'SUPABASE_ANON_KEY',
+      defaultValue:
+          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xamh4cnRtb3Bhb2tsZGx5cXlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NjY1NzUsImV4cCI6MjExMjM0MjU3NX0.AVd-REJkhGZjywbYg1hElhe-5_-atjBqn-syNZsq-Zk',
+    );
+  }
+
+  @override
   String get webVapidKey {
     return const String.fromEnvironment(
       'VAPID_KEY',
