@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../domain/entities/suggestion_entity.dart';
@@ -9,13 +9,13 @@ import '../models/suggestion_model.dart';
 @LazySingleton(as: SuggestionsRepo)
 class SuggestionsRepoImpl implements SuggestionsRepo {
   final SuggestionsRemoteDataSource _remoteDataSource;
-  final FirebaseAuth _auth;
+  final GoTrueClient _auth;
 
   SuggestionsRepoImpl(this._remoteDataSource, this._auth);
 
   @override
   Future<List<SuggestionEntity>> getSuggestions() async {
-    final userId = _auth.currentUser?.uid;
+    final userId = _auth.currentUser?.id;
     if (userId == null) {
       return const <SuggestionEntity>[];
     }
@@ -25,7 +25,7 @@ class SuggestionsRepoImpl implements SuggestionsRepo {
 
   @override
   Future<void> createSuggestion(SuggestionEntity suggestion) async {
-    final userId = _auth.currentUser?.uid;
+    final userId = _auth.currentUser?.id;
     if (userId == null) {
       throw StateError('Cannot create a suggestion while signed out');
     }

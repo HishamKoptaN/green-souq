@@ -1,6 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/suggestion_model.dart';
 
@@ -11,25 +10,40 @@ abstract class SuggestionsRemoteDataSource {
 
 @LazySingleton(as: SuggestionsRemoteDataSource)
 class SuggestionsRemoteDataSourceImpl implements SuggestionsRemoteDataSource {
-  final FirebaseFirestore _firestore;
+  final SupabaseClient _client;
 
-  SuggestionsRemoteDataSourceImpl(this._firestore, FirebaseAuth auth);
+  SuggestionsRemoteDataSourceImpl(this._client);
 
   @override
   Future<List<SuggestionModel>> getSuggestions(String userId) async {
-    final snapshot = await _firestore
-        .collection('suggestions')
-        .where('userId', isEqualTo: userId)
-        .get();
-    final suggestions = snapshot.docs
-        .map((doc) => SuggestionModel.fromMap(doc.data(), doc.id))
+    final rows = await _client
+        .from('suggestions')
+        .select('id,title,description,user_id,created_at')
+        .eq('user_id', userId)
+        .order('created_at', ascending: false);
+    return rows
+        .map((row) => SuggestionModel.fromMap(_rowToMap(row), '${row['id']}'))
         .toList();
-    suggestions.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return suggestions;
   }
 
   @override
   Future<void> createSuggestion(SuggestionModel suggestion) async {
-    await _firestore.collection('suggestions').add(suggestion.toMap());
+    await _client.from('suggestions').insert({
+      'title': suggestion.title,
+      'description': suggestion.description,
+      'user_id': suggestion.userId,
+    });
+  }
+
+  Map<String, dynamic> _rowToMap(Map<String, dynamic> row) {
+    final createdAt = row['created_at'] as String?;
+    return {
+      'title': row['title'],
+      'description': row['description'],
+      'userId': row['user_id'],
+      'createdAt': createdAt != null
+          ? DateTime.parse(createdAt).millisecondsSinceEpoch
+          : null,
+    };
   }
 }
