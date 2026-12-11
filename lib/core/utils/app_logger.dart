@@ -38,7 +38,7 @@ abstract class AppLogger {
 
   static void debug(String message, {String? tag}) {
     final logMessage = _formatMessage(message, tag: tag, level: 'DEBUG');
-    print('[DEBUG] $logMessage');
+    debugPrint('[DEBUG] $logMessage');
   }
 
   static void event(String eventName, {Map<String, dynamic>? parameters}) {

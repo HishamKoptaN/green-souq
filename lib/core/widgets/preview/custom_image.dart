@@ -31,7 +31,7 @@ class CustomImage extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
-        errorBuilder: (_, __, ___) {
+        errorBuilder: (_, _, _) {
           return _buildPlaceholder(context);
         },
       );
@@ -41,10 +41,10 @@ class CustomImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      placeholder: (_, __) {
+      placeholder: (_, _) {
         return _buildPlaceholder(context);
       },
-      errorWidget: (_, __, ___) {
+      errorWidget: (_, _, _) {
         return _buildPlaceholder(context);
       },
     );
