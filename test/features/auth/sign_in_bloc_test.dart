@@ -1,7 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:error_handler/error_handler.dart';
-import 'package:form_inputs/form_inputs.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:form_inputs/form_inputs.dart';
+import 'package:formz/formz.dart';
 import 'package:green/features/auth/auth/present/bloc/auth_bloc.dart';
 import 'package:green/features/auth/sign_in/data/factories/auth_strategy_factory.dart';
 import 'package:green/features/auth/sign_in/data/strategies/auth_strategy.dart';
@@ -10,93 +11,144 @@ import 'package:green/features/auth/sign_in/domain/use_cases/sign_in_use_cases.d
 import 'package:green/features/auth/sign_in/present/bloc/sign_in_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockSignInUseCases extends Mock implements SignInUseCases {}
+class _MockSignInUseCases extends Mock implements SignInUseCases {}
 
-class MockAuthStrategyFactory extends Mock implements AuthStrategyFactory {}
+class _MockAuthStrategy extends Mock implements AuthStrategy {}
 
-class MockAuthStrategy extends Mock implements AuthStrategy {}
+class _MockAuthStrategyFactory extends Mock implements AuthStrategyFactory {}
 
-class MockAuthBloc extends Mock implements AuthBloc {}
+class _MockAuthBloc extends Mock implements AuthBloc {}
 
 void main() {
-  late MockSignInUseCases useCases;
-  late MockAuthStrategyFactory factory;
-  late MockAuthStrategy strategy;
-  late MockAuthBloc authBloc;
+  late _MockSignInUseCases useCases;
+  late _MockAuthStrategyFactory factory;
+  late _MockAuthStrategy strategy;
+  late _MockAuthBloc authBloc;
 
-  setUp(() {
-    registerFallbackValue(const SignInReqEntity());
-    registerFallbackValue(MockAuthStrategy());
+  setUpAll(() {
+    registerFallbackValue(const AuthEvent.authToken());
     registerFallbackValue(AuthType.emailAndPass);
-    useCases = MockSignInUseCases();
-    factory = MockAuthStrategyFactory();
-    strategy = MockAuthStrategy();
-    authBloc = MockAuthBloc();
-    when(() => authBloc.state).thenReturn(const AuthState.unauthenticated());
-    when(() => factory.getStrategy(type: any(named: 'type')))
-        .thenReturn(strategy);
+    registerFallbackValue(_MockAuthStrategy());
+    registerFallbackValue(const SignInReqEntity());
   });
 
-  SignInBloc buildBloc({required ExecuteGuard<void> result}) {
+  setUp(() {
+    useCases = _MockSignInUseCases();
+    factory = _MockAuthStrategyFactory();
+    strategy = _MockAuthStrategy();
+    authBloc = _MockAuthBloc();
     when(
-      () => useCases.signIn(
-        signInReq: any(named: 'signInReq'),
-        strategy: any(named: 'strategy'),
-      ),
-    ).thenAnswer((_) async => result);
-    return SignInBloc(
-      signInUseCases: useCases,
-      authBloc: authBloc,
-      strategyFactory: factory,
-    );
-  }
+      () => factory.getStrategy(type: any(named: 'type')),
+    ).thenReturn(strategy);
+  });
+
+  SignInBloc buildBloc() => SignInBloc(
+    signInUseCases: useCases,
+    authBloc: authBloc,
+    strategyFactory: factory,
+  );
 
   blocTest<SignInBloc, SignInState>(
-    'asks for profile completion after a Google sign in',
-    build: () {
-      return buildBloc(result: const ExecuteGuard.success(data: null));
+    'dataChanged with empty inputs marks the form as failure',
+    build: buildBloc,
+    act: (bloc) => bloc.add(
+      const SignInEvent.dataChanged(signInReq: SignInReqEntity()),
+    ),
+    expect: () => [
+      const SignInState.loaded(
+        signInReq: SignInReqEntity(),
+        formzSubmissionStatus: FormzSubmissionStatus.failure,
+      ),
+    ],
+  );
+
+  blocTest<SignInBloc, SignInState>(
+    'dataChanged with valid inputs marks the form as success',
+    build: buildBloc,
+    act: (bloc) => bloc.add(
+      const SignInEvent.dataChanged(
+        signInReq: SignInReqEntity(
+          email: EmailFormInput.dirty('user@example.com'),
+          password: PasswordFormInput.dirty('Passw0rd!'),
+        ),
+      ),
+    ),
+    expect: () => [
+      const SignInState.loaded(
+        signInReq: SignInReqEntity(
+          email: EmailFormInput.dirty('user@example.com'),
+          password: PasswordFormInput.dirty('Passw0rd!'),
+        ),
+        formzSubmissionStatus: FormzSubmissionStatus.success,
+      ),
+    ],
+  );
+
+  blocTest<SignInBloc, SignInState>(
+    'signIn success syncs the auth token and asks for profile completion',
+    build: buildBloc,
+    setUp: () {
+      when(
+        () => useCases.signIn(
+          strategy: any(named: 'strategy'),
+          signInReq: any(named: 'signInReq'),
+        ),
+      ).thenAnswer((_) async => const ExecuteGuard.success(data: null));
     },
-    act: (bloc) {
-      bloc.add(const SignInEvent.signIn(type: AuthType.google));
-    },
-    verify: (bloc) {
-      expect(bloc.state, isA<SignInState>());
+    act: (bloc) => bloc.add(
+      const SignInEvent.signIn(type: AuthType.emailAndPass),
+    ),
+    expect: () => [
+      const SignInState.loaded(
+        signInReq: SignInReqEntity(),
+        formzSubmissionStatus: FormzSubmissionStatus.inProgress,
+      ),
+      const SignInState.profileRequired(),
+    ],
+    verify: (_) {
+      verify(
+        () => factory.getStrategy(type: AuthType.emailAndPass),
+      ).called(1);
       verify(
         () => useCases.signIn(
-          signInReq: any(named: 'signInReq'),
-          strategy: any(named: 'strategy'),
+          strategy: strategy,
+          signInReq: const SignInReqEntity(),
         ),
       ).called(1);
+      verify(() => authBloc.add(const AuthEvent.authToken())).called(1);
     },
   );
 
   blocTest<SignInBloc, SignInState>(
-    'emits a failure state when the sign in fails',
-    build: () {
-      return buildBloc(
-        result: const ExecuteGuard.failure(
-          errorInfo: ErrorInfo(message: 'فشل تسجيل الدخول'),
-        ),
-      );
-    },
-    act: (bloc) {
-      bloc.add(
-        SignInEvent.dataChanged(
-          signInReq: SignInReqEntity(
-            email: EmailFormInput.dirty('user@example.com'),
-            password: PasswordFormInput.dirty('password'),
-          ),
-        ),
-      );
-      bloc.add(const SignInEvent.signIn(type: AuthType.emailAndPass));
-    },
-    verify: (bloc) {
-      verify(
+    'signIn failure emits failure then restores the loaded form',
+    build: buildBloc,
+    setUp: () {
+      when(
         () => useCases.signIn(
-          signInReq: any(named: 'signInReq'),
           strategy: any(named: 'strategy'),
+          signInReq: any(named: 'signInReq'),
         ),
-      ).called(1);
+      ).thenAnswer(
+        (_) async => const ExecuteGuard.failure(
+          errorInfo: ErrorInfo(title: 'خطأ', message: 'بيانات خاطئة'),
+        ),
+      );
     },
+    act: (bloc) => bloc.add(
+      const SignInEvent.signIn(type: AuthType.emailAndPass),
+    ),
+    expect: () => [
+      const SignInState.loaded(
+        signInReq: SignInReqEntity(),
+        formzSubmissionStatus: FormzSubmissionStatus.inProgress,
+      ),
+      const SignInState.failure(
+        errorInfo: ErrorInfo(title: 'خطأ', message: 'بيانات خاطئة'),
+      ),
+      const SignInState.loaded(
+        signInReq: SignInReqEntity(),
+        formzSubmissionStatus: FormzSubmissionStatus.failure,
+      ),
+    ],
   );
 }
