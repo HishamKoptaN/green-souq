@@ -97,8 +97,6 @@ void main() {
       fetchNext: (_) => fail('unexpected event'),
       refresh: (_) => fail('unexpected event'),
       createPost: (_) => fail('unexpected event'),
-      draft: (_) => fail('unexpected event'),
-      sharePost: (_) => fail('unexpected event'),
       report: (_) => fail('unexpected event'),
       hide: (_) => fail('unexpected event'),
       deletePost: (_) => fail('unexpected event'),

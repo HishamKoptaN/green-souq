@@ -54,12 +54,7 @@ class HomeCustomPostTextFormField extends StatelessWidget {
                           crossAxisAlignment: .center,
                           mainAxisSize: .max,
                           children: [
-                            InkWell(
-                              onTap: () {
-                                getIt<PostsBloc>().add(const .draft());
-                              },
-                              child: Text("مسودة"),
-                            ),
+                            const Text("مسودة"),
                             SizedBox(height: 2.h),
                             InkWell(
                               onTap: () async {
