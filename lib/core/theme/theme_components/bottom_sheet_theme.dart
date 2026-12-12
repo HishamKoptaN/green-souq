@@ -14,7 +14,7 @@ BottomSheetThemeData bottomSheetTheme({
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),
     showDragHandle: true,
-    dragHandleColor: colorScheme.outline.withOpacity(0.6),
+    dragHandleColor: colorScheme.outline.withValues(alpha: 0.6),
     dragHandleSize: const Size(40, 4),
     clipBehavior: Clip.antiAliasWithSaveLayer,
     constraints: const BoxConstraints(

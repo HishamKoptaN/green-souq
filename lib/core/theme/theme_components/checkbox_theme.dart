@@ -5,16 +5,16 @@ CheckboxThemeData checkboxTheme({
 }) {
   return CheckboxThemeData(
     fillColor: WidgetStateProperty.resolveWith((states) {
-      if (states.contains(MaterialState.disabled)) {
-        return colorScheme.onSurface.withOpacity(0.38);
+      if (states.contains(WidgetState.disabled)) {
+        return colorScheme.onSurface.withValues(alpha: 0.38);
       }
       if (states.contains(WidgetState.selected)) {
         return colorScheme.primary;
       }
-      return colorScheme.onSurface.withOpacity(0.6);
+      return colorScheme.onSurface.withValues(alpha: 0.6);
     }),
     checkColor: WidgetStateProperty.all(colorScheme.onPrimary),
-    overlayColor: WidgetStateProperty.all(colorScheme.primary.withOpacity(0.1)),
+    overlayColor: WidgetStateProperty.all(colorScheme.primary.withValues(alpha: 0.1)),
     splashRadius: 20,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(4),
