@@ -104,7 +104,24 @@ create table if not exists public.job_alerts (
 create index if not exists job_alerts_specialization_idx
   on public.job_alerts (specialization) where is_active;
 
+create table if not exists public.products (
+  id bigint generated always as identity primary key,
+  seller_id text not null,
+  name text not null,
+  description text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists products_seller_idx on public.products (seller_id, created_at desc);
+
 alter table public.profiles enable row level security;
+alter table public.products enable row level security;
+
+drop policy if exists products_public_read on public.products;
+create policy products_public_read on public.products for select using (true);
+drop policy if exists products_owner_write on public.products;
+create policy products_owner_write on public.products for all
+  using (seller_id = auth.uid()::text) with check (seller_id = auth.uid()::text);
 alter table public.product_orders enable row level security;
 alter table public.notifications enable row level security;
 alter table public.jobs enable row level security;

@@ -8,6 +8,7 @@ import '../../domain/entities/product_order_entity.dart';
 import '../../domain/repo/products_repo.dart';
 import '../datasources/products_api.dart';
 import '../datasources/supabase_orders_data_source.dart';
+import '../datasources/supabase_products_data_source.dart';
 import '../models/product_model.dart';
 
 @LazySingleton(as: ProductsRepo)
@@ -27,10 +28,18 @@ class ProductsRepoImpl implements ProductsRepo {
     );
   }
 
+  SupabaseProductsDataSource? get _supabaseProducts {
+    if (_supabase == null) return null;
+    return SupabaseProductsDataSource(Supabase.instance.client);
+  }
+
   @override
   Future<ExecuteGuard<List<ProductEntity>>> getProducts(int userId) async {
     try {
-      final res = await api.getProducts(userId);
+      final productsSource = _supabaseProducts;
+      final res = productsSource != null
+          ? await productsSource.getProducts()
+          : await api.getProducts(userId);
       return .success(
         data: res.data.map((e) => _toEntity(e)).toList(),
       );
@@ -42,6 +51,11 @@ class ProductsRepoImpl implements ProductsRepo {
   @override
   Future<ExecuteGuard<void>> addProduct({required String name, String? description}) async {
     try {
+      final productsSource = _supabaseProducts;
+      if (productsSource != null) {
+        await productsSource.addProduct(name: name, description: description);
+        return const .success(data: null);
+      }
       await api.addProduct({'name': name, 'description': description});
       return const .success(data: null);
     } catch (e) {
