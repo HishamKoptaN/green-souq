@@ -23,7 +23,6 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
-import '../../features/auth/auth/data/datasources/auth_api.dart' as _i976;
 import '../../features/auth/auth/data/repo/auth_repo_impl.dart' as _i247;
 import '../../features/auth/auth/domain/repo/auth_repo.dart' as _i610;
 import '../../features/auth/auth/domain/usecases/auth_use_casees.dart' as _i151;
@@ -59,8 +58,6 @@ import '../../features/auth/sign_in/data/strategies/phone_auth_strategy.dart'
 import '../../features/auth/sign_in/domain/use_cases/sign_in_use_cases.dart'
     as _i941;
 import '../../features/auth/sign_in/present/bloc/sign_in_bloc.dart' as _i665;
-import '../../features/auth/sign_up/data/data_sources/sign_up_api.dart'
-    as _i552;
 import '../../features/auth/sign_up/data/repo_impl/sign_up_repo.dart' as _i17;
 import '../../features/auth/sign_up/domain/repo/sign_up_repo.dart' as _i871;
 import '../../features/auth/sign_up/domain/use_cases/sign_up_use_cases.dart'
@@ -392,12 +389,6 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i388.ProductsUseCases>(
     () => _i388.ProductsUseCases(gh<_i482.ProductsRepo>()),
-  );
-  gh.factory<_i552.SignUpApi>(
-    () => _i552.SignUpApi(gh<_i361.Dio>(instanceName: 'authDio')),
-  );
-  gh.singleton<_i976.AuthApi>(
-    () => _i976.AuthApi(gh<_i361.Dio>(instanceName: 'authDio')),
   );
   gh.factory<_i252.SignUpUseCases>(
     () => _i252.SignUpUseCases(gh<_i871.SignUpRepo>()),
