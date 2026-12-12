@@ -9,10 +9,9 @@ import '../../domain/repo/auth_repo.dart';
 @Singleton(as: AuthRepo)
 class AuthRepoImpl implements AuthRepo {
   final AuthStorageService _authStorageService;
+  final GoTrueClient _auth;
 
-  AuthRepoImpl(this._authStorageService);
-
-  GoTrueClient get _auth => Supabase.instance.client.auth;
+  AuthRepoImpl(this._authStorageService, this._auth);
 
   @override
   Future<ExecuteGuard<void>> checkFirebase() => check();
