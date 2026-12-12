@@ -244,14 +244,17 @@ Future<_i174.GetIt> $initGetIt(
     () => _i1026.EmailAndPassword(),
     instanceName: 'email_and_password_auth',
   );
+  gh.singleton<_i610.AuthRepo>(
+    () => _i247.AuthRepoImpl(
+      gh<_i566.AuthStorageService>(),
+      gh<_i454.GoTrueClient>(),
+    ),
+  );
   gh.singleton<_i361.Dio>(() => dioModule.s3Dio(), instanceName: 's3Dio');
   gh.lazySingleton<_i932.LocationRepo>(() => _i479.LocationRepoImpl());
   gh.factory<_i432.AuthStrategy>(
     () => _i282.GoogleAuthStrategy(gh<_i116.GoogleSignIn>()),
     instanceName: 'google_auth',
-  );
-  gh.singleton<_i610.AuthRepo>(
-    () => _i247.AuthRepoImpl(gh<_i566.AuthStorageService>()),
   );
   gh.factory<_i432.AuthStrategy>(
     () => _i251.PhoneAuthStrategy(),
