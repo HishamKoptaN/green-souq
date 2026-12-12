@@ -64,12 +64,18 @@ class DevEnv extends Env {
 
   @override
   String get cloudinaryCloudName {
-    return const String.fromEnvironment('CLOUDINARY_CLOUD_NAME', defaultValue: '');
+    return const String.fromEnvironment(
+      'CLOUDINARY_CLOUD_NAME',
+      defaultValue: 'code16',
+    );
   }
 
   @override
   String get cloudinaryUploadPreset {
-    return const String.fromEnvironment('CLOUDINARY_UPLOAD_PRESET', defaultValue: '');
+    return const String.fromEnvironment(
+      'CLOUDINARY_UPLOAD_PRESET',
+      defaultValue: 'green_souq_unsigned',
+    );
   }
 
   @override
