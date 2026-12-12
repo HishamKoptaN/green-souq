@@ -1,50 +1,56 @@
 import 'package:error_handler/error_handler.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:green/features/posts/posts/data/datasources/posts_api.dart';
-import 'package:green/features/posts/posts/data/models/posts_res_model.dart';
+import 'package:green/features/posts/posts/data/models/create_post_body.dart';
+import 'package:green/features/posts/posts/data/models/toggle_like_req_body.dart';
 import 'package:green/features/posts/posts/data/repo_impl/posts_repo_impl.dart';
-import 'package:green/features/storage/data/repo/storage_repo.dart';
-import 'package:mocktail/mocktail.dart';
-
-class MockPostsApi extends Mock implements PostsApi {}
-
-class MockStorageRepo extends Mock implements StorageRepo {}
 
 void main() {
-  late MockPostsApi api;
-  late MockStorageRepo storage;
+  test('watch emits a seeded empty posts entity', () async {
+    final repo = PostsRepoImpl();
 
-  setUp(() {
-    api = MockPostsApi();
-    storage = MockStorageRepo();
+    final first = await repo.watch().first;
+
+    expect(first.posts, isEmpty);
   });
 
-  test('getPosts pushes mapped posts into the watch stream', () async {
-    when(
-      () => api.getPosts(
-        page: any(named: 'page'),
-        type: any(named: 'type'),
-        userId: any(named: 'userId'),
-      ),
-    ).thenAnswer(
-      (_) async => PostsResModel(
-        posts: const [PostModel(id: 1, type: 'post')],
-      ),
-    );
-
-    final repo = PostsRepoImpl(postsApi: api, storageRepo: storage);
-    final emitted = repo.watch().firstWhere((value) => value.posts.isNotEmpty);
+  test('getPosts fails when Supabase is not configured', () async {
+    final repo = PostsRepoImpl();
 
     final result = await repo.getPosts(page: 1);
-    final value = await emitted;
 
-    expect(value.posts, hasLength(1));
-    expect(value.posts.first.id, 1);
-    result.maybeWhen(
-      success: (_) {},
-      orElse: () {
-        fail('expected success');
-      },
-    );
+    expect(result, isA<Failure<void>>());
   });
+
+  test('createPost fails when Supabase is not configured', () async {
+    final repo = PostsRepoImpl();
+
+    final result = await repo.createPost(
+      createPostReqBody: const CreatePostModel(content: 'مرحبا'),
+    );
+
+    expect(result, isA<Failure<dynamic>>());
+  });
+
+  test('deletePost fails when Supabase is not configured', () async {
+    final repo = PostsRepoImpl();
+
+    final result = await repo.deletePost(id: 1);
+
+    expect(result, isA<Failure<void>>());
+  });
+
+  test(
+    'toggleLike fails and rolls back when Supabase is not configured',
+    () async {
+      final repo = PostsRepoImpl();
+
+      final result = await repo.toggleLike(
+        toggleLikeReqBody: const ToggleLikeReqBody(likeableId: 1),
+      );
+
+      expect(result, isA<Failure<void>>());
+      final current = await repo.watch().first;
+      expect(current.posts, isEmpty);
+    },
+  );
 }
