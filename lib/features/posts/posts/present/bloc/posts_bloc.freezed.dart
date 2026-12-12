@@ -56,7 +56,7 @@ extension PostsEventPatterns on PostsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Watch value)?  watch,TResult Function( _FetchNext value)?  fetchNext,TResult Function( _Refresh value)?  refresh,TResult Function( _UpdateData value)?  updateData,TResult Function( _CreatePost value)?  createPost,TResult Function( _Draft value)?  draft,TResult Function( _SharePost value)?  sharePost,TResult Function( _Report value)?  report,TResult Function( _Hide value)?  hide,TResult Function( _DeletePost value)?  deletePost,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Watch value)?  watch,TResult Function( _FetchNext value)?  fetchNext,TResult Function( _Refresh value)?  refresh,TResult Function( _UpdateData value)?  updateData,TResult Function( _CreatePost value)?  createPost,TResult Function( _Report value)?  report,TResult Function( _Hide value)?  hide,TResult Function( _DeletePost value)?  deletePost,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Watch() when watch != null:
@@ -64,9 +64,7 @@ return watch(_that);case _FetchNext() when fetchNext != null:
 return fetchNext(_that);case _Refresh() when refresh != null:
 return refresh(_that);case _UpdateData() when updateData != null:
 return updateData(_that);case _CreatePost() when createPost != null:
-return createPost(_that);case _Draft() when draft != null:
-return draft(_that);case _SharePost() when sharePost != null:
-return sharePost(_that);case _Report() when report != null:
+return createPost(_that);case _Report() when report != null:
 return report(_that);case _Hide() when hide != null:
 return hide(_that);case _DeletePost() when deletePost != null:
 return deletePost(_that);case _:
@@ -87,7 +85,7 @@ return deletePost(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Watch value)  watch,required TResult Function( _FetchNext value)  fetchNext,required TResult Function( _Refresh value)  refresh,required TResult Function( _UpdateData value)  updateData,required TResult Function( _CreatePost value)  createPost,required TResult Function( _Draft value)  draft,required TResult Function( _SharePost value)  sharePost,required TResult Function( _Report value)  report,required TResult Function( _Hide value)  hide,required TResult Function( _DeletePost value)  deletePost,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Watch value)  watch,required TResult Function( _FetchNext value)  fetchNext,required TResult Function( _Refresh value)  refresh,required TResult Function( _UpdateData value)  updateData,required TResult Function( _CreatePost value)  createPost,required TResult Function( _Report value)  report,required TResult Function( _Hide value)  hide,required TResult Function( _DeletePost value)  deletePost,}){
 final _that = this;
 switch (_that) {
 case _Watch():
@@ -95,9 +93,7 @@ return watch(_that);case _FetchNext():
 return fetchNext(_that);case _Refresh():
 return refresh(_that);case _UpdateData():
 return updateData(_that);case _CreatePost():
-return createPost(_that);case _Draft():
-return draft(_that);case _SharePost():
-return sharePost(_that);case _Report():
+return createPost(_that);case _Report():
 return report(_that);case _Hide():
 return hide(_that);case _DeletePost():
 return deletePost(_that);case _:
@@ -117,7 +113,7 @@ return deletePost(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Watch value)?  watch,TResult? Function( _FetchNext value)?  fetchNext,TResult? Function( _Refresh value)?  refresh,TResult? Function( _UpdateData value)?  updateData,TResult? Function( _CreatePost value)?  createPost,TResult? Function( _Draft value)?  draft,TResult? Function( _SharePost value)?  sharePost,TResult? Function( _Report value)?  report,TResult? Function( _Hide value)?  hide,TResult? Function( _DeletePost value)?  deletePost,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Watch value)?  watch,TResult? Function( _FetchNext value)?  fetchNext,TResult? Function( _Refresh value)?  refresh,TResult? Function( _UpdateData value)?  updateData,TResult? Function( _CreatePost value)?  createPost,TResult? Function( _Report value)?  report,TResult? Function( _Hide value)?  hide,TResult? Function( _DeletePost value)?  deletePost,}){
 final _that = this;
 switch (_that) {
 case _Watch() when watch != null:
@@ -125,9 +121,7 @@ return watch(_that);case _FetchNext() when fetchNext != null:
 return fetchNext(_that);case _Refresh() when refresh != null:
 return refresh(_that);case _UpdateData() when updateData != null:
 return updateData(_that);case _CreatePost() when createPost != null:
-return createPost(_that);case _Draft() when draft != null:
-return draft(_that);case _SharePost() when sharePost != null:
-return sharePost(_that);case _Report() when report != null:
+return createPost(_that);case _Report() when report != null:
 return report(_that);case _Hide() when hide != null:
 return hide(_that);case _DeletePost() when deletePost != null:
 return deletePost(_that);case _:
@@ -147,16 +141,14 @@ return deletePost(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? type,  int? userId)?  watch,TResult Function()?  fetchNext,TResult Function()?  refresh,TResult Function( CreatePostEntity createPost)?  updateData,TResult Function()?  createPost,TResult Function()?  draft,TResult Function( SharePostReqBody sharePostReqBody)?  sharePost,TResult Function( ReportReq reportReq)?  report,TResult Function( HideReq hideReq)?  hide,TResult Function( int id)?  deletePost,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? type,  int? userId)?  watch,TResult Function()?  fetchNext,TResult Function()?  refresh,TResult Function( CreatePostEntity createPost)?  updateData,TResult Function()?  createPost,TResult Function( ReportReq reportReq)?  report,TResult Function( HideReq hideReq)?  hide,TResult Function( int id)?  deletePost,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Watch() when watch != null:
 return watch(_that.type,_that.userId);case _FetchNext() when fetchNext != null:
 return fetchNext();case _Refresh() when refresh != null:
 return refresh();case _UpdateData() when updateData != null:
 return updateData(_that.createPost);case _CreatePost() when createPost != null:
-return createPost();case _Draft() when draft != null:
-return draft();case _SharePost() when sharePost != null:
-return sharePost(_that.sharePostReqBody);case _Report() when report != null:
+return createPost();case _Report() when report != null:
 return report(_that.reportReq);case _Hide() when hide != null:
 return hide(_that.hideReq);case _DeletePost() when deletePost != null:
 return deletePost(_that.id);case _:
@@ -177,16 +169,14 @@ return deletePost(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? type,  int? userId)  watch,required TResult Function()  fetchNext,required TResult Function()  refresh,required TResult Function( CreatePostEntity createPost)  updateData,required TResult Function()  createPost,required TResult Function()  draft,required TResult Function( SharePostReqBody sharePostReqBody)  sharePost,required TResult Function( ReportReq reportReq)  report,required TResult Function( HideReq hideReq)  hide,required TResult Function( int id)  deletePost,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? type,  int? userId)  watch,required TResult Function()  fetchNext,required TResult Function()  refresh,required TResult Function( CreatePostEntity createPost)  updateData,required TResult Function()  createPost,required TResult Function( ReportReq reportReq)  report,required TResult Function( HideReq hideReq)  hide,required TResult Function( int id)  deletePost,}) {final _that = this;
 switch (_that) {
 case _Watch():
 return watch(_that.type,_that.userId);case _FetchNext():
 return fetchNext();case _Refresh():
 return refresh();case _UpdateData():
 return updateData(_that.createPost);case _CreatePost():
-return createPost();case _Draft():
-return draft();case _SharePost():
-return sharePost(_that.sharePostReqBody);case _Report():
+return createPost();case _Report():
 return report(_that.reportReq);case _Hide():
 return hide(_that.hideReq);case _DeletePost():
 return deletePost(_that.id);case _:
@@ -206,16 +196,14 @@ return deletePost(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? type,  int? userId)?  watch,TResult? Function()?  fetchNext,TResult? Function()?  refresh,TResult? Function( CreatePostEntity createPost)?  updateData,TResult? Function()?  createPost,TResult? Function()?  draft,TResult? Function( SharePostReqBody sharePostReqBody)?  sharePost,TResult? Function( ReportReq reportReq)?  report,TResult? Function( HideReq hideReq)?  hide,TResult? Function( int id)?  deletePost,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? type,  int? userId)?  watch,TResult? Function()?  fetchNext,TResult? Function()?  refresh,TResult? Function( CreatePostEntity createPost)?  updateData,TResult? Function()?  createPost,TResult? Function( ReportReq reportReq)?  report,TResult? Function( HideReq hideReq)?  hide,TResult? Function( int id)?  deletePost,}) {final _that = this;
 switch (_that) {
 case _Watch() when watch != null:
 return watch(_that.type,_that.userId);case _FetchNext() when fetchNext != null:
 return fetchNext();case _Refresh() when refresh != null:
 return refresh();case _UpdateData() when updateData != null:
 return updateData(_that.createPost);case _CreatePost() when createPost != null:
-return createPost();case _Draft() when draft != null:
-return draft();case _SharePost() when sharePost != null:
-return sharePost(_that.sharePostReqBody);case _Report() when report != null:
+return createPost();case _Report() when report != null:
 return report(_that.reportReq);case _Hide() when hide != null:
 return hide(_that.hideReq);case _DeletePost() when deletePost != null:
 return deletePost(_that.id);case _:
@@ -468,115 +456,6 @@ String toString() {
 
 
 
-
-/// @nodoc
-
-
-class _Draft implements PostsEvent {
-  const _Draft();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Draft);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'PostsEvent.draft()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class _SharePost implements PostsEvent {
-  const _SharePost({required this.sharePostReqBody});
-  
-
- final  SharePostReqBody sharePostReqBody;
-
-/// Create a copy of PostsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$SharePostCopyWith<_SharePost> get copyWith => __$SharePostCopyWithImpl<_SharePost>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharePost&&(identical(other.sharePostReqBody, sharePostReqBody) || other.sharePostReqBody == sharePostReqBody));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,sharePostReqBody);
-}
-
-@override
-String toString() {
-    return 'PostsEvent.sharePost(sharePostReqBody: $sharePostReqBody)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$SharePostCopyWith<$Res> implements $PostsEventCopyWith<$Res> {
-  factory _$SharePostCopyWith(_SharePost value, $Res Function(_SharePost) _then) = __$SharePostCopyWithImpl;
-@useResult
-$Res call({
- SharePostReqBody sharePostReqBody
-});
-
-
-$SharePostReqBodyCopyWith<$Res> get sharePostReqBody;
-
-}
-/// @nodoc
-class __$SharePostCopyWithImpl<$Res>
-    implements _$SharePostCopyWith<$Res> {
-  __$SharePostCopyWithImpl(this._self, this._then);
-
-  final _SharePost _self;
-  final $Res Function(_SharePost) _then;
-
-/// Create a copy of PostsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? sharePostReqBody = null,}) {
-  return _then(_SharePost(
-sharePostReqBody: null == sharePostReqBody ? _self.sharePostReqBody : sharePostReqBody // ignore: cast_nullable_to_non_nullable
-as SharePostReqBody,
-  ));
-}
-
-/// Create a copy of PostsEvent
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$SharePostReqBodyCopyWith<$Res> get sharePostReqBody {
-  
-  return $SharePostReqBodyCopyWith<$Res>(_self.sharePostReqBody, (value) {
-    return _then(_self.copyWith(sharePostReqBody: value));
-  });
-}
-}
 
 /// @nodoc
 
