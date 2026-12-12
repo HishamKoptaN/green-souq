@@ -28,62 +28,60 @@ class PickLocationView extends StatelessWidget {
             });
             return Scaffold(
               appBar: AppBar(title: const TrText('اختر موقع التوزيع')),
-              body: Expanded(
-                child: Stack(
-                  children: [
-                    FlutterMap(
-                      mapController: _mapController,
-                      options: MapOptions(
-                        initialCenter: st.selectedPoint,
-                        initialZoom: 13.0,
-                        onTap: (tapPosition, point) {
-                          getIt<LocationBloc>().add(.selectPoint(point: point));
-                        },
+              body: Stack(
+                children: [
+                  FlutterMap(
+                    mapController: _mapController,
+                    options: MapOptions(
+                      initialCenter: st.selectedPoint,
+                      initialZoom: 13.0,
+                      onTap: (tapPosition, point) {
+                        getIt<LocationBloc>().add(.selectPoint(point: point));
+                      },
+                    ),
+                    children: [
+                      TileLayer(
+                        urlTemplate:
+                            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                        userAgentPackageName: 'com.muein.orders',
                       ),
-                      children: [
-                        TileLayer(
-                          urlTemplate:
-                              'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                          userAgentPackageName: 'com.muein.orders',
-                        ),
-                        MarkerLayer(
-                          markers: [
-                            Marker(
-                              point: st.selectedPoint,
-                              width: 80.r,
-                              height: 80.r,
-                              child: Icon(
-                                Icons.location_on,
-                                color: c.colorScheme.error,
-                                size: 40.r,
+                      MarkerLayer(
+                        markers: [
+                          Marker(
+                            point: st.selectedPoint,
+                            width: 80.r,
+                            height: 80.r,
+                            child: Icon(
+                              Icons.location_on,
+                              color: c.colorScheme.error,
+                              size: 40.r,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  if (st.loading)
+                    Container(
+                      color: c.colorScheme.scrim.withValues(alpha: 0.54),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: .center,
+                          children: [
+                            CircularProgressIndicator(
+                              color: c.colorScheme.surface,
+                            ),
+                            Text(
+                              'جاري تحديد موقعك...',
+                              style: context.textTheme.titleMedium?.copyWith(
+                                fontWeight: .bold,
                               ),
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                    if (st.loading)
-                      Container(
-                        color: c.colorScheme.scrim.withValues(alpha: 0.54),
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: .center,
-                            children: [
-                              CircularProgressIndicator(
-                                color: c.colorScheme.surface,
-                              ),
-                              Text(
-                                'جاري تحديد موقعك...',
-                                style: context.textTheme.titleMedium?.copyWith(
-                                  fontWeight: .bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
               floatingActionButton: FloatingActionButton.small(
                 onPressed: () {
