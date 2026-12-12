@@ -30,8 +30,21 @@
 ## ملاحظة تنفيذية — تدوير Personal Access Token
 
 - دُوِّر توكن الوصول الشخصي بعد ظهوره في المحادثة: أُلغي التوكن المكشوف (`main`) وتوكن وسيط ناقص النطاق.
-- التوكن الحالي بنطاق المنظمة (`opencode-mcp-org`، وصول كامل، ينتهي 18 Dec 2026) ويُخزَّن محلياً فقط في `~/.config/opencode/secrets/` بصلاحيات 600، ولا يُكتب في أي مستودع.
+- التوكن الحالي بنطاق المنظمة (`opencode-mcp-renewed`، وصول كامل، ينتهي 12 Mar 2027) ويُخزَّن محلياً فقط في `~/.config/opencode/secrets/` بصلاحيات 600، ولا يُكتب في أي مستودع؛ التوكن القديم (`opencode-mcp-org`) حُذف نهائياً.
 - يُستخدم التوكن عبر MCP كترويسة `Authorization` (بدون OAuth/متصفح) وعبر Management API عند الحاجة.
+
+## ملاحظة تنفيذية — الدخول عبر Google (OAuth)
+
+- **المصدر:** Supabase Auth هو الذي يتحقق من هوية Google، سواء عبر `signInWithOAuth` على الويب أو `signInWithIdToken` على الأجهزة (`google_sign_in` الأصلي).
+- **الإعداد الإلزامي على كل مشروع Supabase (dev وprod):**
+  1. تفعيل مزوّد `Google` في `Authentication → Sign In / Providers` وإدخال Client ID وClient Secret الخاص بالبيئة. Client ID يؤخذ من `DevEnv.clientId` / `ProdEnv.clientId` والسرّ من Google Cloud Console فقط — **لا يُكتب في المستودع ولا في ملفات `.env`**.
+  2. تفعيل `Skip nonce checks` لأن مكتبة `google_sign_in` لا تمرّر nonce عند استخدام مسار ID token على الأجهزة.
+  3. `Site URL` = رابط التطبيق المنشور (`https://greensoouq-dev.web.app` / `https://green-soouq.web.app`)، مع إضافة الرابط نفسه بنمط `https://…/**` إلى `Redirect URLs`.
+- **إعداد Google Cloud المقابل:** في عميل الويب من نوع Web application تُسجَّل عناوين:
+  - `https://<project-ref>.supabase.co/auth/v1/callback` كـ Authorized redirect URI.
+  - رابط التطبيق المنشور كـ Authorized JavaScript origin.
+- **خطأ متوقع عند غياب الإعداد:** `{ "code": 400, "error_code": "validation_failed", "msg": "Unsupported provider: provider is not enabled" }` من `/auth/v1/authorize` يعني أن المزوّد غير مُفعّل في Supabase؛ و`redirect_uri_mismatch` من Google يعني أن callback غير مسجّل في عميل Google.
+- **التدوير:** عند فقدان سرّ Google (الكونسول لا يعرض الأسرار القديمة) يُنشأ سرّ جديد، يُحدَّث في Supabase، ثم يُعطَّل ويُحذف السرّ القديم بعد التحقق من عمل المسار الجديد. الكود يمرّر `redirectTo` صريحاً من البيئة (`oauthRedirectUrl`) حتى لا يعتمد على `Site URL` وحده.
 
 ## المرجع
 
