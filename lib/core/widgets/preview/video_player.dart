@@ -18,7 +18,7 @@ class _VideoPlayerViewState extends State<VideoPlayerView> {
   @override
   void initState() {
     super.initState();
-    _controller = .network(widget.videoUrl)
+    _controller = .networkUrl(Uri.parse(widget.videoUrl))
       ..initialize().then((_) {
         _controller.play();
         setState(() {});

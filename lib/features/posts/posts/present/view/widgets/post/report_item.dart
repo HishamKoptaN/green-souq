@@ -38,11 +38,10 @@ class ReportItem extends StatelessWidget {
                 style: tt.bodyMedium?.copyWith(color: cs.onSurface),
               ),
             ),
-            Radio<String>(
-              value: value,
+            RadioGroup<String>(
               groupValue: groupValue,
               onChanged: onChanged,
-              activeColor: cs.primary,
+              child: Radio<String>(value: value, activeColor: cs.primary),
             ),
           ],
         ),
