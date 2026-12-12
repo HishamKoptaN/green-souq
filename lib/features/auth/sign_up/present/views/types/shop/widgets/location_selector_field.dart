@@ -82,8 +82,9 @@ class _LocationSelectorFieldState extends State<LocationSelectorField> {
           child: _isLoadingGovernorates
               ? const Center(child: CircularProgressIndicator())
               : DropdownButtonFormField<String>(
+                  key: ValueKey(_selectedGovernorate),
                   decoration: const InputDecoration(labelText: 'المحافظة'),
-                  value: _selectedGovernorate,
+                  initialValue: _selectedGovernorate,
                   isExpanded: true,
                   items: _governorates
                       .map((e) => DropdownMenuItem(value: e, child: Text(e)))
@@ -104,8 +105,9 @@ class _LocationSelectorFieldState extends State<LocationSelectorField> {
           child: _isLoadingDistricts
               ? const Center(child: CircularProgressIndicator())
               : DropdownButtonFormField<String>(
+                  key: ValueKey(_selectedDistrict),
                   decoration: const InputDecoration(labelText: 'المركز'),
-                  value: _selectedDistrict,
+                  initialValue: _selectedDistrict,
                   isExpanded: true,
                   items: _districts
                       .map((e) => DropdownMenuItem(value: e, child: Text(e)))

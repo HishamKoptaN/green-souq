@@ -33,7 +33,7 @@ void main({String? initialLocation}) {
         if (SupabaseConfig.hasCredentials) {
           await Supabase.initialize(
             url: SupabaseConfig.url,
-            anonKey: SupabaseConfig.anonKey,
+            publishableKey: SupabaseConfig.anonKey,
           );
         }
         await configureDependencies(environment: EnvConfig.config.envName);

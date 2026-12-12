@@ -83,7 +83,7 @@ class DevEnv extends Env {
     return const String.fromEnvironment(
       'SUPABASE_ANON_KEY',
       defaultValue:
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94eWxydGFhaW9sbHNzY2xvaWZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NjY1MTksImV4cCI6MjExMjM0MjUxOX0.6O899mpsjHt2jrfBOEPDrzGpUvxP_olxaBpzISGuekU',
+          'sb_publishable_wB0xExtIAKHl1BvIxvR-hA_E0nldSwp',
     );
   }
 }

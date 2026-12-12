@@ -62,7 +62,6 @@ class ChangePassBloc extends Bloc<ChangePassEvent, ChangePassState> {
     required Emitter<ChangePassState> emit,
     required _Loaded state,
     ChangePasswordReqEntity? changePasswordReq,
-    FormzSubmissionStatus? formzSubmissionStatus,
   }) {
     final req = changePasswordReq ?? state.changePasswordReq;
     emit(

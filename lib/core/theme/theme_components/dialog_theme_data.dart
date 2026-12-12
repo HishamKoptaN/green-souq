@@ -15,7 +15,7 @@ DialogThemeData dialogThemeData({
       fontWeight: FontWeight.bold,
     ),
     contentTextStyle: textTheme.bodyLarge?.copyWith(
-      color: colorScheme.onSurface.withOpacity(0.85),
+      color: colorScheme.onSurface.withValues(alpha: 0.85),
     ),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
