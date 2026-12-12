@@ -44,7 +44,6 @@ import '../../features/auth/forgot_password/domain/usecases/send_pass_reset_emai
     as _i629;
 import '../../features/auth/forgot_password/present/bloc/forgot_pass_bloc.dart'
     as _i154;
-import '../../features/auth/sign_in/data/datasources/sign_in_api.dart' as _i804;
 import '../../features/auth/sign_in/data/factories/auth_strategy_factory.dart'
     as _i257;
 import '../../features/auth/sign_in/data/strategies/anonymous_strategy.dart'
@@ -393,9 +392,6 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i388.ProductsUseCases>(
     () => _i388.ProductsUseCases(gh<_i482.ProductsRepo>()),
-  );
-  gh.factory<_i804.SignInApi>(
-    () => _i804.SignInApi(gh<_i361.Dio>(instanceName: 'authDio')),
   );
   gh.factory<_i552.SignUpApi>(
     () => _i552.SignUpApi(gh<_i361.Dio>(instanceName: 'authDio')),
