@@ -8,6 +8,9 @@ abstract class Env {
   String get envName;
   String get clientId;
   String get serverClientId;
+
+  /// الرابط الذي يعود إليه المستخدم بعد الدخول عبر Google OAuth على الويب.
+  String get oauthRedirectUrl;
   String get webVapidKey;
   String get supabaseUrl;
   String get supabaseAnonKey;

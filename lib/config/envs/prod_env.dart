@@ -30,6 +30,15 @@ class ProdEnv extends Env {
   }
 
   @override
+  @override
+  String get oauthRedirectUrl {
+    return const String.fromEnvironment(
+      'OAUTH_REDIRECT_URL',
+      defaultValue: 'https://green-soouq.web.app/',
+    );
+  }
+
+  @override
   String get clientId {
     return '414244773229-kpqi8s9fc2iab3pmu44413tcudcr6fut.apps.googleusercontent.com';
   }
@@ -51,8 +60,7 @@ class ProdEnv extends Env {
   String get supabaseAnonKey {
     return const String.fromEnvironment(
       'SUPABASE_ANON_KEY',
-      defaultValue:
-          'sb_publishable_vYdUrvZRCEA5AuOiO_u8TQ_0U2xyTg_',
+      defaultValue: 'sb_publishable_vYdUrvZRCEA5AuOiO_u8TQ_0U2xyTg_',
     );
   }
 
