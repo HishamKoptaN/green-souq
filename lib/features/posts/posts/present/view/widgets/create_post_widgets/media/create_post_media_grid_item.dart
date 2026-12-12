@@ -6,6 +6,7 @@ import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/core/widgets/custom_image.dart';
 import 'package:green/features/posts/posts/domain/entities/create_post_entity.dart';
 import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
+
 import 'create_post_media_utils.dart';
 
 class GreenCreatePostMediaGridItem extends StatelessWidget {
@@ -22,20 +23,20 @@ class GreenCreatePostMediaGridItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final file = createPost.mediaFiles?[index];
+    final files = createPost.mediaFiles;
+    final file = (files != null && index >= 0 && index < files.length)
+        ? files[index]
+        : null;
     if (file == null) return const SizedBox.shrink();
 
     final isVideo = isVideoFile(file);
 
     void removeFile() {
-      final updatedList = List<XFile>.from(
-        createPost.mediaFiles ?? [],
-      )..removeAt(index);
+      final updatedList = List<XFile>.from(createPost.mediaFiles ?? [])
+        ..removeAt(index);
       getIt<PostsBloc>().add(
         PostsEvent.updateData(
-          createPost: createPost.copyWith(
-            mediaFiles: updatedList,
-          ),
+          createPost: createPost.copyWith(mediaFiles: updatedList),
         ),
       );
     }
@@ -53,8 +54,9 @@ class GreenCreatePostMediaGridItem extends StatelessWidget {
                   height: 32.r,
                   width: 32.r,
                   decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerLowest
-                        .withValues(alpha: 0.9),
+                    color: colorScheme.surfaceContainerLowest.withValues(
+                      alpha: 0.9,
+                    ),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -75,9 +77,7 @@ class GreenCreatePostMediaGridItem extends StatelessWidget {
                 width: 24.r,
                 height: 24.r,
                 decoration: BoxDecoration(
-                  color: colorScheme.inverseSurface.withValues(
-                    alpha: 0.75,
-                  ),
+                  color: colorScheme.inverseSurface.withValues(alpha: 0.75),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -94,9 +94,7 @@ class GreenCreatePostMediaGridItem extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 6.w),
               decoration: BoxDecoration(
-                color: colorScheme.inverseSurface.withValues(
-                  alpha: 0.7,
-                ),
+                color: colorScheme.inverseSurface.withValues(alpha: 0.7),
                 borderRadius: BorderRadius.circular(4.r),
               ),
               child: Row(
@@ -137,9 +135,7 @@ class GreenCreatePostMediaGridItem extends StatelessWidget {
               height: 24.r,
               width: 24.r,
               decoration: BoxDecoration(
-                color: colorScheme.inverseSurface.withValues(
-                  alpha: 0.75,
-                ),
+                color: colorScheme.inverseSurface.withValues(alpha: 0.75),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -161,11 +157,7 @@ class GreenCreatePostMediaGridItem extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.image,
-                  size: 12.r,
-                  color: colorScheme.onPrimary,
-                ),
+                Icon(Icons.image, size: 12.r, color: colorScheme.onPrimary),
                 SizedBox(width: 2.w),
                 Text(
                   'صورة',
