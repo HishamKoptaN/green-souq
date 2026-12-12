@@ -18,8 +18,7 @@ class DevEnv extends Env {
   String get baseUrl {
     return const String.fromEnvironment(
       'DEV_API_URL',
-      defaultValue:
-          'https://europe-west1-greensouq-dev.cloudfunctions.net/api',
+      defaultValue: 'https://europe-west1-greensouq-dev.cloudfunctions.net/api',
     );
   }
 
@@ -31,6 +30,15 @@ class DevEnv extends Env {
   @override
   String get userBaseUrl {
     return '$baseUrl/user/';
+  }
+
+  @override
+  @override
+  String get oauthRedirectUrl {
+    return const String.fromEnvironment(
+      'OAUTH_REDIRECT_URL',
+      defaultValue: 'https://greensoouq-dev.web.app/',
+    );
   }
 
   @override
@@ -82,8 +90,7 @@ class DevEnv extends Env {
   String get supabaseAnonKey {
     return const String.fromEnvironment(
       'SUPABASE_ANON_KEY',
-      defaultValue:
-          'sb_publishable_wB0xExtIAKHl1BvIxvR-hA_E0nldSwp',
+      defaultValue: 'sb_publishable_wB0xExtIAKHl1BvIxvR-hA_E0nldSwp',
     );
   }
 }
