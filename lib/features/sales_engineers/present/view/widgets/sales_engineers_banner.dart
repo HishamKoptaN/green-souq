@@ -197,7 +197,7 @@ class _MetricChip extends StatelessWidget {
   final Widget icon;
   final String text;
 
-  const _MetricChip({super.key, required this.icon, required this.text});
+  const _MetricChip({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
