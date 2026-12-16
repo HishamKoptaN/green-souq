@@ -86,11 +86,12 @@ class _InstructionsViewState extends State<InstructionsView> {
                         itemCount: pages.length,
                         itemBuilder: (context, index) {
                           final page = pages[index];
+                          final locale = Localizations.localeOf(context).languageCode;
                           return Column(
                             mainAxisAlignment: .start,
                             children: [
                               Image.asset(
-                                page.imagePath,
+                                page.imagePathFor(locale),
                                 fit: .contain,
                                 height: 180.h,
                                 width: 260.w,
@@ -105,16 +106,18 @@ class _InstructionsViewState extends State<InstructionsView> {
                                   color: context.colorScheme.onPrimary,
                                 ),
                               ),
-                              Gap(12.h),
-                              TrText(
-                                page.description,
-                                textAlign: .center,
-                                overflow: .visible,
-                                softWrap: true,
-                                style: context.textTheme.bodyMedium?.copyWith(
-                                  color: context.colorScheme.onPrimary,
+                              if (page.description != null) ...[
+                                Gap(12.h),
+                                TrText(
+                                  page.description!,
+                                  textAlign: .center,
+                                  overflow: .visible,
+                                  softWrap: true,
+                                  style: context.textTheme.bodyMedium?.copyWith(
+                                    color: context.colorScheme.onPrimary,
+                                  ),
                                 ),
-                              ),
+                              ],
                             ],
                           );
                         },
