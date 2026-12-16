@@ -43,6 +43,7 @@ class InstructionsBloc extends Bloc<InstructionsEvent, InstructionsState> {
             imagePath: slide.imagePath,
             englishImagePath: slide.englishImagePath,
             title: slide.title,
+            description: slide.description,
           ),
         )
         .toList();
