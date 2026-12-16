@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../features/app_install/present/views/app_install_view.dart';
 
 import '../../../core/widgets/coming_soon_modal.dart';
+import '../../../features/notifications/present/view/notifications_view.dart';
 import '../service_tile.dart';
 import 'products_tile.dart';
 import 'support/support_tiles.dart';
@@ -63,10 +64,8 @@ class DrawerMenuList extends StatelessWidget {
             title: 'الإشعارات والتنبيهات',
             hasRedDot: true,
             onTap: () {
-              openComingSoonModal(
-                title: 'الإشعارات',
-                desc: 'تنبيهات فورية بخصوص شحناتك وعقودك.',
-              );
+              Navigator.of(context).pop();
+              context.push('/${NotificationsView.routeName}');
             },
           ),
           ServiceTile(
