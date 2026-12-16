@@ -8,6 +8,7 @@ abstract class OnboardingSlideEntity with _$OnboardingSlideEntity {
     required String imagePath,
     required String title,
     String? englishImagePath,
+    String? description,
   }) = _OnboardingSlideEntity;
 
   const OnboardingSlideEntity._();

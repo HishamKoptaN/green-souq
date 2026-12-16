@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OnboardingSlideEntity {
 
- String get imagePath; String get title; String? get englishImagePath;
+ String get imagePath; String get title; String? get englishImagePath; String? get description;
 /// Create a copy of OnboardingSlideEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $OnboardingSlideEntityCopyWith<OnboardingSlideEntity> get copyWith => _$Onboardi
 @override
 bool operator ==(Object other) {
   final _this = this as OnboardingSlideEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingSlideEntity&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.englishImagePath, _this.englishImagePath) || other.englishImagePath == _this.englishImagePath));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingSlideEntity&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.englishImagePath, _this.englishImagePath) || other.englishImagePath == _this.englishImagePath)&&(identical(other.description, _this.description) || other.description == _this.description));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OnboardingSlideEntity;
-  return Object.hash(runtimeType,_this.imagePath,_this.title,_this.englishImagePath);
+  return Object.hash(runtimeType,_this.imagePath,_this.title,_this.englishImagePath,_this.description);
 }
 
 @override
 String toString() {
   final _this = this as OnboardingSlideEntity;
-  return 'OnboardingSlideEntity(imagePath: ${_this.imagePath}, title: ${_this.title}, englishImagePath: ${_this.englishImagePath})';
+  return 'OnboardingSlideEntity(imagePath: ${_this.imagePath}, title: ${_this.title}, englishImagePath: ${_this.englishImagePath}, description: ${_this.description})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $OnboardingSlideEntityCopyWith<$Res>  {
   factory $OnboardingSlideEntityCopyWith(OnboardingSlideEntity value, $Res Function(OnboardingSlideEntity) _then) = _$OnboardingSlideEntityCopyWithImpl;
 @useResult
 $Res call({
- String imagePath, String title, String? englishImagePath
+ String imagePath, String title, String? englishImagePath, String? description
 });
 
 
@@ -68,11 +68,12 @@ class _$OnboardingSlideEntityCopyWithImpl<$Res>
 
 /// Create a copy of OnboardingSlideEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? imagePath = null,Object? title = null,Object? englishImagePath = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? imagePath = null,Object? title = null,Object? englishImagePath = freezed,Object? description = freezed,}) {
   return _then(OnboardingSlideEntity(
 imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,englishImagePath: freezed == englishImagePath ? _self.englishImagePath : englishImagePath // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String imagePath,  String title,  String? englishImagePath)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String imagePath,  String title,  String? englishImagePath,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnboardingSlideEntity() when $default != null:
-return $default(_that.imagePath,_that.title,_that.englishImagePath);case _:
+return $default(_that.imagePath,_that.title,_that.englishImagePath,_that.description);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.imagePath,_that.title,_that.englishImagePath);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String imagePath,  String title,  String? englishImagePath)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String imagePath,  String title,  String? englishImagePath,  String? description)  $default,) {final _that = this;
 switch (_that) {
 case _OnboardingSlideEntity():
-return $default(_that.imagePath,_that.title,_that.englishImagePath);case _:
+return $default(_that.imagePath,_that.title,_that.englishImagePath,_that.description);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.imagePath,_that.title,_that.englishImagePath);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String imagePath,  String title,  String? englishImagePath)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String imagePath,  String title,  String? englishImagePath,  String? description)?  $default,) {final _that = this;
 switch (_that) {
 case _OnboardingSlideEntity() when $default != null:
-return $default(_that.imagePath,_that.title,_that.englishImagePath);case _:
+return $default(_that.imagePath,_that.title,_that.englishImagePath,_that.description);case _:
   return null;
 
 }
@@ -214,12 +215,13 @@ return $default(_that.imagePath,_that.title,_that.englishImagePath);case _:
 
 
 class _OnboardingSlideEntity extends OnboardingSlideEntity {
-  const _OnboardingSlideEntity({required this.imagePath, required this.title, this.englishImagePath}): super._();
+  const _OnboardingSlideEntity({required this.imagePath, required this.title, this.englishImagePath, this.description}): super._();
   
 
 @override final  String imagePath;
 @override final  String title;
 @override final  String? englishImagePath;
+@override final  String? description;
 
 /// Create a copy of OnboardingSlideEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$OnboardingSlideEntityCopyWith<_OnboardingSlideEntity> get copyWith => __$Onboa
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingSlideEntity&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.title, title) || other.title == title)&&(identical(other.englishImagePath, englishImagePath) || other.englishImagePath == englishImagePath));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingSlideEntity&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.title, title) || other.title == title)&&(identical(other.englishImagePath, englishImagePath) || other.englishImagePath == englishImagePath)&&(identical(other.description, description) || other.description == description));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,imagePath,title,englishImagePath);
+    return Object.hash(runtimeType,imagePath,title,englishImagePath,description);
 }
 
 @override
 String toString() {
-    return 'OnboardingSlideEntity(imagePath: $imagePath, title: $title, englishImagePath: $englishImagePath)';
+    return 'OnboardingSlideEntity(imagePath: $imagePath, title: $title, englishImagePath: $englishImagePath, description: $description)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$OnboardingSlideEntityCopyWith<$Res> implements $Onboardin
   factory _$OnboardingSlideEntityCopyWith(_OnboardingSlideEntity value, $Res Function(_OnboardingSlideEntity) _then) = __$OnboardingSlideEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String imagePath, String title, String? englishImagePath
+ String imagePath, String title, String? englishImagePath, String? description
 });
 
 
@@ -270,11 +272,12 @@ class __$OnboardingSlideEntityCopyWithImpl<$Res>
 
 /// Create a copy of OnboardingSlideEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? imagePath = null,Object? title = null,Object? englishImagePath = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? imagePath = null,Object? title = null,Object? englishImagePath = freezed,Object? description = freezed,}) {
   return _then(_OnboardingSlideEntity(
 imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,englishImagePath: freezed == englishImagePath ? _self.englishImagePath : englishImagePath // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
