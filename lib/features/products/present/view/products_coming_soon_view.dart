@@ -11,15 +11,19 @@ import '../bloc/products_bloc.dart';
 import 'widgets/add_product_dialog.dart';
 
 /// منتجات مهندس المبيعات التي يوزعها، بدون عرض أسعار.
-class ProductsComingSoonView extends StatefulWidget {
-  const ProductsComingSoonView({super.key});
-  static const String routeName = 'products-coming-soon';
+class ProductsView extends StatefulWidget {
+  const ProductsView({super.key});
+  static const String routeName = 'products';
+  static const String legacyRouteName = 'products-coming-soon';
 
   @override
-  State<ProductsComingSoonView> createState() => _ProductsComingSoonViewState();
+  State<ProductsView> createState() => _ProductsViewState();
 }
 
-class _ProductsComingSoonViewState extends State<ProductsComingSoonView> {
+@Deprecated('Use ProductsView')
+typedef ProductsComingSoonView = ProductsView;
+
+class _ProductsViewState extends State<ProductsView> {
   int? _userId;
 
   @override
