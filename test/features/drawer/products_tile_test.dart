@@ -26,7 +26,7 @@ void main() {
           },
         ),
         GoRoute(
-          path: '/${ProductsComingSoonView.routeName}',
+          path: '/${ProductsView.routeName}',
           builder: (context, state) {
             return const Scaffold(
               body: Center(child: Text('products-page')),

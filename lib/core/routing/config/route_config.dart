@@ -50,6 +50,13 @@ abstract class RouteConfig {
           return const DeleteAccountView();
         },
       ),
+      GoRoute(
+        path: '/${ProductsView.legacyRouteName}',
+        name: ProductsView.legacyRouteName,
+        redirect: (context, state) {
+          return '/${ProductsView.routeName}';
+        },
+      ),
       goRoute(
         routeName: AppInstallView.routeName,
         builder: (context, state) {
@@ -194,9 +201,9 @@ abstract class RouteConfig {
           StatefulShellBranch(
             routes: [
               goRoute(
-                routeName: ProductsComingSoonView.routeName,
+                routeName: ProductsView.routeName,
                 builder: (context, state) {
-                  return const ProductsComingSoonView();
+                  return const ProductsView();
                 },
               ),
             ],
@@ -294,3 +301,4 @@ abstract class RouteConfig {
     return routes;
   }
 }
+
