@@ -5,6 +5,7 @@ import '../../../features/app_install/present/views/app_install_view.dart';
 
 import '../../../core/widgets/coming_soon_modal.dart';
 import '../service_tile.dart';
+import 'products_tile.dart';
 import 'support/support_tiles.dart';
 import 'theme_mode_tile.dart';
 
@@ -16,17 +17,7 @@ class DrawerMenuList extends StatelessWidget {
     {
       return Column(
         children: [
-          ServiceTile(
-            icon: Icons.eco,
-            title: 'المنتجات',
-            badgeText: 'قريبا',
-            onTap: () {
-              openComingSoonModal(
-                title: 'المنتجات',
-                desc: 'نعمل حالياً على إطلاق نظام رقمي متكامل لإدارة وعرض المنتجات.',
-              );
-            },
-          ),
+          const ProductsTile(),
           ServiceTile(
             icon: Icons.receipt_long,
             title: 'الطلبيات',
