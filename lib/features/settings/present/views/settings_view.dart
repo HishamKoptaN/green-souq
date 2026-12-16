@@ -19,6 +19,7 @@ import '../../../legal/present/views/delete_account_view.dart';
 import '../../../legal/present/views/privacy_policy_view.dart';
 import '../../../../core/language/view/select_language.dart';
 import '../../../notifications/present/view/notifications_view.dart';
+import '../widgets/replay_onboarding_tile.dart';
 import 'mfa_view.dart';
 
 /// شاشة الإعدادات: تفضيلات التطبيق، الإشعارات، الأمان والخصوصية.
@@ -138,6 +139,8 @@ class SettingsView extends StatelessWidget {
               );
             },
           ),
+          _sectionTitle(context, 'المساعدة'),
+          const ReplayOnboardingTile(),
           Padding(
             padding: .symmetric(horizontal: 16.w, vertical: 16.h),
             child: OutlinedButton.icon(

@@ -15,8 +15,11 @@ class _MockAuthBloc extends Mock implements AuthBloc {}
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    const MethodChannel('plugins.flutter.io/path_provider')
-        .setMockMethodCallHandler((_) async => '/tmp/hydrated_settings');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => '/tmp/hydrated_settings',
+        );
     HydratedBloc.storage = await HydratedStorage.build(
       storageDirectory: HydratedStorageDirectory(
         (await getTemporaryDirectory()).path,
@@ -44,6 +47,9 @@ void main() {
     expect(find.text('الجلسات النشطة'), findsOneWidget);
     expect(find.text('الجلسة الحالية'), findsOneWidget);
     expect(find.text('إنهاء الجلسات الأخرى'), findsOneWidget);
+    expect(find.text('المساعدة'), findsOneWidget);
+    expect(find.text('إعادة عرض الإرشادات'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('تسجيل الخروج'), 200);
     expect(find.text('تسجيل الخروج'), findsOneWidget);
   });
 }
