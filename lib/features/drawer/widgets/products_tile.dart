@@ -16,7 +16,7 @@ class ProductsTile extends StatelessWidget {
       title: 'المنتجات',
       onTap: () {
         Navigator.of(context).pop();
-        context.go('/${ProductsComingSoonView.routeName}');
+        context.go('/${ProductsView.routeName}');
       },
     );
   }

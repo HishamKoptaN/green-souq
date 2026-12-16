@@ -74,7 +74,7 @@ void main() {
             _branch('/shops'),
             _branch('/engineers'),
             _branch('/jobs'),
-            _branch('/products-coming-soon'),
+            _branch('/products'),
             _branch('/profile'),
             _branch('/settings'),
           ],
