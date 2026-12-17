@@ -10,6 +10,7 @@ import 'package:green/features/profile/present/views/edited_profile/edit_profile
 import '../../../../../../core/theme/extensions/theme_ext.dart';
 import '../../../../../../core/widgets/forms/translated_text.dart';
 import '../../../../domain/entities/profile_entity.dart';
+import '../../../../../auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import '../../edited_profile/widgets/profile_metrics_widget.dart';
 import 'profile_avatar_image.dart';
 
@@ -48,23 +49,23 @@ class ProfileHeaderCard extends StatelessWidget {
                 ),
             ],
           ),
-          // Gap(6.h),
-          //Container(
-          //  padding: .symmetric(horizontal: 10.w, vertical: 4.h),
-          //  decoration: BoxDecoration(
-          //    color: context.colorScheme.primaryContainer.withValues(
-          //      alpha: .15,
-          //    ),
-          //    borderRadius: .circular(9999.r),
-          //  ),
-          //  child: Text(
-          //    'مستشار وقاية وتوزيع مستلزمات زراعية',
-          //    style: context.textTheme.bodySmall?.copyWith(
-          //      color: context.colorScheme.primary,
-          //      fontWeight: .w600,
-          //    ),
-          //  ),
-          //),
+          if (profile.userType != null) ...[
+            Gap(6.h),
+            Container(
+              padding: .symmetric(horizontal: 10.w, vertical: 4.h),
+              decoration: BoxDecoration(
+                color: context.colorScheme.primaryContainer.withValues(alpha: .15),
+                borderRadius: .circular(9999.r),
+              ),
+              child: TrText(
+                profile.userType!.labelAr,
+                style: context.textTheme.bodySmall?.copyWith(
+                  color: context.colorScheme.primary,
+                  fontWeight: .w600,
+                ),
+              ),
+            ),
+          ],
           Gap(8.h),
           Text(
             profile.bio ?? '',
