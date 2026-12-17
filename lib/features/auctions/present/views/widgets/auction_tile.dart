@@ -43,12 +43,11 @@ class AuctionTile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   if (isOwner)
-                    TextButton(
-                      onPressed: () => _close(context),
-                      child: const TrText('إغلاق المزاد'),
-                    ),
-                  SizedBox(width: 8.w),
-                  FilledButton.tonal(onPressed: () => _bid(context), child: const TrText('قدّم عرض')),
+                    TextButton(onPressed: () => _close(context), child: const TrText('إغلاق المزاد')),
+                  if (!isOwner) ...[
+                    SizedBox(width: 8.w),
+                    FilledButton.tonal(onPressed: () => _bid(context), child: const TrText('قدّم عرض')),
+                  ],
                 ],
               ),
             ],
@@ -83,26 +82,36 @@ class AuctionTile extends StatelessWidget {
 
   Future<void> _bid(BuildContext context) async {
     final controller = TextEditingController(text: (auction.currentPrice + 1).toStringAsFixed(0));
+    String? error;
     final amount = await showDialog<double>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const TrText('قدّم عرض'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'قيمة العرض'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const TrText('إلغاء')),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, double.tryParse(controller.text.trim())),
-            child: const TrText('تأكيد'),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          title: const TrText('قدّم عرض'),
+          content: TextField(
+            controller: controller,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(labelText: 'قيمة العرض', errorText: error),
           ),
-        ],
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const TrText('إلغاء')),
+            FilledButton(
+              onPressed: () {
+                final v = double.tryParse(controller.text.trim());
+                if (v == null || v <= auction.currentPrice) {
+                  setLocal(() => error = 'أدخل مبلغاً أكبر من السعر الحالي');
+                  return;
+                }
+                Navigator.pop(ctx, v);
+              },
+              child: const TrText('تأكيد'),
+            ),
+          ],
+        ),
       ),
     );
     controller.dispose();
-    if (amount == null || amount <= auction.currentPrice || !context.mounted) return;
+    if (amount == null || !context.mounted) return;
     final ok = await onBid(amount);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: TrText(ok ? 'تم تقديم العرض' : 'تعذر تقديم العرض')));
