@@ -40,9 +40,7 @@ class _AuctionsViewState extends State<AuctionsView> {
       appBar: AppBar(title: const TrText('المزادات')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showDialog<void>(
-          context: context,
-          builder: (_) => AddAuctionDialog(cubit: _cubit),
-        ),
+          context: context, builder: (_) => AddAuctionDialog(cubit: _cubit)),
         icon: const Icon(LucideIcons.plus),
         label: const TrText('فتح مزاد'),
       ),
@@ -51,26 +49,42 @@ class _AuctionsViewState extends State<AuctionsView> {
         builder: (context, state) {
           return switch (state) {
             AuctionsLoading() => const Center(child: CustomCircularProgress()),
-            AuctionsError(:final message) => CustomErrorWidget(
-                message: message, onRetry: _cubit.load),
-            AuctionsLoaded(:final auctions) => auctions.isEmpty
-                ? const CustomEmptyWidget(
-                    icon: Icon(Icons.gavel_outlined),
-                    title: 'لا توجد مزادات',
-                    subtitle: 'كن أول من يعرض منتجاً ويفتح مزاداً')
-                : RefreshIndicator(
-                    onRefresh: _cubit.load,
-                    child: ListView.separated(
-                      padding: EdgeInsets.all(12.r),
-                      itemCount: auctions.length,
-                      separatorBuilder: (_, __) => SizedBox(height: 8.h),
-                      itemBuilder: (_, i) => AuctionTile(
-                        auction: auctions[i],
-                        onBid: (amount) => _cubit.placeBid(
-                            auctionId: auctions[i].id, amount: amount),
+            AuctionsError(:final message) => CustomErrorWidget(message: message, onRetry: _cubit.load),
+            AuctionsLoaded() => Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 0),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: FilterChip(
+                        label: const TrText('المفتوحة فقط'),
+                        selected: state.showOpenOnly,
+                        onSelected: (_) => _cubit.toggleFilter(),
                       ),
                     ),
                   ),
+                  Expanded(
+                    child: state.visible.isEmpty
+                        ? const CustomEmptyWidget(icon: Icon(Icons.gavel_outlined), title: 'لا توجد مزادات', subtitle: 'كن أول من يعرض منتجاً ويفتح مزاداً')
+                        : RefreshIndicator(
+                            onRefresh: _cubit.load,
+                            child: ListView.separated(
+                              padding: EdgeInsets.all(12.r),
+                              itemCount: state.visible.length,
+                              separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                              itemBuilder: (_, i) {
+                                final a = state.visible[i];
+                                return AuctionTile(
+                                  auction: a,
+                                  onBid: (amount) => _cubit.placeBid(auctionId: a.id, amount: amount),
+                                  onClose: () => _cubit.closeAuction(a.id),
+                                );
+                              },
+                            ),
+                          ),
+                  ),
+                ],
+              ),
           };
         },
       ),
