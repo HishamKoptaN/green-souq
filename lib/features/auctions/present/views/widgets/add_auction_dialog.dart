@@ -1,6 +1,6 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/widgets/forms/translated_text.dart';
+import '../../../../../core/widgets/forms/translated_text.dart';
 import '../../bloc/auctions_bloc.dart';
 
 class AddAuctionDialog extends StatefulWidget {
@@ -60,3 +60,4 @@ class _AddAuctionDialogState extends State<AddAuctionDialog> {
       SnackBar(content: TrText(ok ? 'تم فتح المزاد' : 'تعذر فتح المزاد')));
   }
 }
+
