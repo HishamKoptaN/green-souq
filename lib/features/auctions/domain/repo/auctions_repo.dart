@@ -10,5 +10,6 @@ abstract class AuctionsRepo {
     DateTime? endsAt,
   });
   Future<ExecuteGuard<void>> placeBid({required int auctionId, required double amount});
+  Future<ExecuteGuard<void>> closeAuction(int auctionId);
 }
 

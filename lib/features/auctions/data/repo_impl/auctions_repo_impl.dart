@@ -43,6 +43,11 @@ class AuctionsRepoImpl implements AuctionsRepo {
     return customExecuteApiCall(() => _ds.placeBid(auctionId: auctionId, amount: amount));
   }
 
+  @override
+  Future<ExecuteGuard<void>> closeAuction(int auctionId) {
+    return customExecuteApiCall(() => _ds.closeAuction(auctionId));
+  }
+
   AuctionEntity _toEntity(AuctionModel m) => AuctionEntity(
         id: m.id,
         ownerId: m.ownerId,
