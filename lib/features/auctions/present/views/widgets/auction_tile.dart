@@ -23,6 +23,12 @@ class AuctionTile extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: TrText(auction.title, style: theme.textTheme.titleMedium)),
+                if (isOwner) ...[
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(end: 6.w),
+                    child: const TrText('مزادي'),
+                  ),
+                ],
                 _StatusChip(isOpen: auction.isOpen),
               ],
             ),
