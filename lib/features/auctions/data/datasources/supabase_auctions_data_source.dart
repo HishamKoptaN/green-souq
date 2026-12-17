@@ -38,5 +38,12 @@ class SupabaseAuctionsDataSource {
     });
     await _client.from('auctions').update({'current_price': amount}).eq('id', auctionId);
   }
+
+  Future<void> closeAuction(int auctionId) async {
+    final uid = SupabaseConfig.currentUserId;
+    var q = _client.from('auctions').update({'status': 'closed'}).eq('id', auctionId);
+    if (uid != null) q = q.eq('owner_id', uid);
+    await q;
+  }
 }
 
