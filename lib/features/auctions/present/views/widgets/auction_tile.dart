@@ -1,6 +1,6 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/widgets/forms/translated_text.dart';
+import '../../../../../core/widgets/forms/translated_text.dart';
 import '../../../domain/entities/auction_entity.dart';
 
 class AuctionTile extends StatelessWidget {
@@ -91,3 +91,4 @@ class _StatusChip extends StatelessWidget {
     );
   }
 }
+
