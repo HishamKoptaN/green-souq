@@ -8,6 +8,7 @@
     required this.currentPrice,
     required this.status,
     this.endsAt,
+    this.createdAt,
   });
 
   final int id;
@@ -18,6 +19,7 @@
   final double currentPrice;
   final String status;
   final DateTime? endsAt;
+  final DateTime? createdAt;
 
   bool get isOpen => status == 'open';
 }
