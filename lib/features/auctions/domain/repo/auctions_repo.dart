@@ -11,3 +11,4 @@ abstract class AuctionsRepo {
   });
   Future<ExecuteGuard<void>> placeBid({required int auctionId, required double amount});
 }
+
