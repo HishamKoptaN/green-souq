@@ -15,7 +15,7 @@ class StartView extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Scaffold(
-      body: Stack(
+      body: SafeArea(child: Stack(
         children: [
           // Positioned.fill(
           // child: Image.asset(
@@ -52,7 +52,13 @@ class StartView extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 32),
-                        Image.asset('assets/logos/full_logo.png'),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 280, maxHeight: 260),
+                          child: Image.asset(
+                            'assets/logos/full_logo.png',
+                            fit: BoxFit.contain,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -87,7 +93,7 @@ class StartView extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }
