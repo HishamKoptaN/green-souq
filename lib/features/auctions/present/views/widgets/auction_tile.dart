@@ -1,0 +1,93 @@
+﻿import 'package:material_ui/material_ui.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/widgets/forms/translated_text.dart';
+import '../../../domain/entities/auction_entity.dart';
+
+class AuctionTile extends StatelessWidget {
+  const AuctionTile({super.key, required this.auction, required this.onBid});
+  final AuctionEntity auction;
+  final Future<bool> Function(double amount) onBid;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: EdgeInsets.all(12.r),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(child: TrText(auction.title, style: theme.textTheme.titleMedium)),
+                _StatusChip(isOpen: auction.isOpen),
+              ],
+            ),
+            if (auction.description.isNotEmpty) ...[
+              SizedBox(height: 6.h),
+              TrText(auction.description, style: theme.textTheme.bodyMedium),
+            ],
+            SizedBox(height: 8.h),
+            TrText('السعر الحالي: ${auction.currentPrice.toStringAsFixed(0)}',
+                style: theme.textTheme.labelLarge),
+            if (auction.isOpen) ...[
+              SizedBox(height: 8.h),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FilledButton.tonal(
+                  onPressed: () => _bid(context),
+                  child: const TrText('قدّم عرض'),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _bid(BuildContext context) async {
+    final controller = TextEditingController(
+      text: (auction.currentPrice + 1).toStringAsFixed(0),
+    );
+    final amount = await showDialog<double>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const TrText('قدّم عرض'),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          decoration: const InputDecoration(labelText: 'قيمة العرض'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const TrText('إلغاء')),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, double.tryParse(controller.text.trim())),
+            child: const TrText('تأكيد'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (amount == null || amount <= auction.currentPrice || !context.mounted) return;
+    final ok = await onBid(amount);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: TrText(ok ? 'تم تقديم العرض' : 'تعذر تقديم العرض')),
+    );
+  }
+}
+
+class _StatusChip extends StatelessWidget {
+  const _StatusChip({required this.isOpen});
+  final bool isOpen;
+  @override
+  Widget build(BuildContext context) {
+    final color = isOpen ? Colors.green : Colors.grey;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8.r)),
+      child: TrText(isOpen ? 'مفتوح' : 'مغلق', style: TextStyle(color: color)),
+    );
+  }
+}
