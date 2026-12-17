@@ -40,12 +40,8 @@ class DrawerMenuList extends StatelessWidget {
           ServiceTile(
             icon: Icons.gavel,
             title: 'المزادات',
-            badgeText: 'قريباً',
             onTap: () {
-              openComingSoonModal(
-                title: 'المزادات',
-                desc: 'منصة المزادات الرقمية المباشرة للمحاصيل الزراعية.',
-              );
+              context.push('/auctions');
             },
           ),
           ServiceTile(
