@@ -33,6 +33,10 @@ class AuctionTile extends StatelessWidget {
             SizedBox(height: 8.h),
             TrText('السعر الحالي: ${auction.currentPrice.toStringAsFixed(0)}',
                 style: theme.textTheme.labelLarge),
+            if (auction.createdAt != null) ...[
+              SizedBox(height: 4.h),
+              TrText('تاريخ العرض: ${_fmtDate(auction.createdAt!)}', style: theme.textTheme.bodySmall),
+            ],
             if (auction.isOpen) ...[
               SizedBox(height: 8.h),
               Row(
@@ -55,9 +59,26 @@ class AuctionTile extends StatelessWidget {
   }
 
   Future<void> _close(BuildContext context) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const TrText('إغلاق المزاد'),
+        content: const TrText('هل تريد إغلاق هذا المزاد؟'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const TrText('إلغاء')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const TrText('إغلاق')),
+        ],
+      ),
+    );
+    if (confirm != true || !context.mounted) return;
     final ok = await onClose();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: TrText(ok ? 'تم إغلاق المزاد' : 'تعذر إغلاق المزاد')));
+  }
+
+  String _fmtDate(DateTime d) {
+    final local = d.toLocal();
+    return '${local.year}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
   }
 
   Future<void> _bid(BuildContext context) async {

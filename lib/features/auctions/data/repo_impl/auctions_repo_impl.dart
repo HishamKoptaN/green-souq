@@ -57,6 +57,7 @@ class AuctionsRepoImpl implements AuctionsRepo {
         currentPrice: m.currentPrice,
         status: m.status,
         endsAt: m.endsAt,
+        createdAt: m.createdAt,
       );
 }
 
