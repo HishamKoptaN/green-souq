@@ -54,3 +54,4 @@ class AuctionsRepoImpl implements AuctionsRepo {
         endsAt: m.endsAt,
       );
 }
+

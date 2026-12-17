@@ -39,3 +39,4 @@ class SupabaseAuctionsDataSource {
     await _client.from('auctions').update({'current_price': amount}).eq('id', auctionId);
   }
 }
+

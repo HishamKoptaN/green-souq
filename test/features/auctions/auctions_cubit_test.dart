@@ -59,4 +59,19 @@ void main() {
       verify(() => useCases.getAuctions()).called(1);
     },
   );
+
+  blocTest<AuctionsCubit, AuctionsState>(
+    'closeAuction reloads list on success',
+    build: () {
+      when(() => useCases.closeAuction(1)).thenAnswer((_) async => const .success(data: null));
+      when(() => useCases.getAuctions())
+          .thenAnswer((_) async => .success(data: const [auction]));
+      return AuctionsCubit(useCases);
+    },
+    act: (cubit) => cubit.closeAuction(1),
+    verify: (_) {
+      verify(() => useCases.closeAuction(1)).called(1);
+      verify(() => useCases.getAuctions()).called(1);
+    },
+  );
 }

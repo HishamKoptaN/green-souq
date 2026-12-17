@@ -1,16 +1,19 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/widgets/forms/translated_text.dart';
+import '../../../../../../core/config/supabase_config.dart';
+import '../../../../../../core/widgets/forms/translated_text.dart';
 import '../../../domain/entities/auction_entity.dart';
 
 class AuctionTile extends StatelessWidget {
-  const AuctionTile({super.key, required this.auction, required this.onBid});
+  const AuctionTile({super.key, required this.auction, required this.onBid, required this.onClose});
   final AuctionEntity auction;
   final Future<bool> Function(double amount) onBid;
+  final Future<bool> Function() onClose;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isOwner = SupabaseConfig.currentUserId == auction.ownerId;
     return Card(
       child: Padding(
         padding: EdgeInsets.all(12.r),
@@ -32,12 +35,17 @@ class AuctionTile extends StatelessWidget {
                 style: theme.textTheme.labelLarge),
             if (auction.isOpen) ...[
               SizedBox(height: 8.h),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FilledButton.tonal(
-                  onPressed: () => _bid(context),
-                  child: const TrText('قدّم عرض'),
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  if (isOwner)
+                    TextButton(
+                      onPressed: () => _close(context),
+                      child: const TrText('إغلاق المزاد'),
+                    ),
+                  SizedBox(width: 8.w),
+                  FilledButton.tonal(onPressed: () => _bid(context), child: const TrText('قدّم عرض')),
+                ],
               ),
             ],
           ],
@@ -46,10 +54,14 @@ class AuctionTile extends StatelessWidget {
     );
   }
 
+  Future<void> _close(BuildContext context) async {
+    final ok = await onClose();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: TrText(ok ? 'تم إغلاق المزاد' : 'تعذر إغلاق المزاد')));
+  }
+
   Future<void> _bid(BuildContext context) async {
-    final controller = TextEditingController(
-      text: (auction.currentPrice + 1).toStringAsFixed(0),
-    );
+    final controller = TextEditingController(text: (auction.currentPrice + 1).toStringAsFixed(0));
     final amount = await showDialog<double>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -72,9 +84,7 @@ class AuctionTile extends StatelessWidget {
     if (amount == null || amount <= auction.currentPrice || !context.mounted) return;
     final ok = await onBid(amount);
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: TrText(ok ? 'تم تقديم العرض' : 'تعذر تقديم العرض')),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: TrText(ok ? 'تم تقديم العرض' : 'تعذر تقديم العرض')));
   }
 }
 
@@ -91,4 +101,3 @@ class _StatusChip extends StatelessWidget {
     );
   }
 }
-

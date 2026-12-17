@@ -16,3 +16,4 @@ class AuctionsUseCases {
   Future<ExecuteGuard<void>> placeBid({required int auctionId, required double amount}) =>
       repo.placeBid(auctionId: auctionId, amount: amount);
 }
+

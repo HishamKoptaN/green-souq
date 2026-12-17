@@ -8,8 +8,11 @@ sealed class AuctionsState {
 }
 class AuctionsLoading extends AuctionsState { const AuctionsLoading(); }
 class AuctionsLoaded extends AuctionsState {
-  const AuctionsLoaded(this.auctions);
+  const AuctionsLoaded(this.auctions, {this.showOpenOnly = false});
   final List<AuctionEntity> auctions;
+  final bool showOpenOnly;
+  List<AuctionEntity> get visible =>
+      showOpenOnly ? auctions.where((a) => a.isOpen).toList() : auctions;
 }
 class AuctionsError extends AuctionsState {
   const AuctionsError(this.message);
@@ -21,12 +24,19 @@ class AuctionsCubit extends Cubit<AuctionsState> {
   final AuctionsUseCases _useCases;
 
   Future<void> load() async {
+    final showOpenOnly = state is AuctionsLoaded ? (state as AuctionsLoaded).showOpenOnly : false;
     emit(const AuctionsLoading());
     final res = await _useCases.getAuctions();
     res.when(
-      success: (data) => emit(AuctionsLoaded(data ?? const [])),
+      success: (data) => emit(AuctionsLoaded(data ?? const [], showOpenOnly: showOpenOnly)),
       failure: (e) => emit(AuctionsError(e.message)),
     );
+  }
+
+  void toggleFilter() {
+    final s = state;
+    if (s is! AuctionsLoaded) return;
+    emit(AuctionsLoaded(s.auctions, showOpenOnly: !s.showOpenOnly));
   }
 
   Future<bool> createAuction({
@@ -42,6 +52,11 @@ class AuctionsCubit extends Cubit<AuctionsState> {
 
   Future<bool> placeBid({required int auctionId, required double amount}) async {
     final res = await _useCases.placeBid(auctionId: auctionId, amount: amount);
+    return res.when(success: (_) { load(); return true; }, failure: (_) => false);
+  }
+
+  Future<bool> closeAuction(int auctionId) async {
+    final res = await _useCases.closeAuction(auctionId);
     return res.when(success: (_) { load(); return true; }, failure: (_) => false);
   }
 }
