@@ -158,9 +158,19 @@ class _JobsViewState extends State<JobsView> {
           Padding(
             padding: .all(12.r),
             child: TextField(
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'ابحث عن وظيفة أو شركة',
-                prefixIcon: FaIcon(FontAwesomeIcons.magnifyingGlass, size: 16),
+                // FaIcon لا يتمركز تلقائيًا داخل خانة الأيقونة، فنلفّه في مربع متمركز.
+                prefixIcon: SizedBox.square(
+                  dimension: 48.w,
+                  child: Center(
+                    child: FaIcon(FontAwesomeIcons.magnifyingGlass, size: 18.r),
+                  ),
+                ),
+                prefixIconConstraints: BoxConstraints(
+                  minWidth: 48.w,
+                  minHeight: 48.h,
+                ),
               ),
               onChanged: (value) {
                 _bloc.add(JobsEvent.fetch(query: value.trim()));
