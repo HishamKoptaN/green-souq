@@ -10,21 +10,25 @@ part 'theme_state.dart';
 @singleton
 class ThemeBloc extends HydratedBloc<ThemeEvent, ThemeState> {
   @factoryMethod
-  ThemeBloc() : super(const ThemeState.loading()) {
+  ThemeBloc() : super(const ThemeState.loaded(themeMode: ThemeMode.system)) {
     on<ThemeEvent>(
       (event, emit) {
         event.map(
           toggleTheme: (_) {
+            final current = state.maybeWhen(
+              loaded: (themeMode) => themeMode,
+              orElse: () => ThemeMode.system,
+            );
+            final effectiveDark = switch (current) {
+              ThemeMode.dark => true,
+              ThemeMode.light => false,
+              ThemeMode.system =>
+                WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+                    Brightness.dark,
+            };
             emit(
-              state.maybeWhen(
-                orElse: () => const ThemeState.loading(),
-                loaded: (themeMode) => themeMode == ThemeMode.light
-                    ? const ThemeState.loaded(
-                        themeMode: ThemeMode.dark,
-                      )
-                    : const ThemeState.loaded(
-                        themeMode: ThemeMode.light,
-                      ),
+              ThemeState.loaded(
+                themeMode: effectiveDark ? ThemeMode.light : ThemeMode.dark,
               ),
             );
           },
