@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:green/core/di/dependency_injection.dart';
-import 'package:green/core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:green/features/posts/posts/present/bloc/posts_bloc.dart';
 import 'package:green/features/posts/posts/present/view/widgets/create_post_widgets/header/green_create_post_header.dart';
 
@@ -87,7 +87,24 @@ class CreatePostWidget extends StatelessWidget {
                   );
                 },
                 orElse: () {
-                  return CustomCircularProgress();
+                  Widget box(double height) => Container(
+                    height: height,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: context.colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                  );
+                  return Skeletonizer(
+                    enabled: true,
+                    child: Padding(
+                      padding: EdgeInsets.all(16.r),
+                      child: Column(
+                        spacing: 12.h,
+                        children: [box(56.h), box(160.h), box(72.h)],
+                      ),
+                    ),
+                  );
                 },
               );
             },
