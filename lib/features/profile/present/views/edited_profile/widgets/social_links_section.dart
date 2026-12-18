@@ -101,7 +101,15 @@ class SocialLinksSection extends StatelessWidget {
         labelText: label,
         filled: true,
         fillColor: context.colorScheme.surfaceContainerLow,
-        prefixIcon: FaIcon(icon, color: context.colorScheme.primary, size: 18.r),
+        // FaIcon لا يتمركز تلقائيًا داخل خانة الأيقونة كما تفعل Icon،
+        // لذا نلفّه في مربع متمركز حتى لا يخرج عن الحقل.
+        prefixIcon: SizedBox.square(
+          dimension: 48.w,
+          child: Center(
+            child: FaIcon(icon, color: context.colorScheme.primary, size: 20.r),
+          ),
+        ),
+        prefixIconConstraints: BoxConstraints(minWidth: 48.w, minHeight: 48.h),
         border: OutlineInputBorder(
           borderRadius: .circular(12.r),
           borderSide: .none,
