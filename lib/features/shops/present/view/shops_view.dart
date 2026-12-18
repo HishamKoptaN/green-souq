@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:green/core/di/dependency_injection.dart';
-import 'package:green/core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/widgets/custom_pagination_widget.dart';
 import '../bloc/shops_bloc.dart';
@@ -26,6 +27,17 @@ class ShopsView extends StatelessWidget {
     });
     bloc.add(const .refresh());
     await refreshed;
+  }
+
+  Widget _skeletonBox(BuildContext context, {required double height}) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+    );
   }
 
   @override
@@ -67,9 +79,17 @@ class ShopsView extends StatelessWidget {
                     );
                   },
                   orElse: () {
-                    return const SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: CustomCircularProgress(),
+                    return Skeletonizer(
+                      enabled: true,
+                      child: SliverList.builder(
+                        itemCount: 4,
+                        itemBuilder: (context, index) {
+                          return Padding(
+                            padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 0),
+                            child: _skeletonBox(context, height: 120.h),
+                          );
+                        },
+                      ),
                     );
                   },
                 );

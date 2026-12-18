@@ -8,7 +8,7 @@ import '../../../../../../../core/theme/extensions/theme_ext.dart';
 import '../../../../../../../core/widgets/custom_avater_placholder.dart';
 import '../../../../../../../core/widgets/custom_image.dart';
 import '../../../../../../../core/widgets/feedback/custom_empty_widget.dart';
-import '../../../../../../../core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../../profile/present/bloc/profile_bloc.dart';
 import '../../../../../cmnts/present/bloc/cmnts_bloc.dart';
 import '../../../../domain/entities/posts_res_entity.dart';
@@ -204,7 +204,23 @@ void showCommentsSheet({
                     );
                   },
                   orElse: () {
-                    return const CustomCircularProgress();
+                    return Skeletonizer(
+                      enabled: true,
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        padding: EdgeInsets.all(8.r),
+                        itemCount: 4,
+                        separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                        itemBuilder: (_, __) => Container(
+                          height: 64.h,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: context.colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                        ),
+                      ),
+                    );
                   },
                 );
               },
