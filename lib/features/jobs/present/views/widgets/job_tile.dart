@@ -32,7 +32,7 @@ class JobTile extends StatelessWidget {
               padding: .only(top: 4.h),
               child: TrText(
                 job.description,
-                maxLines: 2,
+                maxLines: 4,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

@@ -2,15 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:green/core/config/supabase_config.dart';
 import 'package:green/core/di/dependency_injection.dart';
+import 'package:green/core/widgets/feedback/app_snackbar.dart';
 import 'package:green/core/widgets/feedback/custom_empty_widget.dart';
 import 'package:green/core/widgets/feedback/custom_error_widg.dart';
 import 'package:green/core/widgets/forms/translated_text.dart';
 import 'package:green/core/widgets/loading/custom_circular_progress.dart';
+import 'package:green/features/jobs/data/datasources/supabase_jobs_data_source.dart';
 import 'package:green/features/jobs/present/bloc/jobs_bloc.dart';
 import 'package:green/features/jobs/present/views/widgets/job_tile.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// شاشة الوظائف: عرض من API مع بحث وتحميل المزيد.
+/// شاشة الوظائف: عرض + إضافة وظيفة.
 class JobsView extends StatefulWidget {
   static const String routeName = 'jobs';
 
@@ -53,10 +57,102 @@ class _JobsViewState extends State<JobsView> {
     super.dispose();
   }
 
+  Future<void> _showCreateJobDialog() async {
+    final titleCtrl = TextEditingController();
+    final detailsCtrl = TextEditingController();
+    final phoneCtrl = TextEditingController();
+    final emailCtrl = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const TrText('إضافة وظيفة'),
+        content: SingleChildScrollView(
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(
+                  controller: titleCtrl,
+                  decoration: const InputDecoration(labelText: 'عنوان الوظيفة'),
+                  validator: (v) => (v == null || v.trim().isEmpty) ? 'مطلوب' : null,
+                ),
+                SizedBox(height: 8.h),
+                TextFormField(
+                  controller: detailsCtrl,
+                  decoration: const InputDecoration(labelText: 'التفاصيل'),
+                  maxLines: 3,
+                  validator: (v) => (v == null || v.trim().isEmpty) ? 'مطلوب' : null,
+                ),
+                SizedBox(height: 8.h),
+                TextFormField(
+                  controller: phoneCtrl,
+                  decoration: const InputDecoration(labelText: 'رقم التواصل'),
+                  keyboardType: TextInputType.phone,
+                  validator: (v) => (v == null || v.trim().isEmpty) ? 'مطلوب' : null,
+                ),
+                SizedBox(height: 8.h),
+                TextFormField(
+                  controller: emailCtrl,
+                  decoration: const InputDecoration(labelText: 'البريد الإلكتروني (اختياري)'),
+                  keyboardType: TextInputType.emailAddress,
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const TrText('إلغاء')),
+          FilledButton(
+            onPressed: () async {
+              if (!(formKey.currentState?.validate() ?? false)) return;
+              try {
+                if (!SupabaseConfig.isConfigured) throw StateError('Supabase غير مهيأ');
+                final details = detailsCtrl.text.trim();
+                final phone = phoneCtrl.text.trim();
+                final email = emailCtrl.text.trim();
+                final fullDesc = [
+                  details,
+                  'رقم التواصل: $phone',
+                  if (email.isNotEmpty) 'البريد: $email',
+                ].join('\n');
+                await SupabaseJobsDataSource(Supabase.instance.client).createJob(
+                  title: titleCtrl.text.trim(),
+                  description: fullDesc,
+                  contactPhone: phone,
+                  contactEmail: email,
+                );
+                if (ctx.mounted) Navigator.pop(ctx, true);
+              } catch (_) {
+                if (ctx.mounted) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: TrText('تعذر نشر الوظيفة')));
+                }
+              }
+            },
+            child: const TrText('نشر'),
+          ),
+        ],
+      ),
+    );
+    titleCtrl.dispose();
+    detailsCtrl.dispose();
+    phoneCtrl.dispose();
+    emailCtrl.dispose();
+    if (created == true && mounted) {
+      context.showSuccessSnackBar(title: 'تم', message: 'تم نشر الوظيفة');
+      _bloc.add(const JobsEvent.fetch());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const TrText('الوظائف')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _showCreateJobDialog,
+        child: const Icon(Icons.add),
+      ),
       body: Column(
         children: [
           Padding(
@@ -81,7 +177,7 @@ class _JobsViewState extends State<JobsView> {
                       return const CustomEmptyWidget(
                         icon: Icon(Icons.work_off_outlined),
                         title: 'لا توجد وظائف',
-                        subtitle: 'ستظهر الفرص المتاحة هنا عند توفرها',
+                        subtitle: 'ستظهر الوظائف المتاحة هنا عند توفرها',
                       );
                     }
                     return RefreshIndicator(
