@@ -1,4 +1,4 @@
-﻿import 'package:form_inputs/form_inputs.dart';
+import 'package:form_inputs/form_inputs.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'shop/shop_registration_entity.dart';
@@ -16,13 +16,13 @@ enum UserType {
   agriculturalMechanizationEngineer;
 
   String get labelAr => switch (this) {
-        .shop => 'محل زراعي',
+        .shop => 'صاحب محل',
         .salesEngineer => 'مهندس مبيعات',
         .farmer => 'مزارع',
         .agriculturalToolsMerchant => 'تاجر أدوات زراعية',
         .jobSeeker => 'باحث عن عمل',
         .technicalSupportEngineer => 'مهندس دعم فني',
-        .landscapeEngineer => 'مهندس تنسيق حدائق',
+        .landscapeEngineer => 'مهندس لاندسكيب',
         .agriculturalMechanizationEngineer => 'مهندس ميكنة زراعية',
       };
 }
