@@ -9,7 +9,9 @@ void main() {
     verify: (bloc) {
       bloc.state.maybeWhen(
         loaded: (pages, currentPageIndex, isLastPage) {
-          expect(pages, hasLength(4));
+          expect(pages, hasLength(5));
+          expect(pages.first.title, 'مرحباً بك في سوق الخضر');
+          expect(pages.any((p) => p.title.contains('معين')), isFalse);
           expect(currentPageIndex, 0);
           expect(isLastPage, isFalse);
         },
@@ -24,12 +26,12 @@ void main() {
     'marks the last page correctly when the page changes',
     build: InstructionsBloc.new,
     act: (bloc) {
-      bloc.add(const InstructionsEvent.pageChanged(pageIndex: 3));
+      bloc.add(const InstructionsEvent.pageChanged(pageIndex: 4));
     },
     verify: (bloc) {
       bloc.state.maybeWhen(
         loaded: (pages, currentPageIndex, isLastPage) {
-          expect(currentPageIndex, 3);
+          expect(currentPageIndex, 4);
           expect(isLastPage, isTrue);
         },
         orElse: () {

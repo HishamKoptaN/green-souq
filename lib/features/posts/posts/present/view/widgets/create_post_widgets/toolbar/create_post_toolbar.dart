@@ -37,17 +37,18 @@ class CreatePostToolbar extends StatelessWidget {
               ),
               trailingIcon: Icons.add,
               onTap: () async {
+                const maxMedia = 20;
                 final currentFiles = createPost.mediaFiles ?? [];
-                if (currentFiles.length >= 4) {
+                if (currentFiles.length >= maxMedia) {
                   context.showWarningSnackBar(
                     title: 'تنبيه',
-                    message: 'الحد الأقصى المسموح به هو 4 عناصر',
+                    message: 'الحد الأقصى المسموح به هو $maxMedia عنصر',
                   );
                   return;
                 }
                 final List<XFile> images = await _picker.pickMultiImage();
                 if (images.isNotEmpty) {
-                  final remainingSlots = 4 - currentFiles.length;
+                  final remainingSlots = maxMedia - currentFiles.length;
                   List<XFile> fileList = images
                       .map((xFile) => XFile(xFile.path))
                       .take(remainingSlots)
@@ -73,11 +74,12 @@ class CreatePostToolbar extends StatelessWidget {
               iconBgColor: colorScheme.primaryContainer.withValues(alpha: 0.2),
               trailingIcon: Icons.add,
               onTap: () async {
+                const maxMedia = 20;
                 final currentFiles = createPost.mediaFiles ?? [];
-                if (currentFiles.length >= 4) {
+                if (currentFiles.length >= maxMedia) {
                   context.showWarningSnackBar(
                     title: 'تنبيه',
-                    message: 'الحد الأقصى المسموح به هو 4 عناصر',
+                    message: 'الحد الأقصى المسموح به هو $maxMedia عنصر',
                   );
                   return;
                 }

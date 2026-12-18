@@ -77,22 +77,6 @@ class $AssetsOnboardingGen {
   /// Directory path: assets/onboarding/en
   $AssetsOnboardingEnGen get en => const $AssetsOnboardingEnGen();
 
-  /// File path: assets/onboarding/instruction-1.jpg
-  AssetGenImage get instruction1 =>
-      const AssetGenImage('assets/onboarding/instruction-1.jpg');
-
-  /// File path: assets/onboarding/instruction-2.jpg
-  AssetGenImage get instruction2 =>
-      const AssetGenImage('assets/onboarding/instruction-2.jpg');
-
-  /// File path: assets/onboarding/instruction-3.jpg
-  AssetGenImage get instruction3 =>
-      const AssetGenImage('assets/onboarding/instruction-3.jpg');
-
-  /// File path: assets/onboarding/instruction-4.jpg
-  AssetGenImage get instruction4 =>
-      const AssetGenImage('assets/onboarding/instruction-4.jpg');
-
   /// File path: assets/onboarding/slide-1.jpg
   AssetGenImage get slide1 =>
       const AssetGenImage('assets/onboarding/slide-1.jpg');
@@ -114,17 +98,7 @@ class $AssetsOnboardingGen {
       const AssetGenImage('assets/onboarding/slide-5.jpg');
 
   /// List of all assets
-  List<AssetGenImage> get values => [
-    instruction1,
-    instruction2,
-    instruction3,
-    instruction4,
-    slide1,
-    slide2,
-    slide3,
-    slide4,
-    slide5,
-  ];
+  List<AssetGenImage> get values => [slide1, slide2, slide3, slide4, slide5];
 }
 
 class $AssetsOnboardingEnGen {

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/config/supabase_config.dart';
@@ -54,6 +56,20 @@ class SupabaseProfileDataSource {
 
   Future<ProfileModel> updateProfile(UpdateProfileReqModel update) async {
     final patch = update.toJson();
+    final avatar = patch['avatar'];
+    if (avatar is String && avatar.isNotEmpty && !avatar.startsWith('http')) {
+      final file = File(avatar);
+      if (await file.exists()) {
+        final ext = avatar.contains('.') ? avatar.split('.').last : 'jpg';
+        final path = 'profiles/$_uid/avatar_${DateTime.now().millisecondsSinceEpoch}.$ext';
+        await _client.storage.from('avatars').upload(
+              path,
+              file,
+              fileOptions: const FileOptions(upsert: true),
+            );
+        patch['avatar'] = _client.storage.from('avatars').getPublicUrl(path);
+      }
+    }
     final row = await _client
         .from('profiles')
         .update(patch)

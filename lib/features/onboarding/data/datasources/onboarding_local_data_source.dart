@@ -22,26 +22,31 @@ class OnboardingLocalDataSource implements OnboardingLocalDataSourceContract {
       imagePath: 'assets/onboarding/slide-1.jpg',
       englishImagePath: 'assets/onboarding/en/slide-1.jpg',
       title: 'مرحباً بك في سوق الخضر',
+      description: 'اكتشف سوقاً زراعياً يجمع المزارعين والمحال والخبراء في مكان واحد.',
     ),
     OnboardingSlideEntity(
       imagePath: 'assets/onboarding/slide-2.jpg',
       englishImagePath: 'assets/onboarding/en/slide-2.jpg',
       title: 'تصفح المحلات',
+      description: 'اعثر على المحلات والمزارع القريبة واطّلع على منتجاتها بسهولة.',
     ),
     OnboardingSlideEntity(
       imagePath: 'assets/onboarding/slide-3.jpg',
       englishImagePath: 'assets/onboarding/en/slide-3.jpg',
       title: 'استشارة الخبراء',
+      description: 'تواصل مع مهندسين زراعيين للحصول على نصائح وحلول لمزرعتك.',
     ),
     OnboardingSlideEntity(
       imagePath: 'assets/onboarding/slide-4.jpg',
       englishImagePath: 'assets/onboarding/en/slide-4.jpg',
       title: 'الوظائف والفرص الزراعية',
+      description: 'تابع فرص العمل والعمالة الزراعية المناسبة لك أو لفريقك.',
     ),
     OnboardingSlideEntity(
       imagePath: 'assets/onboarding/slide-5.jpg',
       englishImagePath: 'assets/onboarding/en/slide-5.jpg',
       title: 'مجتمع المزارعين',
+      description: 'شارك خبراتك وتعلّم من مجتمع زراعي نشط يدعم نموك.',
     ),
   ];
 

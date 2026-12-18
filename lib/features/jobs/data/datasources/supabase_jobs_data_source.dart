@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/config/supabase_config.dart';
 import '../../../../core/models/meta_model.dart';
 import '../models/job_model.dart';
 import '../models/jobs_res_model.dart';
@@ -40,6 +41,23 @@ class SupabaseJobsDataSource {
   }
 
   /// تحويل صف Supabase إلى نموذج الوظيفة المستخدم في الواجهة.
+  Future<void> createJob({
+    required String title,
+    required String description,
+    required String contactPhone,
+    String? contactEmail,
+  }) async {
+    final uid = SupabaseConfig.currentUserId;
+    await _client.from('jobs').insert({
+      'title': title,
+      'description': description,
+      'contact_phone': contactPhone,
+      'contact_email': (contactEmail ?? '').trim().isEmpty ? null : contactEmail!.trim(),
+      'status': 'open',
+      if (uid != null) 'owner_id': uid,
+    });
+  }
+
   static JobModel mapJob(Map<String, dynamic> row) {
     return JobModel(
       id: row['id'].toString(),

@@ -15,6 +15,8 @@ import '../../../features/legal/present/views/delete_account_view.dart';
 import '../../../features/legal/present/views/terms_and_conditions_view.dart';
 import '../../../features/legal/present/views/privacy_policy_view.dart';
 import '../../../features/jobs/present/views/jobs_view.dart';
+import '../../../features/auctions/present/views/auctions_view.dart';
+import '../../../features/ask_green_souq/present/views/ask_green_souq_view.dart';
 import '../../../features/products/present/view/products_coming_soon_view.dart';
 import '../../../features/settings/present/views/settings_view.dart';
 import '../../../features/settings/present/views/mfa_view.dart';
@@ -283,6 +285,18 @@ abstract class RouteConfig {
         routeName: PrivacyPolicyView.routeName,
         builder: (context, state) {
           return const PrivacyPolicyView();
+        },
+      ),
+      goRoute(
+        routeName: AuctionsView.routeName,
+        builder: (context, state) {
+          return const AuctionsView();
+        },
+      ),
+      goRoute(
+        routeName: AskGreenSouqView.routeName,
+        builder: (context, state) {
+          return const AskGreenSouqView();
         },
       ),
       goRoute(

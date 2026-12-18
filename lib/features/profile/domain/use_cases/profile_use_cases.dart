@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:injectable/injectable.dart';
 import 'package:error_handler/error_handler.dart';
 
+import '../../../../core/config/supabase_config.dart';
 import '../../../storage/data/repo/storage_repo.dart';
 import '../entities/edited_profile_entity.dart';
 import '../entities/profile_entity.dart';
@@ -30,9 +31,11 @@ class ProfileUseCases implements ProfileUseCasesContract {
   Future<ExecuteGuard<ProfileEntity>> updateProfile({
     required EditedProfileEntity editableProfile,
   }) async {
-    if (editableProfile.avatar != null) {
+    final avatar = editableProfile.avatar;
+    final isLocalAvatar = avatar != null && avatar.isNotEmpty && !avatar.startsWith('http');
+    if (isLocalAvatar && !SupabaseConfig.isConfigured) {
       return await _profileRepo
-          .presignedAvatarUrl(file: File(editableProfile.avatar ?? ''))
+          .presignedAvatarUrl(file: File(avatar))
           .then((result) async {
             return result.when(
               success: (uploadReq) async {
@@ -63,10 +66,7 @@ class ProfileUseCases implements ProfileUseCasesContract {
               },
             );
           });
-    } else {
-      return await _profileRepo.updateProfile(
-        updateProfileReqEntity: editableProfile,
-      );
     }
+    return await _profileRepo.updateProfile(updateProfileReqEntity: editableProfile);
   }
 }

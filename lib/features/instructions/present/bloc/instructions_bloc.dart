@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../onboarding/data/datasources/onboarding_local_data_source.dart';
 import '../../domain/entities/instruction_page_entity.dart';
 
 part 'instructions_bloc.freezed.dart';
@@ -36,29 +37,15 @@ class InstructionsBloc extends Bloc<InstructionsEvent, InstructionsState> {
   }
 
   static List<InstructionPageEntity> _getInstructionPages() {
-    return const [
-      InstructionPageEntity(
-        title: 'مرحبا',
-        description: 'اهلا  بانضمامك الي معين',
-        imagePath: 'assets/onboarding/instruction-1.jpg',
-      ),
-      InstructionPageEntity(
-        title: 'تعرف على واجهة التطبيق',
-        description: 'ستجد هنا المهام والطلبات والتنبيهات والفلاتر',
-        imagePath: 'assets/onboarding/instruction-2.jpg',
-      ),
-      InstructionPageEntity(
-        title: 'توثيق مع صور ومقاطع فيديو',
-        description:
-            'تأكد من أن الصور واضحة والعدد الصحيح من النسخ من القرآن قبل الإرسال',
-        imagePath: 'assets/onboarding/instruction-3.jpg',
-      ),
-      InstructionPageEntity(
-        title: 'ملفات التوثيق',
-        description:
-            'لا تقم بحذف ملفات التوثيق المحفوظة محلياً المستخدمة لتوثيق طلب حتى يتم الموافقة عليها من قبل الإدارة',
-        imagePath: 'assets/onboarding/instruction-4.jpg',
-      ),
-    ];
+    return OnboardingLocalDataSource.slides
+        .map(
+          (slide) => InstructionPageEntity(
+            imagePath: slide.imagePath,
+            englishImagePath: slide.englishImagePath,
+            title: slide.title,
+            description: slide.description,
+          ),
+        )
+        .toList();
   }
 }

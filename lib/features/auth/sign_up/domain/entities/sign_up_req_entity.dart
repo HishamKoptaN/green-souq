@@ -13,7 +13,18 @@ enum UserType {
   jobSeeker,
   technicalSupportEngineer,
   landscapeEngineer,
-  agriculturalMechanizationEngineer,
+  agriculturalMechanizationEngineer;
+
+  String get labelAr => switch (this) {
+        .shop => 'صاحب محل',
+        .salesEngineer => 'مهندس مبيعات',
+        .farmer => 'مزارع',
+        .agriculturalToolsMerchant => 'تاجر أدوات زراعية',
+        .jobSeeker => 'باحث عن عمل',
+        .technicalSupportEngineer => 'مهندس دعم فني',
+        .landscapeEngineer => 'مهندس لاندسكيب',
+        .agriculturalMechanizationEngineer => 'مهندس ميكنة زراعية',
+      };
 }
 
 @freezed

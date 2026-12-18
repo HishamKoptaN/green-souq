@@ -36,6 +36,7 @@ void main() {
       OnboardingSlideEntity(
         imagePath: 'assets/onboarding/slide-1.jpg',
         title: 'مرحبا',
+        description: 'وصف تجريبي',
       ),
     ]);
     getIt.registerSingleton<ThemeBloc>(ThemeBloc());
@@ -59,5 +60,7 @@ void main() {
     expect(find.text('تخطي'), findsOneWidget);
     expect(find.byTooltip('تبديل المظهر'), findsOneWidget);
     expect(find.text('ابدأ'), findsOneWidget);
+    expect(find.text('مرحبا'), findsOneWidget);
+    expect(find.text('وصف تجريبي'), findsOneWidget);
   });
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$InstructionPageEntity {
 
- String get title; String get description; String get imagePath;
+ String get imagePath; String get title; String? get englishImagePath; String? get description;
 /// Create a copy of InstructionPageEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $InstructionPageEntityCopyWith<InstructionPageEntity> get copyWith => _$Instruct
 @override
 bool operator ==(Object other) {
   final _this = this as InstructionPageEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InstructionPageEntity&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InstructionPageEntity&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.englishImagePath, _this.englishImagePath) || other.englishImagePath == _this.englishImagePath)&&(identical(other.description, _this.description) || other.description == _this.description));
 }
 
 
 @override
 int get hashCode {
   final _this = this as InstructionPageEntity;
-  return Object.hash(runtimeType,_this.title,_this.description,_this.imagePath);
+  return Object.hash(runtimeType,_this.imagePath,_this.title,_this.englishImagePath,_this.description);
 }
 
 @override
 String toString() {
   final _this = this as InstructionPageEntity;
-  return 'InstructionPageEntity(title: ${_this.title}, description: ${_this.description}, imagePath: ${_this.imagePath})';
+  return 'InstructionPageEntity(imagePath: ${_this.imagePath}, title: ${_this.title}, englishImagePath: ${_this.englishImagePath}, description: ${_this.description})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $InstructionPageEntityCopyWith<$Res>  {
   factory $InstructionPageEntityCopyWith(InstructionPageEntity value, $Res Function(InstructionPageEntity) _then) = _$InstructionPageEntityCopyWithImpl;
 @useResult
 $Res call({
- String title, String description, String imagePath
+ String imagePath, String title, String? englishImagePath, String? description
 });
 
 
@@ -68,12 +68,13 @@ class _$InstructionPageEntityCopyWithImpl<$Res>
 
 /// Create a copy of InstructionPageEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? description = null,Object? imagePath = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? imagePath = null,Object? title = null,Object? englishImagePath = freezed,Object? description = freezed,}) {
   return _then(InstructionPageEntity(
-title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
-as String,
+imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,englishImagePath: freezed == englishImagePath ? _self.englishImagePath : englishImagePath // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String description,  String imagePath)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String imagePath,  String title,  String? englishImagePath,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InstructionPageEntity() when $default != null:
-return $default(_that.title,_that.description,_that.imagePath);case _:
+return $default(_that.imagePath,_that.title,_that.englishImagePath,_that.description);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.title,_that.description,_that.imagePath);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String description,  String imagePath)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String imagePath,  String title,  String? englishImagePath,  String? description)  $default,) {final _that = this;
 switch (_that) {
 case _InstructionPageEntity():
-return $default(_that.title,_that.description,_that.imagePath);case _:
+return $default(_that.imagePath,_that.title,_that.englishImagePath,_that.description);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.title,_that.description,_that.imagePath);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String description,  String imagePath)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String imagePath,  String title,  String? englishImagePath,  String? description)?  $default,) {final _that = this;
 switch (_that) {
 case _InstructionPageEntity() when $default != null:
-return $default(_that.title,_that.description,_that.imagePath);case _:
+return $default(_that.imagePath,_that.title,_that.englishImagePath,_that.description);case _:
   return null;
 
 }
@@ -213,13 +214,14 @@ return $default(_that.title,_that.description,_that.imagePath);case _:
 /// @nodoc
 
 
-class _InstructionPageEntity implements InstructionPageEntity {
-  const _InstructionPageEntity({required this.title, required this.description, required this.imagePath});
+class _InstructionPageEntity extends InstructionPageEntity {
+  const _InstructionPageEntity({required this.imagePath, required this.title, this.englishImagePath, this.description}): super._();
   
 
-@override final  String title;
-@override final  String description;
 @override final  String imagePath;
+@override final  String title;
+@override final  String? englishImagePath;
+@override final  String? description;
 
 /// Create a copy of InstructionPageEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$InstructionPageEntityCopyWith<_InstructionPageEntity> get copyWith => __$Instr
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InstructionPageEntity&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InstructionPageEntity&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.title, title) || other.title == title)&&(identical(other.englishImagePath, englishImagePath) || other.englishImagePath == englishImagePath)&&(identical(other.description, description) || other.description == description));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,title,description,imagePath);
+    return Object.hash(runtimeType,imagePath,title,englishImagePath,description);
 }
 
 @override
 String toString() {
-    return 'InstructionPageEntity(title: $title, description: $description, imagePath: $imagePath)';
+    return 'InstructionPageEntity(imagePath: $imagePath, title: $title, englishImagePath: $englishImagePath, description: $description)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$InstructionPageEntityCopyWith<$Res> implements $Instructi
   factory _$InstructionPageEntityCopyWith(_InstructionPageEntity value, $Res Function(_InstructionPageEntity) _then) = __$InstructionPageEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String title, String description, String imagePath
+ String imagePath, String title, String? englishImagePath, String? description
 });
 
 
@@ -270,12 +272,13 @@ class __$InstructionPageEntityCopyWithImpl<$Res>
 
 /// Create a copy of InstructionPageEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? description = null,Object? imagePath = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? imagePath = null,Object? title = null,Object? englishImagePath = freezed,Object? description = freezed,}) {
   return _then(_InstructionPageEntity(
-title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
-as String,
+imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,englishImagePath: freezed == englishImagePath ? _self.englishImagePath : englishImagePath // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
