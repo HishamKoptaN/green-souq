@@ -52,6 +52,13 @@ class DrawerMenuList extends StatelessWidget {
             },
           ),
           ServiceTile(
+            icon: Icons.menu_book_outlined,
+            title: 'معلومات السوق الأخضر',
+            onTap: () {
+              context.push('/green-info');
+            },
+          ),
+          ServiceTile(
             icon: Icons.analytics,
             title: 'مؤشر وبورصة الأسعار',
             badgeText: 'قريبا',
