@@ -8,7 +8,7 @@ import 'package:green/core/widgets/feedback/app_snackbar.dart';
 import 'package:green/core/widgets/feedback/custom_empty_widget.dart';
 import 'package:green/core/widgets/feedback/custom_error_widg.dart';
 import 'package:green/core/widgets/forms/translated_text.dart';
-import 'package:green/core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:green/features/jobs/data/datasources/supabase_jobs_data_source.dart';
 import 'package:green/features/jobs/present/bloc/jobs_bloc.dart';
 import 'package:green/features/jobs/present/views/widgets/job_tile.dart';
@@ -25,6 +25,29 @@ class JobsView extends StatefulWidget {
 }
 
 class _JobsViewState extends State<JobsView> {
+  Widget _skeletonBox({required double height}) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+    );
+  }
+
+  Widget _skeletonList() {
+    return Skeletonizer(
+      enabled: true,
+      child: ListView.separated(
+        padding: EdgeInsets.all(12.r),
+        itemCount: 4,
+        separatorBuilder: (_, __) => SizedBox(height: 8.h),
+        itemBuilder: (_, __) => _skeletonBox(height: 96.h),
+      ),
+    );
+  }
+
   final JobsBloc _bloc = getIt<JobsBloc>();
   final ScrollController _controller = ScrollController();
 
@@ -200,7 +223,13 @@ class _JobsViewState extends State<JobsView> {
                         separatorBuilder: (context, index) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           if (index >= jobs.length) {
-                            return const Center(child: CustomCircularProgress());
+                            return Skeletonizer(
+                              enabled: true,
+                              child: Padding(
+                                padding: EdgeInsets.all(12.r),
+                                child: _skeletonBox(height: 96.h),
+                              ),
+                            );
                           }
                           return JobTile(job: jobs[index]);
                         },
@@ -215,7 +244,7 @@ class _JobsViewState extends State<JobsView> {
                       },
                     );
                   },
-                  orElse: () => const Center(child: CustomCircularProgress()),
+                  orElse: () => _skeletonList(),
                 );
               },
             ),
