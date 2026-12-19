@@ -59,6 +59,41 @@ void main() {
     verifyNever(() => repo.presignedAvatarUrl(file: any(named: 'file')));
   });
 
+  test('updateProfile stores the Cloudinary URL returned by the upload', () async {
+    const avatarProfile = EditedProfileEntity(avatar: 'avatar.png');
+    when(() => repo.presignedAvatarUrl(file: any(named: 'file'))).thenAnswer(
+      (_) async => .success(
+        data: UploadReqEntity(
+          disk: 'cloudinary',
+          file: File('avatar.png'),
+          filePath: 'avatars',
+        ),
+      ),
+    );
+    when(() => storage.upload(uploadReq: any(named: 'uploadReq'))).thenAnswer(
+      (_) async => const .success(
+        data: 'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_400/avatars/a.png',
+      ),
+    );
+    when(
+      () => repo.updateProfile(
+        updateProfileReqEntity: any(named: 'updateProfileReqEntity'),
+      ),
+    ).thenAnswer((_) async => const ExecuteGuard.success(data: profile));
+
+    await ProfileUseCases(repo, storage).updateProfile(
+      editableProfile: avatarProfile,
+    );
+
+    verify(
+      () => repo.updateProfile(
+        updateProfileReqEntity: const EditedProfileEntity(
+          avatar: 'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_400/avatars/a.png',
+        ),
+      ),
+    ).called(1);
+  });
+
   test('updateProfile with avatar fails when upload fails', () async {
     final avatarProfile = const EditedProfileEntity(avatar: 'avatar.png');
     when(() => repo.presignedAvatarUrl(file: any(named: 'file'))).thenAnswer(
