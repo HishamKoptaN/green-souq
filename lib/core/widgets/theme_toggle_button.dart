@@ -16,9 +16,11 @@ class ThemeToggleButton extends StatelessWidget {
       bloc: getIt<ThemeBloc>(),
       builder: (context, state) {
         final mode = currentThemeMode(state);
-        final icon = mode == ThemeMode.dark
-            ? LucideIcons.sun
-            : LucideIcons.moon;
+        final effectiveDark =
+            mode == ThemeMode.dark ||
+            (mode == ThemeMode.system &&
+                MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+        final icon = effectiveDark ? LucideIcons.sun : LucideIcons.moon;
         return IconButton(
           onPressed: () {
             getIt<ThemeBloc>().add(const ThemeEvent.toggleTheme());
