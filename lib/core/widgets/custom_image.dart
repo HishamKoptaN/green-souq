@@ -26,6 +26,18 @@ class CustomImage extends StatelessWidget {
     if (path == null || path!.isEmpty) {
       return placeholder ?? _buildPlaceholder(context);
     }
+    if (path!.startsWith('blob:')) {
+      // معاينة الصورة المختارة على الويب قبل رفعها (blob URL).
+      return Image.network(
+        path!,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: (_, _, _) {
+          return placeholder ?? _buildPlaceholder(context);
+        },
+      );
+    }
     if (path!.startsWith('file://') || !path!.startsWith('http')) {
       final cleanPath = path!.replaceFirst('file://', '');
       return Image.file(
