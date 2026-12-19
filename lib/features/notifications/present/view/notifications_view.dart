@@ -8,7 +8,6 @@ import '../../../../core/theme/extensions/theme_ext.dart';
 import '../../../../core/widgets/feedback/custom_empty_widget.dart';
 import '../../../../core/widgets/feedback/custom_error_widg.dart';
 import '../../../../core/widgets/forms/translated_text.dart';
-import '../../../../core/widgets/loading/custom_circular_progress.dart';
 import '../bloc/notifications_bloc.dart';
 import '../../domain/entities/notification_entity.dart';
 import 'widgets/widgets.dart';
@@ -124,7 +123,24 @@ class _NotificationsViewState extends State<NotificationsView> {
                 onRetry: () => _bloc.add(const NotificationsEvent.getNotifications()),
               );
             },
-            orElse: () => const Center(child: CustomCircularProgress()),
+            orElse: () => Skeletonizer(
+              enabled: true,
+              child: ListView.separated(
+                padding: .all(12.r),
+                itemCount: 5,
+                itemBuilder: (context, index) {
+                  return const NotificationRow(
+                    item: NotificationEntity(
+                      id: 'skeleton',
+                      title: 'تحميل الإشعار',
+                      body: 'نص الإشعار',
+                      createdAt: 'اليوم',
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => const Divider(),
+              ),
+            ),
           );
         },
       ),

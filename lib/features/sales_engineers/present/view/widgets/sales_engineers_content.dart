@@ -4,7 +4,6 @@ import 'package:gap/gap.dart';
 import 'package:green/core/di/dependency_injection.dart';
 import 'package:green/core/theme/extensions/theme_ext.dart';
 import 'package:green/core/widgets/feedback/custom_empty_widget.dart';
-import 'package:green/core/widgets/loading/custom_circular_progress.dart';
 import 'package:green/features/ads/ad_banner_widget.dart';
 import 'package:green/features/sales_engineers/domain/entities/sales_engineer_entity.dart';
 import 'package:green/features/sales_engineers/present/bloc/sales_engineers_bloc.dart';
@@ -37,7 +36,20 @@ class SalesEngineersContent extends StatelessWidget {
                     },
                   ),
                   st.isSearching
-                      ? const Center(child: CustomCircularProgress())
+                      ? ListView.separated(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: 3,
+                          separatorBuilder: (context, index) => Gap(12.h),
+                          itemBuilder: (context, index) {
+                            return Skeletonizer(
+                              enabled: true,
+                              child: EngineerCard(
+                                salesEngineer: SalesEngineerEntity(),
+                              ),
+                            );
+                          },
+                        )
                       : st.salesEngineersRes.salesEngineers.isEmpty
                       ? CustomEmptyWidget(
                           icon: Icon(
@@ -83,9 +95,29 @@ class SalesEngineersContent extends StatelessWidget {
         },
         orElse: () {
           {
-            return const SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(child: CustomCircularProgress()),
+            return SliverToBoxAdapter(
+              child: Skeletonizer(
+                enabled: true,
+                child: Padding(
+                  padding: EdgeInsets.all(12.r),
+                  child: Column(
+                    spacing: 12.h,
+                    children: [
+                      Container(
+                        height: 120.h,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: context.colorScheme.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                      ),
+                      EngineerCard(salesEngineer: SalesEngineerEntity()),
+                      EngineerCard(salesEngineer: SalesEngineerEntity()),
+                      EngineerCard(salesEngineer: SalesEngineerEntity()),
+                    ],
+                  ),
+                ),
+              ),
             );
           }
         },
