@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:injectable/injectable.dart';
 import 'package:error_handler/error_handler.dart';
 
-import '../../../../core/config/supabase_config.dart';
 import '../../../storage/data/repo/storage_repo.dart';
 import '../entities/edited_profile_entity.dart';
 import '../entities/profile_entity.dart';
@@ -32,8 +31,10 @@ class ProfileUseCases implements ProfileUseCasesContract {
     required EditedProfileEntity editableProfile,
   }) async {
     final avatar = editableProfile.avatar;
-    final isLocalAvatar = avatar != null && avatar.isNotEmpty && !avatar.startsWith('http');
-    if (isLocalAvatar && !SupabaseConfig.isConfigured) {
+    final isLocalAvatar = avatar != null &&
+        avatar.isNotEmpty &&
+        !avatar.startsWith('http');
+    if (isLocalAvatar) {
       return await _profileRepo
           .presignedAvatarUrl(file: File(avatar))
           .then((result) async {
@@ -44,10 +45,15 @@ class ProfileUseCases implements ProfileUseCasesContract {
                     uploadReq: uploadReq!,
                   );
                   return await uploadResult.when(
-                    success: (_) async {
+                    success: (uploadedUrl) async {
+                      if (uploadedUrl == null || uploadedUrl.isEmpty) {
+                        return const .failure(
+                          errorInfo: ErrorInfo(message: 'Failed to upload avatar'),
+                        );
+                      }
                       return await _profileRepo.updateProfile(
                         updateProfileReqEntity: editableProfile.copyWith(
-                          avatar: uploadReq.filePath,
+                          avatar: uploadedUrl,
                         ),
                       );
                     },
