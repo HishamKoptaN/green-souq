@@ -6,7 +6,7 @@ import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/widgets/feedback/custom_empty_widget.dart';
 import '../../../../core/widgets/feedback/custom_error_widg.dart';
 import '../../../../core/widgets/forms/translated_text.dart';
-import '../../../../core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../bloc/auctions_bloc.dart';
 import 'widgets/add_auction_dialog.dart';
 import 'widgets/auction_tile.dart';
@@ -20,6 +20,29 @@ class AuctionsView extends StatefulWidget {
 }
 
 class _AuctionsViewState extends State<AuctionsView> {
+  Widget _skeletonBox({required double height}) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+    );
+  }
+
+  Widget _skeletonList() {
+    return Skeletonizer(
+      enabled: true,
+      child: ListView.separated(
+        padding: EdgeInsets.all(12.r),
+        itemCount: 4,
+        separatorBuilder: (_, __) => SizedBox(height: 8.h),
+        itemBuilder: (_, __) => _skeletonBox(height: 160.h),
+      ),
+    );
+  }
+
   late final AuctionsCubit _cubit;
 
   @override
@@ -48,7 +71,7 @@ class _AuctionsViewState extends State<AuctionsView> {
         bloc: _cubit,
         builder: (context, state) {
           return switch (state) {
-            AuctionsLoading() => const Center(child: CustomCircularProgress()),
+            AuctionsLoading() => _skeletonList(),
             AuctionsError(:final message) => CustomErrorWidget(message: message, onRetry: _cubit.load),
             AuctionsLoaded() => Column(
                 children: [

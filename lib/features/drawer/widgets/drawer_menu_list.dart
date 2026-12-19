@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../features/app_install/present/views/app_install_view.dart';
 
+import '../../../core/feature_flags/feature_flags_service.dart';
+import '../../../core/feature_flags/section_gate.dart';
 import '../../../core/widgets/coming_soon_modal.dart';
 import '../../../features/notifications/present/view/notifications_view.dart';
 import '../service_tile.dart';
@@ -30,26 +32,45 @@ class DrawerMenuList extends StatelessWidget {
               );
             },
           ),
-          ServiceTile(
-            icon: Icons.work_outline,
-            title: 'الوظائف والعمالة',
-            onTap: () {
-              context.go('/jobs');
-            },
+          SectionGate(
+            flagKey: FeatureKeys.jobs,
+            child: ServiceTile(
+              icon: Icons.work_outline,
+              title: 'الوظائف والعمالة',
+              onTap: () {
+                context.go('/jobs');
+              },
+            ),
           ),
-          ServiceTile(
-            icon: Icons.gavel,
-            title: 'المزادات',
-            onTap: () {
-              context.push('/auctions');
-            },
+          SectionGate(
+            flagKey: FeatureKeys.auctions,
+            child: ServiceTile(
+              icon: Icons.gavel,
+              title: 'المزادات',
+              onTap: () {
+                context.push('/auctions');
+              },
+            ),
           ),
-          ServiceTile(
-            icon: Icons.smart_toy_outlined,
-            title: 'اسأل السوق الأخضر',
-            onTap: () {
-              context.push('/ask-green-souq');
-            },
+          SectionGate(
+            flagKey: FeatureKeys.askGreenSouq,
+            child: ServiceTile(
+              icon: Icons.smart_toy_outlined,
+              title: 'اسأل السوق الأخضر',
+              onTap: () {
+                context.push('/ask-green-souq');
+              },
+            ),
+          ),
+          SectionGate(
+            flagKey: FeatureKeys.greenInfo,
+            child: ServiceTile(
+              icon: Icons.menu_book_outlined,
+              title: 'معلومات السوق الأخضر',
+              onTap: () {
+                context.push('/green-info');
+              },
+            ),
           ),
           ServiceTile(
             icon: Icons.analytics,

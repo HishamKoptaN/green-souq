@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/config/supabase_config.dart';
@@ -58,16 +60,35 @@ class SupabaseProfileDataSource {
     final patch = update.toJson();
     final avatar = patch['avatar'];
     if (avatar is String && avatar.isNotEmpty && !avatar.startsWith('http')) {
-      final file = File(avatar);
-      if (await file.exists()) {
-        final ext = avatar.contains('.') ? avatar.split('.').last : 'jpg';
-        final path = 'profiles/$_uid/avatar_${DateTime.now().millisecondsSinceEpoch}.$ext';
-        await _client.storage.from('avatars').upload(
-              path,
-              file,
-              fileOptions: const FileOptions(upsert: true),
-            );
-        patch['avatar'] = _client.storage.from('avatars').getPublicUrl(path);
+      final ext = avatar.contains('.') ? avatar.split('.').last : 'jpg';
+      final path = 'profiles/$_uid/avatar_${DateTime.now().millisecondsSinceEpoch}.$ext';
+      final bucket = _client.storage.from('avatars');
+      var uploaded = false;
+      if (kIsWeb) {
+        // على الويب مسار الصورة blob URL لا يقرأ بـ dart:io، فنجلب البايتات مباشرة.
+        final bytes = (await http.get(Uri.parse(avatar))).bodyBytes;
+        await bucket.uploadBinary(
+          path,
+          bytes,
+          fileOptions: const FileOptions(upsert: true),
+        );
+        uploaded = true;
+      } else {
+        final file = File(avatar);
+        if (await file.exists()) {
+          await bucket.upload(
+            path,
+            file,
+            fileOptions: const FileOptions(upsert: true),
+          );
+          uploaded = true;
+        }
+      }
+      if (uploaded) {
+        patch['avatar'] = bucket.getPublicUrl(path);
+      } else {
+        // لا نحفظ مسارًا محليًا في قاعدة البيانات؛ نُبقي الصورة الحالية كما هي.
+        patch.remove('avatar');
       }
     }
     final row = await _client

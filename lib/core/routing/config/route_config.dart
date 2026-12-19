@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/dependency_injection.dart';
+import '../../feature_flags/feature_flags_service.dart';
 import 'package:green/features/app_install/present/views/app_install_view.dart';
 
 import '../../../features/auth/auth/present/views/auth_view.dart';
@@ -17,6 +18,7 @@ import '../../../features/legal/present/views/privacy_policy_view.dart';
 import '../../../features/jobs/present/views/jobs_view.dart';
 import '../../../features/auctions/present/views/auctions_view.dart';
 import '../../../features/ask_green_souq/present/views/ask_green_souq_view.dart';
+import '../../../features/green_info/present/views/green_info_view.dart';
 import '../../../features/products/present/view/products_coming_soon_view.dart';
 import '../../../features/settings/present/views/settings_view.dart';
 import '../../../features/settings/present/views/mfa_view.dart';
@@ -192,11 +194,10 @@ abstract class RouteConfig {
           ),
           StatefulShellBranch(
             routes: [
-              goRoute(
+              gatedGoRoute(
                 routeName: JobsView.routeName,
-                builder: (context, state) {
-                  return const JobsView();
-                },
+                flagKey: FeatureKeys.jobs,
+                builder: (context, state) => const JobsView(),
               ),
             ],
           ),
@@ -287,17 +288,20 @@ abstract class RouteConfig {
           return const PrivacyPolicyView();
         },
       ),
-      goRoute(
+      gatedGoRoute(
         routeName: AuctionsView.routeName,
-        builder: (context, state) {
-          return const AuctionsView();
-        },
+        flagKey: FeatureKeys.auctions,
+        builder: (context, state) => const AuctionsView(),
       ),
-      goRoute(
+      gatedGoRoute(
         routeName: AskGreenSouqView.routeName,
-        builder: (context, state) {
-          return const AskGreenSouqView();
-        },
+        flagKey: FeatureKeys.askGreenSouq,
+        builder: (context, state) => const AskGreenSouqView(),
+      ),
+      gatedGoRoute(
+        routeName: GreenInfoView.routeName,
+        flagKey: FeatureKeys.greenInfo,
+        builder: (context, state) => const GreenInfoView(),
       ),
       goRoute(
         routeName: ComplaintsScreen.routeName,

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../core/di/dependency_injection.dart';
-import '../../../../../core/widgets/loading/custom_circular_progress.dart';
 import '../../../../core/widgets/custom_pagination_widget.dart';
 import '../../../posts/posts/present/bloc/posts_bloc.dart';
 import '../../../posts/posts/present/view/widgets/create_post_widgets/create_post_trigger_card.dart';
@@ -22,6 +22,20 @@ class _HomeViewState extends State<HomeView> {
   void initState() {
     getIt<PostsBloc>().add(const .watch(type: null, userId: null));
     super.initState();
+  }
+
+  Widget _skeletonBox({required double height}) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      child: Container(
+        height: height,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+      ),
+    );
   }
 
   @override
@@ -49,7 +63,17 @@ class _HomeViewState extends State<HomeView> {
                   );
                 },
                 orElse: () {
-                  return CustomCircularProgress();
+                  return Skeletonizer(
+                    enabled: true,
+                    child: Column(
+                      spacing: 8.h,
+                      children: [
+                        _skeletonBox(height: 72.h),
+                        _skeletonBox(height: 220.h),
+                        _skeletonBox(height: 220.h),
+                      ],
+                    ),
+                  );
                 },
               );
             },

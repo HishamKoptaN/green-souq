@@ -8,7 +8,7 @@ import 'package:green/features/auth/sign_up/domain/entities/sign_up_req_entity.d
 
 import '../../../../../../../core/di/dependency_injection.dart';
 import '../../../../../../../core/widgets/custom_scaffold.dart';
-import '../../../../../../../core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../bloc/sign_up_bloc.dart';
 import 'types/farmer/farmer_sign_up_view.dart';
 import 'types/job_seeker/job_seeker_sign_up_view.dart';
@@ -21,6 +21,17 @@ class SignUpView extends StatelessWidget {
   const SignUpView({super.key, required this.userType});
   final UserType userType;
   static const String routeName = 'sign-up';
+
+  Widget _skeletonBox(BuildContext context, {required double height}) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: context.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +108,22 @@ class SignUpView extends StatelessWidget {
                     );
                   },
                   orElse: () {
-                    return const CustomCircularProgress();
+                    return Skeletonizer(
+                      enabled: true,
+                      child: Padding(
+                        padding: EdgeInsets.all(16.r),
+                        child: Column(
+                          spacing: 12.h,
+                          children: [
+                            _skeletonBox(context, height: 120.h),
+                            _skeletonBox(context, height: 56.h),
+                            _skeletonBox(context, height: 56.h),
+                            _skeletonBox(context, height: 56.h),
+                            _skeletonBox(context, height: 48.h),
+                          ],
+                        ),
+                      ),
+                    );
                   },
                 );
               },
