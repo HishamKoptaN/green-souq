@@ -7,7 +7,7 @@ import '../../../../../core/di/dependency_injection.dart';
 import '../../../../../core/theme/extensions/theme_ext.dart';
 import '../../../../../core/widgets/custom_scaffold.dart';
 import '../../../../../core/widgets/feedback/app_snackbar.dart';
-import '../../../../../core/widgets/loading/custom_circular_progress.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../home/present/view/home.dart';
 import '../../../auth_choice/present/views/profile_completion_view.dart';
 import '../bloc/sign_in_bloc.dart';
@@ -16,6 +16,17 @@ import 'widgets/sign_in_body.dart';
 class SignInView extends StatelessWidget {
   const SignInView({super.key});
   static const String routeName = 'sign-in';
+
+  Widget _skeletonBox(BuildContext context, {required double height}) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: context.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -66,7 +77,21 @@ class SignInView extends StatelessWidget {
                   );
                 },
                 orElse: () {
-                  return const Center(child: CustomCircularProgress());
+                  return Skeletonizer(
+                    enabled: true,
+                    child: Padding(
+                      padding: EdgeInsets.all(16.r),
+                      child: Column(
+                        spacing: 12.h,
+                        children: [
+                          _skeletonBox(context, height: 120.h),
+                          _skeletonBox(context, height: 56.h),
+                          _skeletonBox(context, height: 56.h),
+                          _skeletonBox(context, height: 48.h),
+                        ],
+                      ),
+                    ),
+                  );
                 },
               );
             },
