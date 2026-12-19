@@ -14,6 +14,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'config/env_config.dart';
 import 'core/config/supabase_config.dart';
+import 'core/feature_flags/feature_flags_service.dart';
 import 'core/utils/services/firebase_messaging/firebase_messaging_service.dart';
 import 'core/widgets/feedback/error_app.dart';
 import 'core/app_observer.dart';
@@ -37,6 +38,7 @@ void main({String? initialLocation}) {
           );
         }
         await configureDependencies(environment: EnvConfig.config.envName);
+        await FeatureFlagsService.instance.refresh();
         await getIt<FirebaseMessagingService>().initialize();
         Bloc.observer = AppBlocObserver();
         await GoogleSignIn.instance.initialize(

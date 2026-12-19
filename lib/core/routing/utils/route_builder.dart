@@ -1,7 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../feature_flags/feature_flags_service.dart';
+import '../../feature_flags/section_disabled_view.dart';
 import '../../widgets/forms/translated_text.dart';
+
+/// مسار يفتح فقط إذا كان القسم مفعّلًا من لوحة التحكم، وإلا يعرض شاشة توضيحية.
+GoRoute gatedGoRoute({
+  required String routeName,
+  required String flagKey,
+  required Widget Function(BuildContext context, GoRouterState state) builder,
+}) {
+  return goRoute(
+    routeName: routeName,
+    builder: (context, state) {
+      return FeatureFlagsService.instance.isEnabled(flagKey)
+          ? builder(context, state)
+          : const SectionDisabledView();
+    },
+  );
+}
 
 GoRoute goRoute({
   required String routeName,
