@@ -15,6 +15,12 @@ String cloudinaryDisplayUrl(String url, {int width = 400}) {
   return url.replaceFirst(marker, '/image/upload/f_auto,q_auto,w_$width/');
 }
 
+String? _extractUrlFromString(String? value) {
+  if (value == null || value.isEmpty) return null;
+  final match = RegExp(r'"secure_url"\s*:\s*"([^"]+)"').firstMatch(value);
+  return match?.group(1);
+}
+
 @Named('cloudinary')
 @Injectable(as: UploadStrategy)
 class CloudinaryUploader implements UploadStrategy {
@@ -68,14 +74,22 @@ class CloudinaryUploader implements UploadStrategy {
         },
       );
       final data = response.data;
-      final rawUrl = data is Map
-          ? (data['secure_url'] ?? data['url'])?.toString()
-          : null;
-      return .success(
-        data: rawUrl == null || rawUrl.isEmpty ? null : cloudinaryDisplayUrl(rawUrl),
-      );
+      final map = data is Map
+          ? data
+          : data is String
+              ? null
+              : null;
+      final rawUrl = map != null
+          ? (map['secure_url'] ?? map['url'])?.toString()
+          : _extractUrlFromString(data?.toString());
+      if (rawUrl == null || rawUrl.isEmpty) {
+        return .failure(
+          errorInfo: ErrorInfo(message: 'Cloudinary upload returned no URL'),
+        );
+      }
+      return .success(data: cloudinaryDisplayUrl(rawUrl));
     } catch (e) {
-      return .failure(errorInfo: ErrorInfo());
+      return .failure(errorInfo: ErrorInfo(message: e.toString()));
     }
   }
 }
