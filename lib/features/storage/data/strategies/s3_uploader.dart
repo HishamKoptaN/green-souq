@@ -12,7 +12,7 @@ class S3Uploader implements UploadStrategy {
   S3Uploader(@Named('s3Dio') this._dio);
 
   @override
-  Future<ExecuteGuard<void>> upload({
+  Future<ExecuteGuard<String?>> upload({
     required UploadReqEntity uploadReq,
     void Function(int count, int total)? onProgress,
   }) async {
@@ -35,7 +35,7 @@ class S3Uploader implements UploadStrategy {
         },
       );
 
-      return const .success(data: null);
+      return .success(data: uploadReq.uploadUrl);
     } catch (e) {
       return const .failure(errorInfo: ErrorInfo());
     }

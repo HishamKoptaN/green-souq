@@ -15,7 +15,7 @@ class PublicUploader implements UploadStrategy {
   PublicUploader(this._dio);
 
   @override
-  Future<ExecuteGuard<void>> upload({
+  Future<ExecuteGuard<String?>> upload({
     required UploadReqEntity uploadReq,
     void Function(int count, int total)? onProgress,
   }) async {
@@ -43,7 +43,7 @@ class PublicUploader implements UploadStrategy {
           }
         },
       );
-      return const .success(data: null);
+      return .success(data: uploadUrl);
     } catch (e) {
       return const .failure(errorInfo: ErrorInfo());
     }

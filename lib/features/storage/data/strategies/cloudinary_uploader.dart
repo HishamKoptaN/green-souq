@@ -1,10 +1,19 @@
 import 'package:dio/dio.dart';
 import 'package:error_handler/error_handler.dart';
+import 'package:flutter/foundation.dart';
 import 'package:green/config/env_config.dart';
+import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
 
 import 'upload_strategy.dart';
 import '../../domain/entities/upload_req_entity.dart';
+
+/// يضيف تحويلات العرض المثالية إلى رابط Cloudinary دون تعديل الملف الأصلي.
+String cloudinaryDisplayUrl(String url, {int width = 400}) {
+  const marker = '/image/upload/';
+  if (!url.contains(marker)) return url;
+  return url.replaceFirst(marker, '/image/upload/f_auto,q_auto,w_$width/');
+}
 
 @Named('cloudinary')
 @Injectable(as: UploadStrategy)
@@ -13,7 +22,7 @@ class CloudinaryUploader implements UploadStrategy {
   CloudinaryUploader(this._dio);
 
   @override
-  Future<ExecuteGuard<void>> upload({
+  Future<ExecuteGuard<String?>> upload({
     required UploadReqEntity uploadReq,
     void Function(int sent, int total)? onProgress,
   }) async {
@@ -21,11 +30,17 @@ class CloudinaryUploader implements UploadStrategy {
       final filePath = uploadReq.file.path;
       final preset = EnvConfig.config.cloudinaryUploadPreset;
       final isSigned = (uploadReq.signature ?? '').isNotEmpty;
+      // على الويب يكون المسار blob:/http:؛ نجلب البايتات بدل File.
+      final isRemote = kIsWeb || filePath.startsWith('blob:') || filePath.startsWith('http');
+      final filename = filePath.split(RegExp(r'[/?#]')).last;
+      final MultipartFile multipart = isRemote
+          ? MultipartFile.fromBytes(
+              (await http.get(Uri.parse(filePath))).bodyBytes,
+              filename: filename.isEmpty ? 'upload.jpg' : filename,
+            )
+          : await MultipartFile.fromFile(filePath, filename: filename);
       final formData = FormData.fromMap({
-        'file': await MultipartFile.fromFile(
-          filePath,
-          filename: filePath.split('/').last,
-        ),
+        'file': multipart,
         if (isSigned) ...{
           'folder': uploadReq.filePath,
           'public_id': uploadReq.publicId,
@@ -43,7 +58,7 @@ class CloudinaryUploader implements UploadStrategy {
       final url = (uploadReq.uploadUrl ?? '').isNotEmpty
           ? uploadReq.uploadUrl!
           : 'https://api.cloudinary.com/v1_1/$cloudName/image/upload';
-      await _dio.post(
+      final response = await _dio.post(
         url,
         data: formData,
         onSendProgress: (sent, total) {
@@ -52,7 +67,13 @@ class CloudinaryUploader implements UploadStrategy {
           }
         },
       );
-      return const .success(data: null);
+      final data = response.data;
+      final rawUrl = data is Map
+          ? (data['secure_url'] ?? data['url'])?.toString()
+          : null;
+      return .success(
+        data: rawUrl == null || rawUrl.isEmpty ? null : cloudinaryDisplayUrl(rawUrl),
+      );
     } catch (e) {
       return .failure(errorInfo: ErrorInfo());
     }
