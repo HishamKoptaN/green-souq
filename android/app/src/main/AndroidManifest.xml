@@ -10,7 +10,7 @@
   <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
   <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
     <application
-        android:label="السوق الأخضر"
+        android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
