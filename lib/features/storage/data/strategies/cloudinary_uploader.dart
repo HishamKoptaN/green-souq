@@ -45,6 +45,24 @@ String filenameFromDataUrl(String value) {
   };
 }
 
+/// اسم مجلد المشروع في Cloudinary.
+const String cloudinaryProjectFolder = 'green-souq';
+
+/// يبني هيكل مجلدات Cloudinary:
+/// `<المشروع>/<بيئة التشغيل>/<المسار النسبي للملف>`.
+String cloudinaryFolderPath({
+  required String envName,
+  String? filePath,
+}) {
+  final relative = (filePath ?? '').replaceAll(RegExp(r'^/+|/+$'), '');
+  if (relative.startsWith('$cloudinaryProjectFolder/')) {
+    return relative;
+  }
+  final parts = [cloudinaryProjectFolder, envName];
+  if (relative.isNotEmpty) parts.add(relative);
+  return parts.join('/');
+}
+
 String? _extractUrlFromString(String? value) {
   if (value == null || value.isEmpty) return null;
   final match = RegExp(r'"secure_url"\s*:\s*"([^"]+)"').firstMatch(value);
@@ -81,10 +99,14 @@ class CloudinaryUploader implements UploadStrategy {
                   filename: filename.isEmpty ? 'upload.jpg' : filename,
                 )
               : await MultipartFile.fromFile(filePath, filename: filename);
+      final folder = cloudinaryFolderPath(
+        envName: EnvConfig.config.envName,
+        filePath: uploadReq.filePath,
+      );
       final formData = FormData.fromMap({
         'file': multipart,
         if (isSigned) ...{
-          'folder': uploadReq.filePath,
+          'folder': folder,
           'public_id': uploadReq.publicId,
           'overwrite': uploadReq.overwrite,
           'timestamp': uploadReq.timestamp,
@@ -92,8 +114,7 @@ class CloudinaryUploader implements UploadStrategy {
           'signature': uploadReq.signature,
         } else if (preset.isNotEmpty) ...{
           'upload_preset': preset,
-          if ((uploadReq.filePath ?? '').isNotEmpty)
-            'folder': uploadReq.filePath,
+          'folder': folder,
         },
       });
       final cloudName = EnvConfig.config.cloudinaryCloudName;
