@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -24,6 +25,27 @@ class CustomImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (path == null || path!.isEmpty) {
+      return placeholder ?? _buildPlaceholder(context);
+    }
+    if (path!.startsWith('data:')) {
+      // معاينة صورة مختارة محليًا من بايتاتها (Data URL على الويب).
+      final commaIndex = path!.indexOf(',');
+      if (commaIndex > 0 &&
+          path!.substring(0, commaIndex).contains(';base64')) {
+        try {
+          return Image.memory(
+            base64Decode(path!.substring(commaIndex + 1)),
+            width: width,
+            height: height,
+            fit: fit,
+            errorBuilder: (_, _, _) {
+              return placeholder ?? _buildPlaceholder(context);
+            },
+          );
+        } catch (_) {
+          return placeholder ?? _buildPlaceholder(context);
+        }
+      }
       return placeholder ?? _buildPlaceholder(context);
     }
     if (path!.startsWith('blob:')) {
