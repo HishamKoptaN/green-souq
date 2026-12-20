@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -35,12 +38,21 @@ class ProfileAvatar extends StatelessWidget {
                       source: .gallery,
                     );
                     if (picked != null) {
+                      var avatarPath = picked.path;
+                      if (kIsWeb) {
+                        // على الويب مسار الصورة blob: وقد يفشل جلبه عند
+                        // الحفظ؛ نحتفظ بالبايتات نفسها كـ Data URL.
+                        final bytes = await picked.readAsBytes();
+                        final mimeType = picked.mimeType ?? 'image/jpeg';
+                        avatarPath =
+                            'data:$mimeType;base64,${base64Encode(bytes)}';
+                      }
                       getIt<ProfileBloc>().add(
                         .dataChanged(
                           editedProfile:
                               (profileState.editedProfile ??
                                       const EditedProfileEntity())
-                                  .copyWith(avatar: picked.path),
+                                  .copyWith(avatar: avatarPath),
                         ),
                       );
                     }
