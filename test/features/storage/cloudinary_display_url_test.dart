@@ -32,4 +32,37 @@ void main() {
     expect(filenameFromDataUrl('data:image/webp;base64,AQID'), 'avatar.webp');
     expect(filenameFromDataUrl('data:image/jpeg;base64,AQID'), 'avatar.jpg');
   });
+
+  test('builds project and environment folders around the relative path', () {
+    expect(
+      cloudinaryFolderPath(envName: 'dev', filePath: 'avatars'),
+      'green-souq/dev/avatars',
+    );
+    expect(
+      cloudinaryFolderPath(envName: 'prod', filePath: 'avatars'),
+      'green-souq/prod/avatars',
+    );
+  });
+
+  test('folder path falls back to project and environment only', () {
+    expect(cloudinaryFolderPath(envName: 'dev'), 'green-souq/dev');
+    expect(
+      cloudinaryFolderPath(envName: 'prod', filePath: ''),
+      'green-souq/prod',
+    );
+  });
+
+  test('folder path trims slashes and avoids double prefixing', () {
+    expect(
+      cloudinaryFolderPath(envName: 'dev', filePath: '/avatars/'),
+      'green-souq/dev/avatars',
+    );
+    expect(
+      cloudinaryFolderPath(
+        envName: 'dev',
+        filePath: 'green-souq/dev/avatars',
+      ),
+      'green-souq/dev/avatars',
+    );
+  });
 }
