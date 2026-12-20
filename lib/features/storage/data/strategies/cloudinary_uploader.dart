@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:error_handler/error_handler.dart';
 import 'package:flutter/foundation.dart';
@@ -13,6 +15,34 @@ String cloudinaryDisplayUrl(String url, {int width = 400}) {
   const marker = '/image/upload/';
   if (!url.contains(marker)) return url;
   return url.replaceFirst(marker, '/image/upload/f_auto,q_auto,w_$width/');
+}
+
+/// يفك ترميز صورة Data URL (base64) إلى بايتاتها الأصلية.
+/// على الويب نلتقط بايتات الصورة المختارة فور الالتقاط بدل إعادة
+/// جلب رابط `blob:` لاحقًا، إذ قد يفشل جلبه عند الحفظ.
+Uint8List? bytesFromDataUrl(String value) {
+  if (!value.startsWith('data:')) return null;
+  final commaIndex = value.indexOf(',');
+  if (commaIndex < 0) return null;
+  if (!value.substring(0, commaIndex).contains(';base64')) return null;
+  try {
+    return base64Decode(value.substring(commaIndex + 1));
+  } catch (_) {
+    return null;
+  }
+}
+
+/// يستنتج اسم ملف مناسبًا لنوع وسائط Data URL.
+String filenameFromDataUrl(String value) {
+  final commaIndex = value.indexOf(',');
+  final mime =
+      commaIndex < 0 ? '' : value.substring(5, commaIndex).split(';').first;
+  return switch (mime) {
+    'image/png' => 'avatar.png',
+    'image/webp' => 'avatar.webp',
+    'image/gif' => 'avatar.gif',
+    _ => 'avatar.jpg',
+  };
 }
 
 String? _extractUrlFromString(String? value) {
@@ -39,12 +69,18 @@ class CloudinaryUploader implements UploadStrategy {
       // على الويب يكون المسار blob:/http:؛ نجلب البايتات بدل File.
       final isRemote = kIsWeb || filePath.startsWith('blob:') || filePath.startsWith('http');
       final filename = filePath.split(RegExp(r'[/?#]')).last;
-      final MultipartFile multipart = isRemote
+      final dataBytes = bytesFromDataUrl(filePath);
+      final MultipartFile multipart = dataBytes != null
           ? MultipartFile.fromBytes(
-              (await http.get(Uri.parse(filePath))).bodyBytes,
-              filename: filename.isEmpty ? 'upload.jpg' : filename,
+              dataBytes,
+              filename: filenameFromDataUrl(filePath),
             )
-          : await MultipartFile.fromFile(filePath, filename: filename);
+          : isRemote
+              ? MultipartFile.fromBytes(
+                  (await http.get(Uri.parse(filePath))).bodyBytes,
+                  filename: filename.isEmpty ? 'upload.jpg' : filename,
+                )
+              : await MultipartFile.fromFile(filePath, filename: filename);
       final formData = FormData.fromMap({
         'file': multipart,
         if (isSigned) ...{
