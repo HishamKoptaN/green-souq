@@ -39,7 +39,9 @@ void main({String? initialLocation}) {
         }
         await configureDependencies(environment: EnvConfig.config.envName);
         await FeatureFlagsService.instance.refresh();
-        await getIt<FirebaseMessagingService>().initialize();
+        // لا ننتظر تهيئة الإشعارات قبل أول إطار حتى لا يعلق بدء
+        // التشغيل على إذن إشعارات المتصفح أو جلب توكن FCM.
+        unawaited(getIt<FirebaseMessagingService>().initialize());
         Bloc.observer = AppBlocObserver();
         await GoogleSignIn.instance.initialize(
           clientId: kIsWeb ? EnvConfig.config.clientId : null,
