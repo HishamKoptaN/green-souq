@@ -46,6 +46,12 @@ void main() {
     );
 
     expect(adapter.captured?.extra['skipAuth'], isTrue);
+    final form = adapter.captured?.data as FormData;
+    expect(form.fields.firstWhere((f) => f.key == 'folder').value, contains('/dev/'));
+    expect(
+      form.fields.firstWhere((f) => f.key == 'asset_folder').value,
+      contains('/dev/'),
+    );
     expect(
       result,
       isA<Success<String?>>().having(

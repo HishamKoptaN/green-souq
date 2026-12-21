@@ -115,6 +115,9 @@ class CloudinaryUploader implements UploadStrategy {
         } else if (preset.isNotEmpty) ...{
           'upload_preset': preset,
           'folder': folder,
+          // يحدد مجلد الوسائط الظاهر في Media Library؛ يُتجاهل إذا
+          // كان الـ preset يثبت Asset folder صراحة.
+          'asset_folder': folder,
         },
       });
       final cloudName = EnvConfig.config.cloudinaryCloudName;
