@@ -48,11 +48,22 @@ void main() {
     );
   });
 
-  test('bottomNavTabs returns four tabs: home, dynamic, profile, settings', () {
+  test('farmer tabs include shops and engineers besides products', () {
     final tabs = bottomNavTabs(UserType.farmer);
+    expect(tabs.length, 6);
+    expect(tabs[0].branch, NavBranches.home);
+    expect(tabs[1].branch, NavBranches.shops);
+    expect(tabs[2].branch, NavBranches.engineers);
+    expect(tabs[3].branch, NavBranches.products);
+    expect(tabs[4].branch, NavBranches.profile);
+    expect(tabs[5].branch, NavBranches.settings);
+  });
+
+  test('other user types keep four tabs: home, dynamic, profile, settings', () {
+    final tabs = bottomNavTabs(UserType.shop);
     expect(tabs.length, 4);
     expect(tabs[0].branch, NavBranches.home);
-    expect(tabs[1].branch, NavBranches.products);
+    expect(tabs[1].branch, NavBranches.shops);
     expect(tabs[2].branch, NavBranches.profile);
     expect(tabs[3].branch, NavBranches.settings);
   });
