@@ -12,6 +12,11 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
+    // الطلبات الخارجية (مثل الرفع إلى Cloudinary) لا ترسل توكن المنصة:
+    // المتصفح يرفضها بسبب CORS لأنها لا تسمح بترويسة Authorization.
+    if (options.extra['skipAuth'] == true) {
+      return handler.next(options);
+    }
     // الاعتماد هو access token لجلسة Supabase الحالية عند توفرها،
     // وإلا التوكن المخزّن محلياً.
     String? token;

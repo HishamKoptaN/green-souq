@@ -124,6 +124,7 @@ class CloudinaryUploader implements UploadStrategy {
       final response = await _dio.post(
         url,
         data: formData,
+        options: Options(extra: {'skipAuth': true}),
         onSendProgress: (sent, total) {
           if (onProgress != null && total > 0) {
             onProgress(sent, total);
