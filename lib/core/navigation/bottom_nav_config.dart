@@ -55,13 +55,30 @@ BottomNavTab dynamicTabFor(UserType type) {
   };
 }
 
+/// تبويب المحلات (يشمل محلات الأدوات الزراعية).
+const BottomNavTab shopsTab = BottomNavTab(
+  label: 'المحلات',
+  icon: LucideIcons.store,
+  branch: NavBranches.shops,
+);
+
+/// تبويب المهندسين (مبيعات واستشارات زراعية وفنية).
+const BottomNavTab engineersTab = BottomNavTab(
+  label: 'المهندسين',
+  icon: LucideIcons.users,
+  branch: NavBranches.engineers,
+);
+
 /// ترتيب التبويبات: الرئيسية + التبويب المتغيّر + حسابي + الإعدادات.
+/// المزارع يرى أيضاً المحلات (بما فيها محلات الأدوات الزراعية)
+/// والمهندسين (مبيعات واستشارات زراعية وفنية).
 List<BottomNavTab> bottomNavTabs(UserType type) => [
   const BottomNavTab(
     label: 'الرئيسية',
     icon: LucideIcons.home,
     branch: NavBranches.home,
   ),
+  if (type == UserType.farmer) ...[shopsTab, engineersTab],
   dynamicTabFor(type),
   const BottomNavTab(
     label: 'حسابي',
