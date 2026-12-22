@@ -61,17 +61,25 @@ abstract class ProfileStateEntity with _$ProfileStateEntity {
   }
 
   bool get isChanged {
-    return editedProfile?.avatar != null ||
-        editedProfile?.name?.value != profile.name ||
-        editedProfile?.username != profile.username ||
-        editedProfile?.bio != profile.bio ||
-        editedProfile?.phone != profile.phone ||
-        editedProfile?.address != profile.address ||
-        editedProfile?.latitude != profile.latitude ||
-        editedProfile?.longitude != profile.longitude ||
-        editedProfile?.facebook != profile.facebook ||
-        editedProfile?.whatsapp != profile.whatsapp ||
-        editedProfile?.instagram != profile.instagram ||
-        editedProfile?.tiktok != profile.tiktok;
+    final edited = editedProfile;
+    if (edited == null) {
+      return false;
+    }
+    bool differs(String? editedValue, String? original) {
+      return editedValue != null && editedValue != original;
+    }
+
+    return edited.avatar != null ||
+        differs(edited.name?.value, profile.name) ||
+        differs(edited.username, profile.username) ||
+        differs(edited.bio, profile.bio) ||
+        differs(edited.phone, profile.phone) ||
+        differs(edited.address, profile.address) ||
+        differs(edited.latitude, profile.latitude) ||
+        differs(edited.longitude, profile.longitude) ||
+        differs(edited.facebook, profile.facebook) ||
+        differs(edited.whatsapp, profile.whatsapp) ||
+        differs(edited.instagram, profile.instagram) ||
+        differs(edited.tiktok, profile.tiktok);
   }
 }
