@@ -1,31 +1,50 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/features/notifications/present/view/widgets/tab_button_widget.dart';
 
-void main() {
-  testWidgets('renders tab text and triggers tap', (tester) async {
-    var tapped = false;
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(375, 812),
-        builder: (_, _) {
-          return MaterialApp(
-            home: Scaffold(
-              body: TabButtonWidget(
-                text: 'الكل',
-                selected: true,
-                onTap: () => tapped = true,
-              ),
-            ),
-          );
-        },
-      ),
-    );
+Widget wrap(Widget child) {
+  return MaterialApp(home: Scaffold(body: child));
+}
 
-    expect(find.text('الكل'), findsOneWidget);
-    await tester.tap(find.text('الكل'));
+Color? containerColor(WidgetTester tester) {
+  final container = tester.widget<Container>(
+    find.descendant(
+      of: find.byType(TabButtonWidget),
+      matching: find.byType(Container),
+    ),
+  );
+  return (container.decoration as BoxDecoration?)?.color;
+}
+
+void main() {
+  testWidgets('selected tab uses the surface color', (tester) async {
+    await tester.pumpWidget(
+      wrap(TabButtonWidget(text: 'جديد', selected: true, onTap: () {})),
+    );
     await tester.pump();
-    expect(tapped, isTrue);
+
+    expect(find.text('جديد'), findsOneWidget);
+    final context = tester.element(find.byType(TabButtonWidget));
+    expect(containerColor(tester), Theme.of(context).colorScheme.surface);
+  });
+
+  testWidgets('unselected tab is transparent', (tester) async {
+    await tester.pumpWidget(
+      wrap(TabButtonWidget(text: 'الكل', selected: false, onTap: () {})),
+    );
+    await tester.pump();
+
+    expect(containerColor(tester)!.a, 0);
+  });
+
+  testWidgets('invokes onTap when pressed', (tester) async {
+    var tapped = 0;
+    await tester.pumpWidget(
+      wrap(TabButtonWidget(text: 'جديد', selected: true, onTap: () => tapped++)),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byType(TabButtonWidget));
+    expect(tapped, 1);
   });
 }
