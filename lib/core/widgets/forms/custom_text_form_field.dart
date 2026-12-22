@@ -49,12 +49,23 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      initialValue: widget.initialValue,
+      controller: widget.controller,
+      initialValue: widget.controller == null ? widget.initialValue : null,
       onChanged: widget.onChanged,
       textAlign: .right,
+      keyboardType: widget.textInputType,
+      obscureText: widget.obscureText,
+      maxLines: widget.maxLines,
+      validator: widget.validator,
+      readOnly: widget.readOnly ?? false,
+      enabled: widget.enabled,
+      inputFormatters: widget.inputFormatters,
       decoration: InputDecoration(
         labelText: widget.labelText,
         hintText: widget.hintText,
+        prefixIcon: widget.prefixIcon,
+        suffixIcon: widget.suffixIcon,
+        contentPadding: widget.contentPadding,
         border: .none,
       ),
     );
