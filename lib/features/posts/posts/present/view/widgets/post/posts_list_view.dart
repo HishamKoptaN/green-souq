@@ -13,6 +13,27 @@ import 'post_card.dart';
 class PostsListView extends StatelessWidget {
   const PostsListView({super.key});
 
+  /// عدد عناصر الهيكل العظمي أثناء التحميل.
+  static const int skeletonCount = 3;
+
+  static Widget _skeletonCard() {
+    return Skeletonizer(
+      enabled: true,
+      child: PostCard(post: PostEntity(id: 0)),
+    );
+  }
+
+  static Widget _skeletonList() {
+    return Column(
+      children: [
+        for (var i = 0; i < skeletonCount; i++) ...[
+          _skeletonCard(),
+          Gap(4.h),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PostsBloc, PostsState>(
@@ -35,10 +56,7 @@ class PostsListView extends StatelessWidget {
                 if ((i + 1) % 3 == 0) const AdBannerWidget(),
               ],
               if (st.postsRes.meta.hasNextPage)
-                Skeletonizer(
-                  enabled: true,
-                  child: PostCard(post: PostEntity(id: 0)),
-                ),
+                for (var i = 0; i < skeletonCount; i++) _skeletonCard(),
             ];
             return Column(
               children: [
@@ -56,9 +74,7 @@ class PostsListView extends StatelessWidget {
               ],
             );
           },
-          orElse: () {
-            return const SizedBox();
-          },
+          orElse: _skeletonList,
         );
       },
     );
