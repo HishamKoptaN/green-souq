@@ -3,25 +3,33 @@ import 'package:green/core/models/media_model.dart';
 import 'package:green/core/utils/media_utils.dart';
 
 void main() {
-  test('isVideoMedia returns false for image media', () {
-    final media = MediaModel(filePath: 'photo.jpg', fileType: 'image');
-    expect(isVideoMedia(media), isFalse);
-    expect(media.isVideo, isFalse);
+  test('detects video by file type', () {
+    expect(isVideoMedia(const MediaModel(fileType: 'video')), isTrue);
+    expect(isVideoMedia(const MediaModel(fileType: 'video/mp4')), isTrue);
   });
 
-  test('isVideoMedia detects video file type', () {
-    final media = MediaModel(fileType: 'video');
-    expect(isVideoMedia(media), isTrue);
+  test('detects video by extension, case insensitive', () {
+    for (final ext in ['mp4', 'mov', 'avi', 'mkv', 'webm', 'm4v', '3gp']) {
+      expect(
+        isVideoMedia(MediaModel(filePath: 'clip.$ext')),
+        isTrue,
+        reason: ext,
+      );
+      expect(
+        isVideoMedia(MediaModel(filePath: 'CLIP.${ext.toUpperCase()}')),
+        isTrue,
+        reason: ext,
+      );
+    }
   });
 
-  test('isVideoMedia detects video paths', () {
-    expect(isVideoMedia(MediaModel(filePath: 'clip.mp4')), isTrue);
-    expect(isVideoMedia(MediaModel(filePath: 'clip.MOV')), isTrue);
-    expect(isVideoMedia(MediaModel(filePath: 'clip.webm')), isTrue);
-    expect(isVideoMedia(MediaModel(filePath: 'clip.avi')), isTrue);
-  });
-
-  test('isVideoMedia returns false for null media', () {
+  test('treats images and unknown media as non video', () {
+    expect(isVideoMedia(const MediaModel(filePath: 'photo.jpg')), isFalse);
     expect(isVideoMedia(const MediaModel()), isFalse);
+  });
+
+  test('extension mirrors the helper', () {
+    expect(const MediaModel(filePath: 'a.mp4').isVideo, isTrue);
+    expect(const MediaModel(filePath: 'a.png').isVideo, isFalse);
   });
 }
