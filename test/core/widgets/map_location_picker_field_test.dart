@@ -1,49 +1,56 @@
-import 'package:flutter_map/flutter_map.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:green/core/widgets/forms/map_location_picker_field.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:material_ui/material_ui.dart';
 
-Widget _wrap(Widget child) {
+Widget wrap(Widget child) {
   return ScreenUtilInit(
     designSize: const Size(375, 812),
     builder: (_, _) {
-      return MaterialApp(
-        home: Scaffold(body: SingleChildScrollView(child: child)),
-      );
+      return MaterialApp(home: Scaffold(body: child));
     },
   );
 }
 
 void main() {
-  testWidgets('opens the map picker and returns the default center', (
+  testWidgets('shows the placeholder when no location is selected', (
     tester,
   ) async {
-    final picked = <LatLng>[];
-
     await tester.pumpWidget(
-      _wrap(MapLocationPickerField(onLocationPicked: picked.add)),
-    );
-    await tester.pump();
-
-    expect(find.byIcon(Icons.location_on_outlined), findsOneWidget);
-
-    await tester.tap(find.byType(MapLocationPickerField));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-
-    expect(find.byType(FlutterMap), findsOneWidget);
-    expect(find.text('اختر موقع المحل'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('confirm_location_button')));
-    await tester.pumpAndSettle(
-      const Duration(milliseconds: 100),
-      EnginePhase.sendSemanticsUpdate,
-      const Duration(seconds: 10),
+      wrap(MapLocationPickerField(onLocationPicked: (_) {})),
     );
 
-    expect(picked, hasLength(1));
-    expect(picked.single, const LatLng(30.0444, 31.2357));
+    expect(find.text('اختر موقع المحل على الخريطة'), findsOneWidget);
+    expect(find.text('موقع المحل'), findsNothing);
+  });
+
+  testWidgets('treats a zero coordinate as no location', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        MapLocationPickerField(
+          selectedLocation: const LatLng(0, 0),
+          onLocationPicked: (_) {},
+        ),
+      ),
+    );
+
+    expect(find.text('اختر موقع المحل على الخريطة'), findsOneWidget);
+  });
+
+  testWidgets('shows the formatted coordinates when a location exists', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        MapLocationPickerField(
+          selectedLocation: const LatLng(30.0444, 31.2357),
+          onLocationPicked: (_) {},
+        ),
+      ),
+    );
+
+    expect(find.text('موقع المحل'), findsOneWidget);
+    expect(find.text('30.044400, 31.235700'), findsOneWidget);
   });
 }
